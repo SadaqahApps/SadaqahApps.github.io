@@ -28,6 +28,10 @@ export function resolvePath(relativePath = '') {
     return `${getRootPath()}/${value}`;
   }
 
+  if (value.startsWith('/') && !value.startsWith('//')) {
+    return value;
+  }
+
   const root = getRootPath();
   const cleanTarget = value.replace(/^\/+/, '');
   if (!cleanTarget) {

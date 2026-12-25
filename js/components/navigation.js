@@ -1,5 +1,5 @@
 import { SITE_CONFIG } from '../config/site.js';
-import { isCurrentPath, isHomePage, resolvePath } from '../utils/paths.js';
+import { isCurrentPath, resolvePath } from '../utils/paths.js';
 
 function createStarSeparator() {
   const sep = document.createElement('span');
@@ -34,10 +34,7 @@ export function renderNavItems(listElement, items, options = {}) {
     link.href = resolvePath(item.path);
     link.textContent = item.label;
 
-    if (
-      isCurrentPath(item.path) ||
-      (isHomePage() && SITE_CONFIG.url && item.path === SITE_CONFIG.url)
-    ) {
+    if (isCurrentPath(item.path)) {
       link.setAttribute('aria-current', 'page');
     }
 
@@ -70,7 +67,12 @@ function initMobileMenu() {
   });
 
   menu.addEventListener('click', (event) => {
-    if (event.target.closest('a')) {
+    const link = event.target.closest('a');
+    if (!link) {
+      return;
+    }
+    const href = link.getAttribute('href') || '';
+    if (href.startsWith('#')) {
       setOpen(false);
     }
   });

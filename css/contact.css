@@ -1,0 +1,181 @@
+/* Contact Us page — reuses css/about.css translucency, ornaments & typography */
+
+.contact-backdrop {
+  background-image: url("../assets/images/contact-entrance-skifa.jpg");
+  background-position: center 45%;
+}
+
+/* Two clearly distinguishable translucent repository options */
+.contact-repos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+  margin: 1.65rem 0 2rem;
+}
+
+.contact-repo {
+  display: flex;
+  flex-direction: column;
+  padding: 1.45rem 1.35rem 1.35rem;
+  border-radius: 6px;
+  border: 1px solid rgba(232, 202, 110, 0.36);
+  background-color: rgba(18, 58, 43, 0.36);
+}
+
+.contact-repo--website {
+  border-color: rgba(232, 202, 110, 0.42);
+  background-color: rgba(58, 20, 10, 0.38);
+}
+
+.contact-repo--dhikr {
+  border-color: rgba(212, 175, 55, 0.44);
+  background-color: rgba(18, 58, 43, 0.4);
+}
+
+.contact-repo__title {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--gold-light);
+}
+
+.contact-repo__desc {
+  margin: 0 0 1.25rem;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--cream);
+  flex: 1 1 auto;
+}
+
+.contact-repo__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.contact-repo__actions .btn {
+  width: 100%;
+  font-size: 0.9rem;
+  padding-inline: 1rem;
+  white-space: normal;
+  text-align: center;
+  text-shadow: none;
+}
+
+/* Numbered guide: How to Create a GitHub Issue */
+.contact-guide {
+  margin-top: 1.85rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid rgba(232, 202, 110, 0.24);
+}
+
+.contact-guide__heading {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.22rem, 2vw, 1.42rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--cream);
+}
+
+.contact-steps {
+  list-style: none;
+  counter-reset: contact-step;
+  margin: 0 0 1.35rem;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.contact-steps li {
+  counter-increment: contact-step;
+  position: relative;
+  padding-left: 2.15rem;
+  font-size: clamp(0.98rem, 1.15vw, 1.03rem);
+  line-height: 1.65;
+  color: var(--cream);
+}
+
+.contact-steps li::before {
+  content: counter(contact-step);
+  position: absolute;
+  left: 0;
+  top: 0.14em;
+  width: 1.48rem;
+  height: 1.48rem;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 202, 110, 0.62);
+  background-color: rgba(18, 58, 43, 0.48);
+  color: var(--gold-light);
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Prominent direct email block */
+.contact-email-box {
+  margin: 1.75rem 0 0.5rem;
+  padding: 1.75rem clamp(1.25rem, 3.5vw, 2.25rem);
+  text-align: center;
+  background-color: rgba(18, 58, 43, 0.36);
+  border-top: 1px solid rgba(232, 202, 110, 0.55);
+  border-bottom: 1px solid rgba(232, 202, 110, 0.55);
+  border-radius: 4px;
+}
+
+.contact-email-address {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.22rem, 2.4vw, 1.62rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--gold-light);
+  overflow-wrap: anywhere;
+}
+
+.contact-email-btn {
+  text-shadow: none;
+}
+
+/* Closing message */
+.contact-closing {
+  margin-top: clamp(2.35rem, 4.5vw, 3rem);
+  padding: clamp(1.75rem, 4vw, 2.25rem) clamp(0.5rem, 2vw, 1.5rem) 0.5rem;
+  text-align: center;
+  border-top: 1px solid rgba(232, 202, 110, 0.32);
+}
+
+.contact-closing p {
+  margin: 0 auto 0.9rem;
+  max-width: 36rem;
+  font-size: clamp(0.98rem, 1.18vw, 1.04rem);
+  line-height: 1.72;
+  color: var(--cream);
+}
+
+.contact-closing p:last-child {
+  margin-bottom: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 720px) {
+  .contact-repos {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-email-box {
+    padding: 1.4rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-email-btn {
+    width: 100%;
+  }
+}

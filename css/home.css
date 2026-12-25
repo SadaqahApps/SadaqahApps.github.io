@@ -3,17 +3,42 @@
 /* ==========================================================================
    1. Hero Section — Courtyard Majlis Environment
    ========================================================================== */
+/* Shared fixed viewport background matching the About Us page pattern
+   (works smoothly on desktop, tablet, and mobile without iOS fixed-bg jitter) */
+body[data-page="home"] {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background-color: var(--terracotta-dark);
+}
+
+body[data-page="home"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--terracotta-dark);
+  background-image: url("../assets/images/hero-majlis.jpg");
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  will-change: transform;
+}
+
+body[data-page="home"] .site-header,
+body[data-page="home"] .site-footer {
+  position: relative;
+  z-index: 2;
+}
+
 .hero {
   position: relative;
   overflow: hidden;
   min-height: clamp(560px, 72vh, 720px);
   display: flex;
   align-items: center;
-  background-color: var(--terracotta-dark);
-  background-image: url("../assets/images/hero-majlis.jpg");
-  background-size: cover;
-  background-position: right center;
-  background-repeat: no-repeat;
+  background: transparent;
 }
 
 /* Smooth terracotta plaster scrim preserving readability on left & rich majlis warmth on right */
@@ -24,17 +49,17 @@
   background:
     linear-gradient(
       90deg,
-      rgba(104, 34, 17, 0.92) 0%,
-      rgba(122, 42, 22, 0.84) 36%,
-      rgba(116, 40, 21, 0.42) 60%,
-      rgba(48, 22, 12, 0.22) 100%
+      rgba(96, 30, 14, 0.86) 0%,
+      rgba(112, 38, 19, 0.72) 36%,
+      rgba(104, 34, 17, 0.32) 60%,
+      rgba(44, 18, 10, 0.14) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(56, 20, 10, 0.25) 0%,
-      transparent 22%,
+      rgba(48, 16, 8, 0.24) 0%,
+      transparent 24%,
       transparent 82%,
-      rgba(74, 24, 12, 0.45) 100%
+      rgba(58, 20, 10, 0.34) 100%
     );
 }
 
@@ -460,11 +485,8 @@
   position: relative;
   overflow: hidden;
   padding-block: clamp(2.1rem, 3.6vw, 2.75rem) clamp(1.5rem, 2.5vw, 2.1rem);
-  background:
-    radial-gradient(ellipse 64% 58% at 50% 48%, rgba(206, 102, 60, 0.3) 0%, transparent 72%),
-    radial-gradient(ellipse 38% 65% at 12% 88%, rgba(110, 35, 14, 0.28) 0%, transparent 70%),
-    radial-gradient(ellipse 38% 65% at 88% 88%, rgba(110, 35, 14, 0.28) 0%, transparent 70%),
-    linear-gradient(180deg, #b04e2f 0%, #a24528 58%, #933b20 100%);
+  /* Matches About Us translucent terracotta tint so fixed architecture stays clearly visible behind all three arches */
+  background-color: rgba(58, 20, 10, 0.36);
 }
 
 /* Full-height sculpted stucco corner arch spandrels */
@@ -492,6 +514,9 @@
 .apps-section__inner {
   position: relative;
   z-index: 2;
+  text-shadow:
+    0 1px 10px rgba(18, 6, 2, 0.78),
+    0 1px 2px rgba(14, 4, 2, 0.9);
 }
 
 .apps-section .section-heading {
@@ -504,14 +529,17 @@
 
 .apps-section .section-heading__title {
   font-size: clamp(1.85rem, 2.9vw, 2.35rem);
-  color: #fdf3e3;
+  color: var(--cream);
   letter-spacing: 0.01em;
+  text-shadow:
+    0 2px 16px rgba(18, 6, 2, 0.84),
+    0 1px 3px rgba(14, 4, 2, 0.92);
 }
 
 .apps-section .section-heading__subtitle {
   margin-top: 0.28rem;
   font-size: clamp(0.88rem, 1.15vw, 0.96rem);
-  color: #f3e1c9;
+  color: var(--cream);
 }
 
 .ornament-line--apps {
@@ -599,7 +627,7 @@
   font-family: var(--font-serif);
   font-size: 1.24rem;
   font-weight: 600;
-  color: #fff6ea;
+  color: var(--cream);
   line-height: 1.2;
   letter-spacing: 0.01em;
 }
@@ -608,22 +636,22 @@
   margin: 0 0 0.78rem;
   font-size: 0.85rem;
   line-height: 1.46;
-  color: #f3e1c9;
+  color: var(--cream);
   max-width: 14.5rem;
 }
 
-/* Quiet, understated platform / status badge matching the terracotta palette */
+/* Quiet, understated platform / status badge matching the translucent terracotta palette */
 .app-arch__meta {
   display: inline-block;
   margin: auto 0 0.62rem;
   padding: 0.18rem 0.72rem;
   border-radius: 999px;
-  background-color: rgba(114, 38, 17, 0.34);
-  border: 1px solid rgba(242, 214, 169, 0.32);
+  background-color: rgba(58, 20, 10, 0.42);
+  border: 1px solid rgba(242, 214, 169, 0.42);
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.03em;
-  color: #f5e2c4;
+  color: var(--cream);
   line-height: 1.25;
 }
 
@@ -821,16 +849,16 @@
 }
 
 @media (max-width: 900px) {
-  .hero {
+  body[data-page="home"]::before {
     background-position: 68% center;
   }
 
   .hero__scrim {
     background: linear-gradient(
       180deg,
-      rgba(104, 34, 17, 0.88) 0%,
-      rgba(116, 40, 21, 0.74) 55%,
-      rgba(74, 24, 12, 0.58) 100%
+      rgba(96, 30, 14, 0.82) 0%,
+      rgba(108, 36, 18, 0.64) 55%,
+      rgba(64, 21, 10, 0.44) 100%
     );
   }
 

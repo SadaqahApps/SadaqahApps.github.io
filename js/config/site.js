@@ -14,10 +14,10 @@ export const SITE_CONFIG = {
    * "pages/about/").
    */
   navItems: [
-    { label: 'Home', path: 'https://sadaqahapps.github.io' },
+    { label: 'Home', path: '/' },
     { label: 'Apps', path: '#our-applications' },
-    { label: 'About', path: '#our-purpose' },
-    { label: 'Contact', path: '#footer-contact' },
+    { label: 'About', path: '/about-us/' },
+    { label: 'Contact', path: '/contact-us/' },
   ],
 
   headerCta: {
@@ -80,10 +80,10 @@ export const SITE_CONFIG = {
   footer: {
     statement: 'Free applications. Beneficial knowledge. By the permission of Allah.',
     exploreLinks: [
-      { label: 'Home', path: 'https://sadaqahapps.github.io' },
+      { label: 'Home', path: '/' },
       { label: 'Apps', path: '#our-applications' },
-      { label: 'About', path: '#our-purpose' },
-      { label: 'Contact', path: '#footer-contact' },
+      { label: 'About', path: '/about-us/' },
+      { label: 'Contact', path: '/contact-us/' },
     ],
     supportLinks: [
       { label: 'Privacy Policy', path: 'pages/privacy/', exists: false },
