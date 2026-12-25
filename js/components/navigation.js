@@ -92,22 +92,13 @@ function initMobileMenu() {
 }
 
 /**
- * Populates shared primary navigation and CTA inside the site header.
+ * Populates shared primary navigation inside the site header.
  */
 export function initPrimaryNavigation() {
   const navLists = document.querySelectorAll('[data-nav-list]');
   navLists.forEach((list) => {
     renderNavItems(list, SITE_CONFIG.navItems, { withSeparators: true });
   });
-
-  const ctaWrap = document.querySelector('.site-header__cta-wrap');
-  const cta = document.querySelector('[data-header-cta]');
-  if (document.body.dataset.page === 'home') {
-    ctaWrap?.remove();
-  } else if (cta && SITE_CONFIG.headerCta) {
-    cta.textContent = SITE_CONFIG.headerCta.label;
-    cta.setAttribute('href', resolvePath(SITE_CONFIG.headerCta.path));
-  }
 
   initMobileMenu();
 }

@@ -21,11 +21,6 @@ export const SITE_CONFIG = {
     { label: 'Contact', path: '/contact-us/' },
   ],
 
-  headerCta: {
-    label: 'Download Apps',
-    path: '#our-applications',
-  },
-
   /**
    * Applications rendered in the "Our Applications" section on the homepage.
    * Add a new object here to display another application automatically.

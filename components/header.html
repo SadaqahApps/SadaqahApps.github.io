@@ -13,29 +13,75 @@
       <span class="site-brand__wordmark" data-site-name>Sadaqah Apps</span>
     </a>
 
-    <button
-      class="nav-toggle"
-      type="button"
-      aria-expanded="false"
-      aria-controls="primary-navigation"
-      aria-label="Toggle navigation menu"
-      data-nav-toggle
-    >
-      <span class="nav-toggle__bar" aria-hidden="true"></span>
-      <span class="nav-toggle__bar" aria-hidden="true"></span>
-      <span class="nav-toggle__bar" aria-hidden="true"></span>
-    </button>
-
     <div class="site-header__menu" id="primary-navigation" data-nav-menu>
       <nav class="site-nav" aria-label="Primary">
         <ul class="site-nav__list" data-nav-list></ul>
       </nav>
+    </div>
 
-      <div class="site-header__cta-wrap">
-        <a class="btn btn--emerald site-header__cta" data-header-cta href="#our-applications">
-          Download Apps
-        </a>
+    <div class="site-header__actions">
+      <div class="lang-selector" data-lang-selector data-no-i18n>
+        <button
+          class="lang-selector__toggle"
+          type="button"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="language-menu"
+          aria-label="Select language"
+          data-lang-toggle
+        >
+          <svg
+            class="lang-selector__globe"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18" />
+            <path d="M12 3a13.5 13.5 0 0 1 0 18" />
+            <path d="M12 3a13.5 13.5 0 0 0 0 18" />
+          </svg>
+          <span class="lang-selector__code" data-lang-code>EN</span>
+          <svg
+            class="lang-selector__chevron"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 6l4 4 4-4" />
+          </svg>
+        </button>
+
+        <ul
+          class="lang-selector__menu"
+          id="language-menu"
+          role="menu"
+          aria-label="Language"
+          data-lang-menu
+          hidden
+        ></ul>
       </div>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Toggle navigation menu"
+        data-nav-toggle
+      >
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+      </button>
     </div>
   </div>
 </header>
