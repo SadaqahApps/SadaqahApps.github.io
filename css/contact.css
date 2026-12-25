@@ -1,7 +1,13 @@
 /* Contact Us page — reuses css/about.css translucency, ornaments & typography */
 
+body[data-page="contact-us"] {
+  --backdrop-image: url("../assets/images/contact-entrance-skifa.jpg");
+  --backdrop-pos-portrait: 50% 42%;
+  --backdrop-pos-landscape: center 42%;
+}
+
 .contact-backdrop {
-  background-image: url("../assets/images/contact-entrance-skifa.jpg");
+  background-image: var(--backdrop-image);
   background-position: center 45%;
 }
 

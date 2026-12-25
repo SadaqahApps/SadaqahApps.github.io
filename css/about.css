@@ -1,6 +1,9 @@
 /* About Us page — Maghrebi colonnade courtyard atmosphere & editorial layout */
 
 .about-page {
+  --backdrop-image: url("../assets/images/about-courtyard-riwaq.jpg");
+  --backdrop-pos-portrait: 62% 40%;
+  --backdrop-pos-landscape: center 38%;
   position: relative;
   isolation: isolate;
   overflow-x: clip;
@@ -14,7 +17,7 @@
   z-index: -1;
   pointer-events: none;
   background-color: var(--terracotta-dark);
-  background-image: url("../assets/images/about-courtyard-riwaq.jpg");
+  background-image: var(--backdrop-image);
   background-size: cover;
   background-position: center 42%;
   background-repeat: no-repeat;
@@ -397,5 +400,47 @@
 
   .about-quote {
     padding: 1.3rem 1rem;
+  }
+}
+
+/* Responsive architectural backdrop for portrait tablets & Android phones (desktop untouched) */
+@media (max-width: 1024px) and (orientation: portrait) {
+  html,
+  .about-page {
+    overflow-x: clip;
+  }
+
+  .about-page .about-backdrop {
+    top: 0;
+    left: 0;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    background-size: cover;
+    background-position: var(--backdrop-pos-portrait);
+    background-repeat: no-repeat;
+  }
+}
+
+@media (max-width: 932px) and (max-height: 520px) and (orientation: landscape),
+  (min-width: 768px) and (max-width: 1200px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
+  html,
+  .about-page {
+    overflow-x: clip;
+  }
+
+  .about-page .about-backdrop {
+    top: 0;
+    left: 0;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    background-size: cover;
+    background-position: var(--backdrop-pos-landscape);
+    background-repeat: no-repeat;
   }
 }

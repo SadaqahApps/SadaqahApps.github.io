@@ -413,6 +413,17 @@ html[dir="rtl"] .phone--secondary {
   }
 }
 
+@media (max-width: 1024px) and (orientation: portrait) {
+  html[dir="rtl"] .hero__scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(96, 30, 14, 0.72) 0%,
+      rgba(108, 36, 18, 0.56) 55%,
+      rgba(64, 21, 10, 0.42) 100%
+    );
+  }
+}
+
 /* Translated authoritative-licence notice banner inside /open-source/ */
 .license-english-note {
   margin: 0 0 0.9rem;

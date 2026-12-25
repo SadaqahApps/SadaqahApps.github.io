@@ -1,8 +1,14 @@
 /* Terms of Use page — distinct serene Andalusian/Maghrebi reflecting pool gallery backdrop */
 /* Reuses css/about.css fixed-backdrop positioning, translucency & typography */
 
+body[data-page="terms-of-use"] {
+  --backdrop-image: url("../assets/images/terms-arch-gallery.jpg");
+  --backdrop-pos-portrait: center 42%;
+  --backdrop-pos-landscape: center 40%;
+}
+
 .terms-backdrop {
-  background-image: url("../assets/images/terms-arch-gallery.jpg");
+  background-image: var(--backdrop-image);
   background-position: center 44%;
 }
 

@@ -1,8 +1,14 @@
 /* Privacy Policy page — distinct formal Andalusian/Moroccan tiled chamber backdrop */
 /* Reuses css/about.css fixed-backdrop positioning, translucency & typography */
 
+body[data-page="privacy"] {
+  --backdrop-image: url("../assets/images/privacy-tiled-chamber.jpg");
+  --backdrop-pos-portrait: center 44%;
+  --backdrop-pos-landscape: center 42%;
+}
+
 .privacy-backdrop {
-  background-image: url("../assets/images/privacy-tiled-chamber.jpg");
+  background-image: var(--backdrop-image);
   background-position: center 46%;
 }
 

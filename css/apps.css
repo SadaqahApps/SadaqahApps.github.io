@@ -1,8 +1,14 @@
 /* Apps page — extends css/about.css fixed backdrop & translucency system */
 
+body[data-page="apps"] {
+  --backdrop-image: url("../assets/images/purpose-archway.jpg");
+  --backdrop-pos-portrait: center 42%;
+  --backdrop-pos-landscape: center 40%;
+}
+
 /* Distinct existing Maghrebi archway background asset fixed to viewport */
 .apps-backdrop {
-  background-image: url("../assets/images/purpose-archway.jpg");
+  background-image: var(--backdrop-image);
   background-position: center 44%;
 }
 

@@ -1,8 +1,14 @@
 /* Other Apps page — distinct Maghrebi arched terrace loggia backdrop */
 /* Reuses css/about.css fixed-backdrop positioning, translucency & typography */
 
+body[data-page="other-apps"] {
+  --backdrop-image: url("../assets/images/otherapps-arch-loggia.jpg");
+  --backdrop-pos-portrait: 54% 44%;
+  --backdrop-pos-landscape: center 42%;
+}
+
 .other-apps-backdrop {
-  background-image: url("../assets/images/otherapps-arch-loggia.jpg");
+  background-image: var(--backdrop-image);
   background-position: center 46%;
 }
 

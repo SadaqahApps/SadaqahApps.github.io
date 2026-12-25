@@ -1,8 +1,14 @@
 /* Open Source & Licensing page — distinct Maghrebi domed library pavilion backdrop */
 /* Reuses css/about.css fixed-backdrop positioning, translucency & typography */
 
+body[data-page="open-source"] {
+  --backdrop-image: url("../assets/images/opensource-arch-library.jpg");
+  --backdrop-pos-portrait: center 34%;
+  --backdrop-pos-landscape: center 36%;
+}
+
 .open-source-backdrop {
-  background-image: url("../assets/images/opensource-arch-library.jpg");
+  background-image: var(--backdrop-image);
   background-position: center 40%;
 }
 
