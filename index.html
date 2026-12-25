@@ -3,18 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sadaqah Apps</title>
+    <title>Sadaqah Apps — Free Islamic Applications for the Ummah</title>
     <meta
       name="description"
-      content="Modular static website foundation for Sadaqah Apps, built with plain HTML, CSS, and JavaScript for GitHub Pages."
+      content="Sadaqah Apps is an independent collection of free Islamic applications designed to make beneficial knowledge, remembrance and daily worship more accessible."
     />
     <meta property="og:title" content="Sadaqah Apps" />
     <meta
       property="og:description"
-      content="Modular static website foundation for Sadaqah Apps, built with plain HTML, CSS, and JavaScript for GitHub Pages."
+      content="Free Islamic applications designed to make beneficial knowledge, remembrance and daily worship more accessible."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/sadaqah-star-logo.svg" />
     <link rel="stylesheet" href="./css/main.css" />
   </head>
   <body data-root="." data-page="home">
@@ -23,9 +24,455 @@
     <div data-component="header"></div>
 
     <main id="main-content" class="site-main">
-      <section class="container" aria-labelledby="page-title">
-        <h1 id="page-title">Sadaqah Apps</h1>
-        <p>Homepage placeholder.</p>
+      <!-- Hero Section: Maghrebi Courtyard Majlis -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__scrim" aria-hidden="true"></div>
+        <div class="container hero__grid">
+          <!-- Left Column: Main Copy & Actions -->
+          <div class="hero__content">
+            <p class="hero__capsule">Free Islamic Applications</p>
+
+            <h1 id="hero-title" class="hero__title">
+              Technology with Purpose.<br />
+              Knowledge for the Ummah.
+            </h1>
+
+            <p class="hero__lead">
+              Free Islamic applications designed to make beneficial knowledge,
+              remembrance and daily worship more accessible.
+            </p>
+
+            <div class="hero__actions">
+              <a class="btn btn--emerald btn--lg" href="#our-applications">
+                Explore Our Apps
+              </a>
+              <a class="btn btn--terracotta btn--lg" href="#our-purpose">
+                About Sadaqah Apps
+              </a>
+            </div>
+
+            <p class="hero__promise">
+              Always free. No ads. No subscriptions. Created for the sake of Allah.
+            </p>
+          </div>
+
+          <!-- Right Column: Interactive HTML/CSS Phone Mockups -->
+          <div class="hero__showcase" aria-label="Application interface previews">
+            <div class="phone-stage">
+              <!-- Secondary Phone: Hadith Library -->
+              <div
+                class="phone phone--secondary"
+                role="img"
+                aria-label="Preview of the upcoming Hadith Library application showing Islamic book collections and a Coming Soon indicator"
+              >
+                <div class="phone__bezel">
+                  <div class="phone__island" aria-hidden="true"></div>
+                  <div class="phone__screen phone__screen--hadith">
+                    <div class="phone__statusbar" aria-hidden="true">
+                      <span>9:41</span>
+                      <span>•••</span>
+                    </div>
+
+                    <div class="hadith-ui__header">
+                      <span class="hadith-ui__eyebrow">Sadaqah Library</span>
+                      <span class="hadith-ui__title">Hadith Library</span>
+                    </div>
+
+                    <div class="hadith-ui__body">
+                      <div class="hadith-ui__list">
+                        <div class="hadith-card">
+                          <span class="hadith-card__name">Sahih al-Bukhari</span>
+                          <span class="hadith-card__sub">Authentic narrations</span>
+                        </div>
+                        <div class="hadith-card">
+                          <span class="hadith-card__name">Sahih Muslim</span>
+                          <span class="hadith-card__sub">Indexed by chapter</span>
+                        </div>
+                        <div class="hadith-card">
+                          <span class="hadith-card__name">Riyad as-Salihin</span>
+                          <span class="hadith-card__sub">Gardens of the Righteous</span>
+                        </div>
+                        <div class="hadith-card">
+                          <span class="hadith-card__name">40 Hadith Nawawi</span>
+                          <span class="hadith-card__sub">Concise foundations</span>
+                        </div>
+                      </div>
+
+                      <div class="hadith-ui__stamp" aria-hidden="true">
+                        <span>Coming Soon</span>
+                      </div>
+                    </div>
+
+                    <div class="phone__bottomnav phone__bottomnav--dark" aria-hidden="true">
+                      <span class="is-active">Library</span>
+                      <span>Search</span>
+                      <span>Saved</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Primary Phone: Supplied Daily Dhikr Application Image -->
+              <div class="phone phone--primary">
+                <div class="phone__bezel">
+                  <img
+                    class="phone__image"
+                    src="./public/assets/aistudio/Daily-Dhikr-Phone_Image_16e7c25d.jpeg"
+                    alt="Daily Dhikr application interface showing Morning Dhikr, Evening Dhikr, Before Sleep, and weekly tracking"
+                    width="619"
+                    height="1600"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Divider rule separating Hero and Applications -->
+      <div class="arch-rule" aria-hidden="true"></div>
+
+      <!-- Our Applications Section -->
+      <section class="apps-section" id="our-applications" aria-labelledby="apps-title">
+        <!-- Decorative sculpted stucco arch spandrels framing the entire section -->
+        <img
+          class="apps-section__arch apps-section__arch--left"
+          src="./assets/icons/apps-corner-arch.svg"
+          alt=""
+          aria-hidden="true"
+        />
+        <img
+          class="apps-section__arch apps-section__arch--right"
+          src="./assets/icons/apps-corner-arch.svg"
+          alt=""
+          aria-hidden="true"
+        />
+
+        <div class="container apps-section__inner">
+          <header class="section-heading">
+            <div class="ornament-heading">
+              <span class="ornament-line ornament-line--apps" aria-hidden="true"></span>
+              <span class="ornament-diamond" aria-hidden="true"></span>
+              <svg class="ornament-medallion" viewBox="0 0 28 28" width="22" height="22" aria-hidden="true">
+                <rect x="6" y="6" width="16" height="16" fill="none" stroke="#EBC98E" stroke-width="1.15" />
+                <rect x="6" y="6" width="16" height="16" fill="none" stroke="#EBC98E" stroke-width="1.15" transform="rotate(45 14 14)" />
+                <circle cx="14" cy="14" r="2.1" fill="none" stroke="#EBC98E" stroke-width="0.95" />
+              </svg>
+              <h2 id="apps-title" class="section-heading__title">Our Applications</h2>
+              <svg class="ornament-medallion" viewBox="0 0 28 28" width="22" height="22" aria-hidden="true">
+                <rect x="6" y="6" width="16" height="16" fill="none" stroke="#EBC98E" stroke-width="1.15" />
+                <rect x="6" y="6" width="16" height="16" fill="none" stroke="#EBC98E" stroke-width="1.15" transform="rotate(45 14 14)" />
+                <circle cx="14" cy="14" r="2.1" fill="none" stroke="#EBC98E" stroke-width="0.95" />
+              </svg>
+              <span class="ornament-diamond" aria-hidden="true"></span>
+              <span class="ornament-line ornament-line--apps" aria-hidden="true"></span>
+            </div>
+            <p class="section-heading__subtitle">
+              Simple, useful tools created with a purpose.
+            </p>
+          </header>
+
+          <!-- Three independent open-bottom Moorish SVG arches directly in HTML -->
+          <div class="apps-grid" data-apps-grid>
+            <!-- Arch 1: Daily Dhikr -->
+            <article class="app-arch app-arch--available" id="app-daily-dhikr">
+              <svg
+                class="app-arch__frame"
+                viewBox="0 0 320 350"
+                preserveAspectRatio="xMidYMin meet"
+                aria-hidden="true"
+              >
+                <path
+                  d="M 16,344 L 16,162 C 16,134 32,118 56,115 C 60,86 78,70 100,66 C 108,42 126,29 144,22 C 151,17 156,11 160,4 C 164,11 169,17 176,22 C 194,29 212,42 220,66 C 242,70 260,86 264,115 C 288,118 304,134 304,162 L 304,344"
+                  fill="none"
+                  stroke="#F3D9A6"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M 24,340 L 24,164 C 24,140 38,125 61,122 C 66,95 82,79 104,74 C 112,51 129,38 147,30 C 153,25 157,20 160,14 C 163,20 167,25 173,30 C 191,38 208,51 216,74 C 238,79 254,95 259,122 C 282,125 296,140 296,164 L 296,340"
+                  fill="none"
+                  stroke="#E2BC7B"
+                  stroke-width="1.1"
+                  stroke-opacity="0.72"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <div class="app-arch__content">
+                <div class="app-arch__icon">
+                  <svg class="app-icon__svg" viewBox="0 0 120 96" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="dhikrEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#1E5B47" />
+                        <stop offset="100%" stop-color="#0E2E22" />
+                      </linearGradient>
+                      <linearGradient id="dhikrGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#F7DF9B" />
+                        <stop offset="50%" stop-color="#D4AF37" />
+                        <stop offset="100%" stop-color="#A57C22" />
+                      </linearGradient>
+                    </defs>
+                    <rect x="30" y="18" width="60" height="60" rx="1.5" fill="url(#dhikrEmerald)" stroke="url(#dhikrGold)" stroke-width="1.8" />
+                    <rect x="30" y="18" width="60" height="60" rx="1.5" fill="url(#dhikrEmerald)" stroke="url(#dhikrGold)" stroke-width="1.8" transform="rotate(45 60 48)" />
+                    <rect x="35" y="23" width="50" height="50" fill="none" stroke="#ECCB7B" stroke-width="0.85" opacity="0.82" />
+                    <rect x="35" y="23" width="50" height="50" fill="none" stroke="#ECCB7B" stroke-width="0.85" opacity="0.82" transform="rotate(45 60 48)" />
+                    <g fill="#F0CF82" opacity="0.85">
+                      <circle cx="60" cy="14" r="1.4" />
+                      <circle cx="60" cy="82" r="1.4" />
+                      <circle cx="26" cy="48" r="1.4" />
+                      <circle cx="94" cy="48" r="1.4" />
+                      <circle cx="36" cy="24" r="1.25" />
+                      <circle cx="84" cy="24" r="1.25" />
+                      <circle cx="36" cy="72" r="1.25" />
+                      <circle cx="84" cy="72" r="1.25" />
+                    </g>
+                    <circle cx="60" cy="48" r="21.5" fill="#0F3326" stroke="url(#dhikrGold)" stroke-width="1.35" />
+                    <circle cx="60" cy="48" r="18.2" fill="none" stroke="#E8C670" stroke-width="0.65" opacity="0.65" stroke-dasharray="1.6 2.2" />
+                    <text
+                      x="60"
+                      y="55"
+                      text-anchor="middle"
+                      fill="#FBF0D6"
+                      font-family="'Amiri', 'Traditional Arabic', 'Scheherazade New', 'Geeza Pro', 'Noto Naskh Arabic', Georgia, serif"
+                      font-size="22"
+                      font-weight="600"
+                      direction="rtl"
+                    >ذِكْر</text>
+                  </svg>
+                </div>
+                <h3 class="app-arch__title">Daily Dhikr</h3>
+                <p class="app-arch__desc">
+                  Daily adhkar, remembrance and authentic supplications.
+                </p>
+                <p class="app-arch__meta">Android • Web</p>
+                <button
+                  type="button"
+                  class="app-arch__action app-arch__action--btn"
+                  data-app-action-btn
+                  data-app-id="daily-dhikr"
+                  aria-expanded="false"
+                  aria-controls="app-notice-panel"
+                >
+                  Download App →
+                </button>
+              </div>
+            </article>
+
+            <!-- Arch 2: Hadith Library -->
+            <article class="app-arch app-arch--coming-soon" id="app-hadith-library">
+              <svg
+                class="app-arch__frame"
+                viewBox="0 0 320 350"
+                preserveAspectRatio="xMidYMin meet"
+                aria-hidden="true"
+              >
+                <path
+                  d="M 16,344 L 16,162 C 16,134 32,118 56,115 C 60,86 78,70 100,66 C 108,42 126,29 144,22 C 151,17 156,11 160,4 C 164,11 169,17 176,22 C 194,29 212,42 220,66 C 242,70 260,86 264,115 C 288,118 304,134 304,162 L 304,344"
+                  fill="none"
+                  stroke="#F3D9A6"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M 24,340 L 24,164 C 24,140 38,125 61,122 C 66,95 82,79 104,74 C 112,51 129,38 147,30 C 153,25 157,20 160,14 C 163,20 167,25 173,30 C 191,38 208,51 216,74 C 238,79 254,95 259,122 C 282,125 296,140 296,164 L 296,340"
+                  fill="none"
+                  stroke="#E2BC7B"
+                  stroke-width="1.1"
+                  stroke-opacity="0.72"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <div class="app-arch__content">
+                <div class="app-arch__icon">
+                  <svg class="app-icon__svg" viewBox="0 0 120 96" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="rehalWoodA" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#8A5730" />
+                        <stop offset="100%" stop-color="#3E210D" />
+                      </linearGradient>
+                      <linearGradient id="rehalWoodB" x1="100%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#9A6438" />
+                        <stop offset="100%" stop-color="#482812" />
+                      </linearGradient>
+                      <linearGradient id="bookPageL" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#EAD8B5" />
+                        <stop offset="78%" stop-color="#FBF3E4" />
+                        <stop offset="100%" stop-color="#DEC69B" />
+                      </linearGradient>
+                      <linearGradient id="bookPageR" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#DEC69B" />
+                        <stop offset="22%" stop-color="#FBF3E4" />
+                        <stop offset="100%" stop-color="#E7D3AD" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M96,42 L60,62 L30,81 L42,85 L70,66 L104,46 Z" fill="url(#rehalWoodA)" stroke="#2A1407" stroke-width="1" />
+                    <path d="M24,42 L60,62 L90,81 L78,85 L50,66 L16,46 Z" fill="url(#rehalWoodB)" stroke="#2A1407" stroke-width="1" />
+                    <polygon points="60,65 64,69.5 60,74 56,69.5" fill="none" stroke="#E0BC74" stroke-width="0.9" opacity="0.72" />
+                    <path d="M16,36 L60,53 L60,58 L13,40 Z" fill="#184334" stroke="#D4AF37" stroke-width="0.9" />
+                    <path d="M104,36 L60,53 L60,58 L107,40 Z" fill="#123629" stroke="#D4AF37" stroke-width="0.9" />
+                    <path d="M17,34 L60,50 L60,54 L16,37 Z" fill="#C9A96E" />
+                    <path d="M103,34 L60,50 L60,54 L104,37 Z" fill="#B89658" />
+                    <path d="M19,29 C33,20 47,25 60,34 L60,50 C46,43 32,40 17,34 Z" fill="url(#bookPageL)" stroke="#BA9960" stroke-width="0.8" />
+                    <path d="M101,29 C87,20 73,25 60,34 L60,50 C74,43 88,40 103,34 Z" fill="url(#bookPageR)" stroke="#BA9960" stroke-width="0.8" />
+                    <g stroke="#8E6E40" stroke-width="0.95" stroke-linecap="round" opacity="0.58">
+                      <line x1="25" y1="29.5" x2="51" y2="36.5" />
+                      <line x1="24" y1="33.5" x2="50" y2="40.5" />
+                      <line x1="26" y1="37" x2="48" y2="43" />
+                      <line x1="69" y1="36.5" x2="95" y2="29.5" />
+                      <line x1="70" y1="40.5" x2="96" y2="33.5" />
+                      <line x1="72" y1="43" x2="94" y2="37" />
+                    </g>
+                    <line x1="60" y1="34" x2="60" y2="52" stroke="#9B7A43" stroke-width="0.8" opacity="0.65" />
+                    <path d="M60,48 L63,61 L60,59 L57,61 Z" fill="#D4AF37" />
+                  </svg>
+                </div>
+                <h3 class="app-arch__title">Hadith Library</h3>
+                <p class="app-arch__desc">
+                  Explore, search and organize authentic collections of hadith.
+                </p>
+                <p class="app-arch__meta">Coming Soon</p>
+                <p class="app-arch__status-note">Check Back for Updates</p>
+              </div>
+            </article>
+
+            <!-- Arch 3: Future Apps -->
+            <article class="app-arch app-arch--in-development" id="app-future-apps">
+              <svg
+                class="app-arch__frame"
+                viewBox="0 0 320 350"
+                preserveAspectRatio="xMidYMin meet"
+                aria-hidden="true"
+              >
+                <path
+                  d="M 16,344 L 16,162 C 16,134 32,118 56,115 C 60,86 78,70 100,66 C 108,42 126,29 144,22 C 151,17 156,11 160,4 C 164,11 169,17 176,22 C 194,29 212,42 220,66 C 242,70 260,86 264,115 C 288,118 304,134 304,162 L 304,344"
+                  fill="none"
+                  stroke="#F3D9A6"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M 24,340 L 24,164 C 24,140 38,125 61,122 C 66,95 82,79 104,74 C 112,51 129,38 147,30 C 153,25 157,20 160,14 C 163,20 167,25 173,30 C 191,38 208,51 216,74 C 238,79 254,95 259,122 C 282,125 296,140 296,164 L 296,340"
+                  fill="none"
+                  stroke="#E2BC7B"
+                  stroke-width="1.1"
+                  stroke-opacity="0.72"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <div class="app-arch__content">
+                <div class="app-arch__icon">
+                  <svg class="app-icon__svg" viewBox="0 0 120 96" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="fanousGlow" cx="50%" cy="50%" r="52%">
+                        <stop offset="0%" stop-color="#FFF5C4" stop-opacity="0.95" />
+                        <stop offset="48%" stop-color="#E5B64C" stop-opacity="0.45" />
+                        <stop offset="100%" stop-color="#123A2B" stop-opacity="0" />
+                      </radialGradient>
+                      <linearGradient id="starEmeraldFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#1E5B47" />
+                        <stop offset="100%" stop-color="#0E2E22" />
+                      </linearGradient>
+                      <linearGradient id="starGoldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#F7DF9B" />
+                        <stop offset="50%" stop-color="#D4AF37" />
+                        <stop offset="100%" stop-color="#A57C22" />
+                      </linearGradient>
+                    </defs>
+                    <rect x="30" y="18" width="60" height="60" rx="1.5" fill="url(#starEmeraldFill)" stroke="url(#starGoldStroke)" stroke-width="1.8" />
+                    <rect x="30" y="18" width="60" height="60" rx="1.5" fill="url(#starEmeraldFill)" stroke="url(#starGoldStroke)" stroke-width="1.8" transform="rotate(45 60 48)" />
+                    <rect x="35" y="23" width="50" height="50" fill="none" stroke="#ECCB7B" stroke-width="0.85" opacity="0.8" />
+                    <rect x="35" y="23" width="50" height="50" fill="none" stroke="#ECCB7B" stroke-width="0.85" opacity="0.8" transform="rotate(45 60 48)" />
+                    <circle cx="60" cy="49" r="22" fill="url(#fanousGlow)" />
+                    <line x1="60" y1="22" x2="60" y2="28" stroke="#F0D088" stroke-width="1.5" />
+                    <circle cx="60" cy="29" r="2.2" fill="none" stroke="#F0D088" stroke-width="1.2" />
+                    <path d="M51,39 Q60,29 69,39 Z" fill="#C99B36" stroke="#FAE8B2" stroke-width="0.9" />
+                    <path d="M50,39 L70,39 L67.5,61 L52.5,61 Z" fill="#FFF3C2" stroke="#F0D088" stroke-width="1.3" />
+                    <path d="M55,44 L60,40.5 L65,44 L65,57.5 L55,57.5 Z" fill="none" stroke="#A6741D" stroke-width="0.95" />
+                    <line x1="60" y1="41" x2="60" y2="57.5" stroke="#A6741D" stroke-width="0.9" />
+                    <path d="M52,61 L68,61 L60,70 Z" fill="#C99B36" stroke="#FAE8B2" stroke-width="0.9" />
+                    <circle cx="60" cy="72" r="1.5" fill="#F0D088" />
+                  </svg>
+                </div>
+                <h3 class="app-arch__title">Future Apps</h3>
+                <p class="app-arch__desc">
+                  New digital tools for the Muslim community in development.
+                </p>
+                <p class="app-arch__meta">In Development</p>
+                <a class="app-arch__action" href="#our-purpose">Learn More →</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Accessible inline status disclosure (no email collection or popups) -->
+          <div
+            class="app-notice"
+            id="app-notice-panel"
+            role="status"
+            aria-live="polite"
+            data-app-notice
+            hidden
+          >
+            <div class="app-notice__inner">
+              <div class="app-notice__copy">
+                <strong class="app-notice__title" data-app-notice-title></strong>
+                <p class="app-notice__body" data-app-notice-body></p>
+              </div>
+              <button
+                class="app-notice__close"
+                type="button"
+                aria-label="Dismiss message"
+                data-app-notice-close
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="arch-rule" aria-hidden="true"></div>
+
+      <!-- Our Purpose Section: Grand Maghrebi Archway -->
+      <section class="purpose" id="our-purpose" aria-labelledby="purpose-title">
+        <div class="purpose__scrim" aria-hidden="true"></div>
+        <div class="container purpose__inner">
+          <div class="purpose__content">
+            <h2 id="purpose-title" class="purpose__title">
+              Created as a Sadaqah Jariyah
+            </h2>
+            <p class="purpose__body">
+              Our mission is to provide free, high-quality digital tools for Muslims
+              worldwide. Every application in the Sadaqah Apps collection is created
+              without advertisements, subscriptions, or data monetization — built
+              solely as an ongoing charity (Sadaqah Jariyah) for the benefit of the
+              Ummah.
+            </p>
+
+            <!-- Decorative brass lantern and geometric star motif divider -->
+            <div class="purpose__divider" aria-hidden="true">
+              <span class="ornament-line ornament-line--short"></span>
+              <svg class="purpose__motif" viewBox="0 0 120 56" width="120" height="56">
+                <!-- Left small gold star -->
+                <polygon points="22,22 24.5,27.5 30,28 25.5,31.5 27,37 22,34 17,37 18.5,31.5 14,28 19.5,27.5" fill="none" stroke="#D4AF37" stroke-width="1.2" />
+                <!-- Center 8-pointed emerald & gold star with mini lantern -->
+                <rect x="44" y="12" width="32" height="32" fill="#123A2B" stroke="#D4AF37" stroke-width="1.4" />
+                <rect x="44" y="12" width="32" height="32" fill="#123A2B" stroke="#D4AF37" stroke-width="1.4" transform="rotate(45 60 28)" />
+                <path d="M55,25 Q60,18 65,25 Z" fill="#D4AF37" />
+                <rect x="55" y="25" width="10" height="10" rx="1" fill="#F8E7A2" stroke="#D4AF37" stroke-width="1" />
+                <path d="M55,35 L65,35 L60,40 Z" fill="#D4AF37" />
+                <!-- Right small gold star -->
+                <polygon points="98,22 100.5,27.5 106,28 101.5,31.5 103,37 98,34 93,37 94.5,31.5 90,28 95.5,27.5" fill="none" stroke="#D4AF37" stroke-width="1.2" />
+              </svg>
+              <span class="ornament-line ornament-line--short"></span>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
 

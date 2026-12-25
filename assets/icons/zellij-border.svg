@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 28" width="80" height="28">
+  <!-- Background emerald strip -->
+  <rect width="80" height="28" fill="#123A2B" />
+  <!-- Top & bottom fine antique gold trim lines -->
+  <rect y="0" width="80" height="2" fill="#D4AF37" />
+  <rect y="2" width="80" height="1" fill="#F2E4C8" opacity="0.65" />
+  <rect y="25" width="80" height="1" fill="#F2E4C8" opacity="0.65" />
+  <rect y="26" width="80" height="2" fill="#D4AF37" />
+  <!-- Repeating zellij geometric diamonds and 8-pointed stars -->
+  <g stroke="#F2E4C8" stroke-width="0.9" stroke-linejoin="miter">
+    <!-- Left tile -->
+    <polygon points="0,14 10,4 20,14 10,24" fill="#9B3D23" />
+    <polygon points="10,7 17,14 10,21 3,14" fill="#1B4D3E" />
+    <rect x="7.5" y="11.5" width="5" height="5" fill="#D4AF37" stroke="none" transform="rotate(45 10 14)" />
+    <!-- Center tile -->
+    <polygon points="20,14 30,4 40,14 30,24" fill="#C05A3E" />
+    <polygon points="24,8 36,8 36,20 24,20" fill="#123A2B" stroke="#D4AF37" stroke-width="0.8" />
+    <polygon points="24,8 36,8 36,20 24,20" fill="#123A2B" stroke="#D4AF37" stroke-width="0.8" transform="rotate(45 30 14)" />
+    <circle cx="30" cy="14" r="3" fill="#D4AF37" stroke="#F2E4C8" stroke-width="0.7" />
+    <!-- Right tile -->
+    <polygon points="40,14 50,4 60,14 50,24" fill="#9B3D23" />
+    <polygon points="50,7 57,14 50,21 43,14" fill="#5E7A5E" />
+    <rect x="47.5" y="11.5" width="5" height="5" fill="#D4AF37" stroke="none" transform="rotate(45 50 14)" />
+    <!-- Repeating connector tile -->
+    <polygon points="60,14 70,4 80,14 70,24" fill="#C05A3E" />
+    <polygon points="64,8 76,8 76,20 64,20" fill="#123A2B" stroke="#D4AF37" stroke-width="0.8" />
+    <polygon points="64,8 76,8 76,20 64,20" fill="#123A2B" stroke="#D4AF37" stroke-width="0.8" transform="rotate(45 70 14)" />
+    <circle cx="70" cy="14" r="3" fill="#D4AF37" stroke="#F2E4C8" stroke-width="0.7" />
+    <!-- Triangular spandrel accents -->
+    <polygon points="10,4 20,14 20,4" fill="#5E7A5E" stroke="none" opacity="0.85" />
+    <polygon points="30,4 20,14 20,4" fill="#BFA054" stroke="none" opacity="0.8" />
+    <polygon points="50,4 40,14 40,4" fill="#BFA054" stroke="none" opacity="0.8" />
+    <polygon points="50,4 60,14 60,4" fill="#5E7A5E" stroke="none" opacity="0.85" />
+    <polygon points="10,24 20,14 20,24" fill="#5E7A5E" stroke="none" opacity="0.85" />
+    <polygon points="30,24 20,14 20,24" fill="#BFA054" stroke="none" opacity="0.8" />
+    <polygon points="50,24 40,14 40,24" fill="#BFA054" stroke="none" opacity="0.8" />
+    <polygon points="50,24 60,14 60,24" fill="#5E7A5E" stroke="none" opacity="0.85" />
+    <polygon points="70,4 60,14 60,4" fill="#BFA054" stroke="none" opacity="0.8" />
+    <polygon points="70,24 60,14 60,24" fill="#BFA054" stroke="none" opacity="0.8" />
+  </g>
+</svg>

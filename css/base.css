@@ -1,8 +1,57 @@
-/* Base structural rules only. Visual design tokens will be added later. */
+/* Design tokens, reset, typography, and accessibility helpers */
+:root {
+  /* Palette: Maghrebi terracotta, Moroccan emerald, olive-sage, antique brass */
+  --terracotta: #C05A3E;
+  --terracotta-deep: #9B3D23;
+  --terracotta-dark: #742815;
+  --terracotta-light: #D46A43;
+
+  --emerald-deep: #123A2B;
+  --emerald: #1B4D3E;
+  --emerald-hover: #24614F;
+
+  --olive: #5E7A5E;
+
+  --gold: #D4AF37;
+  --gold-muted: #BFA054;
+  --gold-light: #E8CA6E;
+
+  --cream: #FBF4E9;
+  --cream-soft: #F0E3CE;
+  --cream-muted: #E0CBB0;
+  --ink-dark: #251B14;
+
+  /* Typography — local system editorial stacks (zero external requests) */
+  --font-serif: "Palatino Linotype", "Book Antiqua", Palatino, "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Optima", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-arabic: "Amiri", "Traditional Arabic", "Scheherazade New", "Geeza Pro", "Noto Naskh Arabic", Georgia, serif;
+
+  /* Motion & Layout */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --container-max: 1200px;
+}
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--emerald-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 [hidden] {
@@ -14,13 +63,46 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--cream);
+  background-color: var(--terracotta-deep);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
 }
 
 .skip-link {
   position: absolute;
   left: -9999px;
+  top: 0;
+  z-index: 1000;
+  padding: 0.75rem 1.25rem;
+  background: var(--emerald-deep);
+  color: var(--cream);
+  border: 1px solid var(--gold);
+  text-decoration: none;
 }
 
 .skip-link:focus {
-  position: static;
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
 }

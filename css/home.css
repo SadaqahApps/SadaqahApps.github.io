@@ -1,0 +1,917 @@
+/* Homepage sections: Hero Majlis, Phone Mockups, Arched Applications, Sadaqah Jariyah Archway */
+
+/* ==========================================================================
+   1. Hero Section — Courtyard Majlis Environment
+   ========================================================================== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(560px, 72vh, 720px);
+  display: flex;
+  align-items: center;
+  background-color: var(--terracotta-dark);
+  background-image: url("../assets/images/hero-majlis.jpg");
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+}
+
+/* Smooth terracotta plaster scrim preserving readability on left & rich majlis warmth on right */
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(104, 34, 17, 0.92) 0%,
+      rgba(122, 42, 22, 0.84) 36%,
+      rgba(116, 40, 21, 0.42) 60%,
+      rgba(48, 22, 12, 0.22) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(56, 20, 10, 0.25) 0%,
+      transparent 22%,
+      transparent 82%,
+      rgba(74, 24, 12, 0.45) 100%
+    );
+}
+
+.hero__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  padding-block: clamp(3rem, 6vw, 4.75rem);
+}
+
+.hero__content {
+  max-width: 35rem;
+}
+
+.hero__capsule {
+  display: inline-block;
+  margin: 0 0 1.25rem;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.72);
+  background-color: rgba(18, 58, 43, 0.82);
+  color: var(--gold-light);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero__title {
+  margin: 0 0 1.15rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.35rem, 4.2vw, 3.65rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.005em;
+  color: var(--cream);
+  text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(32, 10, 4, 0.42);
+}
+
+.hero__lead {
+  margin: 0 0 1.85rem;
+  max-width: 31rem;
+  font-size: clamp(1rem, 1.35vw, 1.12rem);
+  line-height: 1.62;
+  color: var(--cream-soft);
+  text-shadow: 0 1px 10px rgba(32, 10, 4, 0.35);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.95rem;
+  margin-bottom: 1.45rem;
+}
+
+.hero__promise {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--cream-muted);
+  letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
+   2. Realistic HTML/CSS Smartphone Mockups
+   ========================================================================== */
+.hero__showcase {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.phone-stage {
+  --phone-width: 204px;
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  height: calc(var(--phone-width) * 1600 / 619 + 40px);
+}
+
+/* Identical outer device frame, proportions, corner radii, and aspect ratio for both phones */
+.phone {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: var(--phone-width);
+  padding: 6px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #2d322f 0%, #0e1311 45%, #2a241b 100%);
+  border: 1px solid rgba(232, 202, 110, 0.42);
+  box-shadow:
+    0 24px 48px rgba(14, 7, 4, 0.62),
+    0 6px 14px rgba(14, 7, 4, 0.42),
+    inset 0 1px 1px rgba(255, 240, 200, 0.25);
+}
+
+.phone--primary {
+  z-index: 2;
+  transform: translateX(-82%);
+}
+
+.phone--secondary {
+  z-index: 1;
+  bottom: 22px;
+  transform: translateX(-18%);
+  box-shadow:
+    0 20px 38px rgba(14, 7, 4, 0.56),
+    inset 0 1px 1px rgba(255, 240, 200, 0.18);
+}
+
+.phone__bezel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 619 / 1600;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #0d2a20;
+  line-height: 0;
+}
+
+.phone__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.phone__island {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  width: 58px;
+  height: 14px;
+  border-radius: 999px;
+  background: #070a09;
+}
+
+.phone__screen {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  line-height: 1.35;
+}
+
+.phone__statusbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.42rem 1rem 0.2rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: rgba(251, 244, 233, 0.85);
+  background: var(--emerald-deep);
+}
+
+/* Primary Phone: Daily Dhikr UI */
+.phone__screen--dhikr {
+  background: #f5ecdd;
+  color: var(--ink-dark);
+}
+
+.dhikr-ui__header {
+  padding: 0.4rem 0.9rem 0.65rem;
+  text-align: center;
+  background: linear-gradient(180deg, var(--emerald-deep) 0%, var(--emerald) 100%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.55);
+}
+
+.dhikr-ui__title {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--cream);
+  letter-spacing: 0.02em;
+}
+
+.dhikr-ui__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.85rem 0.8rem 0.75rem;
+  background: radial-gradient(circle at 50% 0%, #fcf6ea 0%, #efe2cd 100%);
+}
+
+.dhikr-ui__arch-panel {
+  padding: 0.85rem 0.5rem 0.7rem;
+  text-align: center;
+  border-radius: 90px 90px 10px 10px;
+  border: 1px solid rgba(191, 160, 84, 0.55);
+  background: linear-gradient(180deg, #fffaf0 0%, #f5e8d2 100%);
+}
+
+.dhikr-ui__arabic {
+  margin: 0;
+  font-family: var(--font-arabic);
+  font-size: 1.72rem;
+  line-height: 1.4;
+  color: var(--emerald-deep);
+}
+
+.dhikr-ui__translit {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--terracotta-deep);
+  letter-spacing: 0.02em;
+}
+
+.dhikr-ui__counter-wrap {
+  text-align: center;
+}
+
+.dhikr-ui__counter {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--emerald-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.dhikr-ui__track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(18, 58, 43, 0.14);
+  overflow: hidden;
+}
+
+.dhikr-ui__fill {
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--terracotta) 0%, var(--gold) 100%);
+  transition: transform 180ms var(--ease-out);
+}
+
+.dhikr-ui__note {
+  margin: 0;
+  text-align: center;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  color: #544235;
+}
+
+.dhikr-ui__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.dhikr-ui__btn {
+  width: 100%;
+  min-height: 36px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--terracotta) 0%, var(--terracotta-deep) 100%);
+  color: var(--cream);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out), background 140ms var(--ease-out);
+}
+
+.dhikr-ui__btn:hover {
+  background: linear-gradient(180deg, var(--terracotta-light) 0%, var(--terracotta) 100%);
+}
+
+.dhikr-ui__btn:active {
+  transform: scale(0.98);
+}
+
+.dhikr-ui__btn[data-complete="true"] {
+  background: linear-gradient(180deg, var(--emerald) 0%, var(--emerald-deep) 100%);
+  border-color: var(--gold);
+}
+
+.dhikr-ui__reset {
+  align-self: center;
+  border: none;
+  background: transparent;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #6b5240;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dhikr-ui__reset:hover {
+  color: var(--terracotta-deep);
+}
+
+/* Secondary Phone: Hadith Library UI */
+.phone__screen--hadith {
+  background: linear-gradient(180deg, #164434 0%, #0e2c21 100%);
+  color: var(--cream);
+}
+
+.hadith-ui__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.45rem 0.75rem 0.6rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.hadith-ui__eyebrow {
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.hadith-ui__title {
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.hadith-ui__body {
+  position: relative;
+  flex: 1;
+  padding: 0.7rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hadith-ui__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  opacity: 0.78;
+}
+
+.hadith-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.52rem 0.62rem;
+  border-radius: 7px;
+  background: rgba(251, 244, 233, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.hadith-card__name {
+  font-family: var(--font-serif);
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.hadith-card__sub {
+  font-size: 0.6rem;
+  color: var(--cream-muted);
+}
+
+.hadith-ui__stamp {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 24%;
+  background: rgba(14, 44, 33, 0.35);
+}
+
+.hadith-ui__stamp span {
+  padding: 0.45rem 0.95rem;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #e5c365 0%, #bf9631 100%);
+  color: #162920;
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  border: 1px solid #f7e4a8;
+}
+
+/* Shared phone bottom nav bar */
+.phone__bottomnav {
+  display: flex;
+  justify-content: space-around;
+  padding: 0.45rem 0.4rem 0.55rem;
+  font-size: 0.58rem;
+  border-top: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.phone__bottomnav--emerald {
+  background: var(--emerald-deep);
+  color: rgba(240, 227, 206, 0.68);
+}
+
+.phone__bottomnav--dark {
+  background: #0a2018;
+  color: rgba(240, 227, 206, 0.65);
+}
+
+.phone__bottomnav .is-active {
+  color: var(--gold-light);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   3. Our Applications Section — Arched Terracotta Framing
+   ========================================================================== */
+.apps-section {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2.1rem, 3.6vw, 2.75rem) clamp(1.5rem, 2.5vw, 2.1rem);
+  background:
+    radial-gradient(ellipse 64% 58% at 50% 48%, rgba(206, 102, 60, 0.3) 0%, transparent 72%),
+    radial-gradient(ellipse 38% 65% at 12% 88%, rgba(110, 35, 14, 0.28) 0%, transparent 70%),
+    radial-gradient(ellipse 38% 65% at 88% 88%, rgba(110, 35, 14, 0.28) 0%, transparent 70%),
+    linear-gradient(180deg, #b04e2f 0%, #a24528 58%, #933b20 100%);
+}
+
+/* Full-height sculpted stucco corner arch spandrels */
+.apps-section__arch {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(120px, 12vw, 195px);
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.apps-section__arch--left {
+  left: 0;
+}
+
+.apps-section__arch--right {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.apps-section__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.apps-section .section-heading {
+  margin-bottom: clamp(1.15rem, 2.2vw, 1.6rem);
+}
+
+.apps-section .ornament-heading {
+  gap: 0.6rem;
+}
+
+.apps-section .section-heading__title {
+  font-size: clamp(1.85rem, 2.9vw, 2.35rem);
+  color: #fdf3e3;
+  letter-spacing: 0.01em;
+}
+
+.apps-section .section-heading__subtitle {
+  margin-top: 0.28rem;
+  font-size: clamp(0.88rem, 1.15vw, 0.96rem);
+  color: #f3e1c9;
+}
+
+.ornament-line--apps {
+  width: clamp(2.8rem, 8vw, 6.2rem);
+  background: linear-gradient(90deg, transparent, rgba(235, 201, 142, 0.85));
+}
+
+.ornament-heading .ornament-line--apps:last-child {
+  background: linear-gradient(90deg, rgba(235, 201, 142, 0.85), transparent);
+}
+
+.ornament-diamond {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  border: 1px solid rgba(235, 201, 142, 0.85);
+  flex-shrink: 0;
+}
+
+.ornament-medallion {
+  flex-shrink: 0;
+  opacity: 0.92;
+}
+
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.4vw, 2rem);
+  align-items: stretch;
+  max-width: 980px;
+  margin-inline: auto;
+}
+
+/* Open architectural niche — no fill, no card box, no drop shadow, open bottom */
+.app-arch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 320 / 350;
+  min-height: 315px;
+  overflow: visible;
+}
+
+.app-arch__frame {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.app-arch__content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 25% 14% 7%;
+}
+
+.app-arch__icon {
+  width: 100px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.45rem;
+}
+
+.app-icon__svg {
+  width: 100%;
+  height: 100%;
+}
+
+.app-arch__title {
+  margin: 0 0 0.38rem;
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 600;
+  color: #fff6ea;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.app-arch__desc {
+  margin: 0 0 0.78rem;
+  font-size: 0.85rem;
+  line-height: 1.46;
+  color: #f3e1c9;
+  max-width: 14.5rem;
+}
+
+/* Quiet, understated platform / status badge matching the terracotta palette */
+.app-arch__meta {
+  display: inline-block;
+  margin: auto 0 0.62rem;
+  padding: 0.18rem 0.72rem;
+  border-radius: 999px;
+  background-color: rgba(114, 38, 17, 0.34);
+  border: 1px solid rgba(242, 214, 169, 0.32);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #f5e2c4;
+  line-height: 1.25;
+}
+
+.app-arch__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0.15rem 0.45rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #f9e6c4;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+
+.app-arch__action--btn {
+  background: transparent;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  cursor: pointer;
+}
+
+.app-arch__action:hover {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold-light);
+}
+
+/* Non-interactive status message for Hadith Library */
+.app-arch__status-note {
+  margin: 0;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #ebd5b4;
+  letter-spacing: 0.015em;
+}
+
+/* Inline accessible status disclosure panel */
+.app-notice {
+  max-width: 720px;
+  margin: 0.75rem auto 2rem;
+  border-radius: 8px;
+  background: rgba(18, 58, 43, 0.92);
+  border: 1px solid rgba(212, 175, 55, 0.65);
+  box-shadow: 0 12px 28px rgba(32, 10, 4, 0.35);
+}
+
+.app-notice__inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.15rem 1.35rem;
+}
+
+.app-notice__title {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--gold-light);
+}
+
+.app-notice__body {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--cream-soft);
+}
+
+.app-notice__close {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 5px;
+  background: transparent;
+  border: 1px solid rgba(232, 202, 110, 0.55);
+  color: var(--cream);
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.app-notice__close:hover {
+  border-color: var(--gold-light);
+  color: var(--gold-light);
+}
+
+/* ==========================================================================
+   4. Our Purpose Section — Grand Maghrebi Archway
+   ========================================================================== */
+.purpose {
+  position: relative;
+  min-height: clamp(380px, 46vw, 480px);
+  display: flex;
+  align-items: center;
+  background-color: var(--terracotta-dark);
+  background-image: url("../assets/images/purpose-archway.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Soft central scrim ensuring text contrast inside the arch while keeping lanterns & zellij sharp */
+.purpose__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 48% 68% at 50% 48%,
+    rgba(66, 22, 10, 0.72) 0%,
+    rgba(66, 22, 10, 0.42) 60%,
+    rgba(28, 12, 6, 0.18) 100%
+  );
+}
+
+.purpose__inner {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(3.25rem, 6vw, 4.75rem);
+}
+
+.purpose__content {
+  max-width: 37rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.purpose__title {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.3vw, 2.65rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--cream);
+  text-wrap: balance;
+  text-shadow: 0 2px 14px rgba(24, 8, 4, 0.55);
+}
+
+.purpose__body {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+  line-height: 1.68;
+  color: var(--cream);
+  text-shadow: 0 1px 10px rgba(24, 8, 4, 0.5);
+}
+
+.purpose__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.6rem;
+}
+
+.purpose__motif {
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 10px rgba(20, 8, 4, 0.45));
+}
+
+/* ==========================================================================
+   5. Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .apps-section__arch {
+    opacity: 0.55;
+    width: 100px;
+  }
+
+  .apps-grid {
+    gap: 1rem;
+  }
+
+  .app-arch__content {
+    padding: 23% 12% 6%;
+  }
+
+  .app-arch__icon {
+    width: 88px;
+    height: 70px;
+  }
+
+  .app-arch__desc {
+    font-size: 0.8rem;
+  }
+
+  .phone-stage {
+    --phone-width: 188px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    background-position: 68% center;
+  }
+
+  .hero__scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(104, 34, 17, 0.88) 0%,
+      rgba(116, 40, 21, 0.74) 55%,
+      rgba(74, 24, 12, 0.58) 100%
+    );
+  }
+
+  .hero__grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-block: 3rem 3.5rem;
+  }
+
+  .hero__content {
+    margin-inline: auto;
+  }
+
+  .hero__lead {
+    margin-inline: auto;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .phone-stage {
+    --phone-width: 184px;
+    margin-inline: auto;
+  }
+
+  .apps-section__arch {
+    display: none;
+  }
+
+  .apps-section {
+    padding-bottom: 2.25rem;
+  }
+
+  .apps-grid {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+    gap: 2rem;
+  }
+
+  .app-arch {
+    min-height: 330px;
+  }
+
+  .app-arch__content {
+    padding: 26% 14% 7%;
+  }
+
+  .purpose {
+    background-position: center center;
+  }
+
+  .purpose__scrim {
+    background: rgba(58, 20, 10, 0.64);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .phone-stage {
+    --phone-width: 158px;
+    max-width: 320px;
+  }
+
+  .dhikr-ui__arabic {
+    font-size: 1.48rem;
+  }
+
+  .dhikr-ui__counter {
+    font-size: 1.45rem;
+  }
+
+  .app-notice__inner {
+    flex-direction: column;
+  }
+}

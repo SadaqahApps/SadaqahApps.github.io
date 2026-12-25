@@ -1,14 +1,13 @@
 import { SITE_CONFIG } from './config/site.js';
 import { loadAllComponents } from './components/loader.js';
 import { initPrimaryNavigation } from './components/navigation.js';
+import { initFooter } from './components/footer.js';
+import { initApplicationsSection } from './components/apps.js';
+import { initDhikrPreview } from './components/dhikr-preview.js';
 
 function hydrateSiteMeta() {
   document.querySelectorAll('[data-site-name]').forEach((el) => {
     el.textContent = SITE_CONFIG.name;
-  });
-
-  document.querySelectorAll('[data-footer-text]').forEach((el) => {
-    el.textContent = SITE_CONFIG.footerText;
   });
 }
 
@@ -17,6 +16,9 @@ async function bootstrap() {
     await loadAllComponents();
     hydrateSiteMeta();
     initPrimaryNavigation();
+    initFooter();
+    initApplicationsSection();
+    initDhikrPreview();
     document.dispatchEvent(new CustomEvent('sadaqah:ready', { detail: { config: SITE_CONFIG } }));
   } catch (error) {
     console.error('Site initialization error:', error);

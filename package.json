@@ -1,0 +1,14 @@
+{
+  "name": "sadaqah-apps",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node -e \"console.log('Static HTML/CSS/JS site: no build required for GitHub Pages.')\"",
+    "lint": "node --input-type=module -e \"import { execSync } from 'node:child_process'; const files = ['server.mjs','js/main.js','js/config/site.js','js/utils/paths.js','js/components/loader.js','js/components/navigation.js','js/components/footer.js','js/components/apps.js','js/components/dhikr-preview.js','apps/_template/js/app.js']; for (const f of files) execSync('node --input-type=module --check < ' + f, { stdio: 'inherit' }); console.log('All JS files valid.');\""
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

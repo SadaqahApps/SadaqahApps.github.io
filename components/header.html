@@ -1,8 +1,41 @@
 <header class="site-header">
+  <div class="zellij-band" aria-hidden="true"></div>
   <div class="container site-header__inner">
-    <a class="site-header__brand" data-href="" data-site-name>Sadaqah Apps</a>
-    <nav class="site-nav" aria-label="Primary">
-      <ul class="site-nav__list" data-nav-list></ul>
-    </nav>
+    <a class="site-brand" data-href="" aria-label="Sadaqah Apps home">
+      <img
+        class="site-brand__mark"
+        data-src="assets/icons/sadaqah-star-logo.svg"
+        alt=""
+        width="38"
+        height="38"
+        aria-hidden="true"
+      />
+      <span class="site-brand__wordmark" data-site-name>Sadaqah Apps</span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-navigation"
+      aria-label="Toggle navigation menu"
+      data-nav-toggle
+    >
+      <span class="nav-toggle__bar" aria-hidden="true"></span>
+      <span class="nav-toggle__bar" aria-hidden="true"></span>
+      <span class="nav-toggle__bar" aria-hidden="true"></span>
+    </button>
+
+    <div class="site-header__menu" id="primary-navigation" data-nav-menu>
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="site-nav__list" data-nav-list></ul>
+      </nav>
+
+      <div class="site-header__cta-wrap">
+        <a class="btn btn--emerald site-header__cta" data-header-cta href="#our-applications">
+          Download Apps
+        </a>
+      </div>
+    </div>
   </div>
 </header>

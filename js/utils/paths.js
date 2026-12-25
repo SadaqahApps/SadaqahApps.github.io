@@ -11,9 +11,25 @@ export function getRootPath() {
   return declared.replace(/\/+$/, '');
 }
 
+export function isHomePage() {
+  return document.body?.dataset?.page === 'home';
+}
+
 export function resolvePath(relativePath = '') {
+  const value = String(relativePath);
+  if (/^https?:\/\//i.test(value) || value.startsWith('mailto:')) {
+    return value;
+  }
+
+  if (value.startsWith('#')) {
+    if (isHomePage()) {
+      return value;
+    }
+    return `${getRootPath()}/${value}`;
+  }
+
   const root = getRootPath();
-  const cleanTarget = String(relativePath).replace(/^\/+/, '');
+  const cleanTarget = value.replace(/^\/+/, '');
   if (!cleanTarget) {
     return `${root}/`;
   }
@@ -29,6 +45,9 @@ export function normalizePathname(pathname) {
 }
 
 export function isCurrentPath(relativePath = '') {
+  if (String(relativePath).startsWith('#')) {
+    return false;
+  }
   const resolvedUrl = new URL(resolvePath(relativePath), window.location.href);
   return normalizePathname(resolvedUrl.pathname) === normalizePathname(window.location.pathname);
 }

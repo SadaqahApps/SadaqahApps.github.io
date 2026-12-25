@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Sadaqah Apps geometric star">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E7C867" />
+      <stop offset="50%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#9A7B26" />
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E5C49" />
+      <stop offset="100%" stop-color="#0E2E22" />
+    </linearGradient>
+  </defs>
+  <!-- Outer 8-pointed Maghrebi star (Rub el Hizb) -->
+  <rect x="13" y="13" width="38" height="38" rx="1.5" fill="url(#emeraldGrad)" stroke="url(#goldGrad)" stroke-width="2" />
+  <rect x="13" y="13" width="38" height="38" rx="1.5" fill="url(#emeraldGrad)" stroke="url(#goldGrad)" stroke-width="2" transform="rotate(45 32 32)" />
+  <!-- Re-stroke inner overlapping gold weave -->
+  <rect x="16" y="16" width="32" height="32" fill="none" stroke="#E7C867" stroke-width="0.9" opacity="0.85" />
+  <rect x="16" y="16" width="32" height="32" fill="none" stroke="#E7C867" stroke-width="0.9" opacity="0.85" transform="rotate(45 32 32)" />
+  <!-- Inner emerald medallion -->
+  <circle cx="32" cy="32" r="12" fill="url(#emeraldGrad)" stroke="url(#goldGrad)" stroke-width="1.5" />
+  <!-- Fine 8-pointed inner rosette -->
+  <polygon points="32,21 34.8,27.2 41,25 38.8,31.2 45,32 38.8,34.8 41,41 34.8,38.8 32,45 29.2,38.8 23,41 25.2,34.8 19,32 25.2,29.2 23,23 29.2,25.2" fill="none" stroke="url(#goldGrad)" stroke-width="1.1" transform="scale(0.82) translate(7 7)" />
+  <circle cx="32" cy="32" r="3.4" fill="url(#goldGrad)" />
+  <circle cx="32" cy="32" r="1.4" fill="#123A2B" />
+</svg>

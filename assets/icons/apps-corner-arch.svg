@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 420" preserveAspectRatio="xMinYMin slice">
+  <defs>
+    <linearGradient id="spandrelBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C8754E" stop-opacity="0.58" />
+      <stop offset="45%" stop-color="#A54A2C" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="#8A371E" stop-opacity="0.45" />
+    </linearGradient>
+    <linearGradient id="jambShade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6B2511" stop-opacity="0.65" />
+      <stop offset="55%" stop-color="#9A3F23" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#C97952" stop-opacity="0.2" />
+    </linearGradient>
+    <pattern id="stuccoLattice" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M11,1 L21,11 L11,21 L1,11 Z" fill="none" stroke="#F0CFA0" stroke-width="0.9" opacity="0.48" />
+      <path d="M11,4.5 L17.5,11 L11,17.5 L4.5,11 Z" fill="none" stroke="#782912" stroke-width="0.8" opacity="0.42" />
+      <circle cx="11" cy="11" r="2.2" fill="#E8C28B" opacity="0.4" />
+      <circle cx="0" cy="0" r="1.4" fill="#F0CFA0" opacity="0.35" />
+      <circle cx="22" cy="0" r="1.4" fill="#F0CFA0" opacity="0.35" />
+      <circle cx="0" cy="22" r="1.4" fill="#F0CFA0" opacity="0.35" />
+      <circle cx="22" cy="22" r="1.4" fill="#F0CFA0" opacity="0.35" />
+    </pattern>
+    <clipPath id="spandrelClip">
+      <path d="M0,0 L216,0 L216,14 C130,18 68,54 44,132 L44,420 L0,420 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- Sculpted side pilaster shadow -->
+  <path d="M0,0 L216,0 C118,16 56,64 38,148 L38,420 L0,420 Z" fill="url(#jambShade)" />
+
+  <!-- Carved stucco recessed corner spandrel panel -->
+  <g clip-path="url(#spandrelClip)">
+    <rect x="0" y="0" width="220" height="420" fill="url(#spandrelBase)" />
+    <path d="M6,6 L186,6 C106,20 56,62 34,130 L6,130 Z" fill="url(#stuccoLattice)" stroke="#EBCAA0" stroke-width="1" opacity="0.88" />
+    <path d="M12,12 L152,12 C94,28 54,62 36,112" fill="none" stroke="#F4D8B1" stroke-width="1" opacity="0.65" />
+    <!-- Vertical carved panel strip on jamb -->
+    <rect x="6" y="140" width="22" height="280" fill="url(#stuccoLattice)" opacity="0.4" />
+  </g>
+
+  <!-- Bold sculpted outer arch molding -->
+  <path d="M216,6 C116,18 54,66 36,154 L36,420" fill="none" stroke="#5A1E0E" stroke-width="5" opacity="0.45" />
+  <path d="M216,10 C120,22 58,68 40,154 L40,420" fill="none" stroke="#EBC795" stroke-width="2.2" opacity="0.78" />
+  <path d="M216,16 C126,28 66,72 48,154 L48,420" fill="none" stroke="#D7A76B" stroke-width="1" opacity="0.52" />
+  <!-- Top horizontal cornice line -->
+  <line x1="0" y1="6" x2="216" y2="6" stroke="#EBC795" stroke-width="1.2" opacity="0.65" />
+  <line x1="0" y1="12" x2="188" y2="12" stroke="#6E2813" stroke-width="1" opacity="0.5" />
+</svg>
