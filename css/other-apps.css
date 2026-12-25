@@ -1,0 +1,142 @@
+/* Other Apps page — distinct Maghrebi arched terrace loggia backdrop */
+/* Reuses css/about.css fixed-backdrop positioning, translucency & typography */
+
+.other-apps-backdrop {
+  background-image: url("../assets/images/otherapps-arch-loggia.jpg");
+  background-position: center 46%;
+}
+
+.other-apps-backdrop::after {
+  background:
+    radial-gradient(
+      ellipse 88% 76% at 50% 42%,
+      rgba(62, 22, 11, 0.22) 0%,
+      rgba(32, 12, 7, 0.5) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(40, 14, 7, 0.38) 0%,
+      rgba(60, 21, 10, 0.24) 30%,
+      rgba(50, 18, 9, 0.38) 74%,
+      rgba(16, 40, 30, 0.54) 100%
+    );
+}
+
+/* Central stately Coming Soon showcase panel */
+.other-apps-article {
+  text-align: center;
+}
+
+.coming-soon-stage {
+  position: relative;
+  max-width: 38rem;
+  margin: 0.5rem auto 2.25rem;
+  padding: clamp(2rem, 4.5vw, 3rem) clamp(1.4rem, 4vw, 2.5rem);
+  background-color: rgba(18, 58, 43, 0.38);
+  border-top: 1px solid rgba(232, 202, 110, 0.62);
+  border-bottom: 1px solid rgba(232, 202, 110, 0.62);
+  border-left: 1px solid rgba(232, 202, 110, 0.22);
+  border-right: 1px solid rgba(232, 202, 110, 0.22);
+  border-radius: 6px;
+}
+
+/* Subtle brass arched crown motif above the Coming Soon heading */
+.coming-soon-emblem {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto 1.15rem;
+}
+
+.coming-soon-emblem svg {
+  display: block;
+  width: 72px;
+  height: 44px;
+  filter: drop-shadow(0 2px 10px rgba(14, 6, 2, 0.45));
+}
+
+.coming-soon-heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 2.95rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  color: var(--gold-light);
+  text-shadow:
+    0 2px 16px rgba(14, 6, 2, 0.85),
+    0 1px 3px rgba(12, 4, 2, 0.92);
+}
+
+.coming-soon-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin: 1.25rem auto 1.5rem;
+}
+
+.coming-soon-rule__line {
+  height: 1px;
+  width: clamp(2rem, 8vw, 4.75rem);
+  background: linear-gradient(90deg, transparent, rgba(232, 202, 110, 0.72), transparent);
+}
+
+.coming-soon-rule__diamond {
+  width: 6px;
+  height: 6px;
+  background-color: var(--gold-light);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  opacity: 0.92;
+}
+
+.other-apps-prose {
+  max-width: 34rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.other-apps-prose p {
+  margin: 0 0 1.15rem;
+  font-size: clamp(1rem, 1.22vw, 1.06rem);
+  line-height: 1.78;
+  color: var(--cream);
+}
+
+.other-apps-prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* Dignified closing Check Back Soon callout */
+.other-apps-closing {
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+  padding-top: clamp(1.75rem, 3.5vw, 2.25rem);
+  border-top: 1px solid rgba(232, 202, 110, 0.3);
+}
+
+.other-apps-closing__message {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: var(--gold-light);
+  text-shadow:
+    0 2px 14px rgba(14, 6, 2, 0.8),
+    0 1px 2px rgba(12, 4, 2, 0.9);
+}
+
+/* Responsive adjustments */
+@media (max-width: 720px) {
+  .coming-soon-stage {
+    padding: 1.75rem 1.15rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .coming-soon-stage {
+    margin-bottom: 1.75rem;
+    padding: 1.5rem 0.95rem;
+  }
+}

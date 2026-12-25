@@ -16,6 +16,7 @@ export const SITE_CONFIG = {
   navItems: [
     { label: 'Home', path: '/' },
     { label: 'Apps', path: '/apps/' },
+    { label: 'Other Apps', path: '/other-apps/' },
     { label: 'About', path: '/about-us/' },
     { label: 'Contact', path: '/contact-us/' },
   ],
