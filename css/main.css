@@ -1,0 +1,6 @@
+/* Structural stylesheet entry point.
+ * Import order keeps resets, layout rules, and shared component styles separated.
+ */
+@import "./base.css";
+@import "./layout.css";
+@import "./components.css";

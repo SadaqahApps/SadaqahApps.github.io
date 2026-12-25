@@ -1,0 +1,6 @@
+{
+  "name": "Sadaqah Apps",
+  "description": "Modular static website foundation for Sadaqah Apps, built with plain HTML, CSS, and JavaScript for GitHub Pages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
