@@ -1,5 +1,5 @@
 import { SITE_CONFIG } from '../config/site.js';
-import { isCurrentPath, resolvePath } from '../utils/paths.js';
+import { isCurrentPath, isHomePage, resolvePath } from '../utils/paths.js';
 
 function createStarSeparator() {
   const sep = document.createElement('span');
@@ -34,7 +34,10 @@ export function renderNavItems(listElement, items, options = {}) {
     link.href = resolvePath(item.path);
     link.textContent = item.label;
 
-    if (isCurrentPath(item.path)) {
+    if (
+      isCurrentPath(item.path) ||
+      (isHomePage() && SITE_CONFIG.url && item.path === SITE_CONFIG.url)
+    ) {
       link.setAttribute('aria-current', 'page');
     }
 

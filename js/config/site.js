@@ -5,14 +5,16 @@
  */
 export const SITE_CONFIG = {
   name: 'Sadaqah Apps',
+  url: 'https://sadaqahapps.github.io',
 
   /**
    * Primary header navigation links.
-   * Use "" for the homepage, "#section-id" for homepage anchors, or folder
-   * paths ending with "/" for standalone subpages (e.g. "pages/about/").
+   * Use SITE_CONFIG.url or "" for the homepage, "#section-id" for homepage
+   * anchors, or folder paths ending with "/" for standalone subpages (e.g.
+   * "pages/about/").
    */
   navItems: [
-    { label: 'Home', path: '' },
+    { label: 'Home', path: 'https://sadaqahapps.github.io' },
     { label: 'Apps', path: '#our-applications' },
     { label: 'About', path: '#our-purpose' },
     { label: 'Contact', path: '#footer-contact' },
@@ -78,7 +80,7 @@ export const SITE_CONFIG = {
   footer: {
     statement: 'Free applications. Beneficial knowledge. By the permission of Allah.',
     exploreLinks: [
-      { label: 'Home', path: '' },
+      { label: 'Home', path: 'https://sadaqahapps.github.io' },
       { label: 'Apps', path: '#our-applications' },
       { label: 'About', path: '#our-purpose' },
       { label: 'Contact', path: '#footer-contact' },

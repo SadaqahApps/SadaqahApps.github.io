@@ -49,5 +49,8 @@ export function isCurrentPath(relativePath = '') {
     return false;
   }
   const resolvedUrl = new URL(resolvePath(relativePath), window.location.href);
+  if (resolvedUrl.origin !== window.location.origin) {
+    return false;
+  }
   return normalizePathname(resolvedUrl.pathname) === normalizePathname(window.location.pathname);
 }
