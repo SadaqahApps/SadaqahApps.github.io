@@ -1,0 +1,536 @@
+/* Apps page — extends css/about.css fixed backdrop & translucency system */
+
+/* Distinct existing Maghrebi archway background asset fixed to viewport */
+.apps-backdrop {
+  background-image: url("../assets/images/purpose-archway.jpg");
+  background-position: center 44%;
+}
+
+.apps-backdrop::after {
+  background:
+    radial-gradient(
+      ellipse 92% 76% at 50% 42%,
+      rgba(64, 22, 10, 0.24) 0%,
+      rgba(36, 12, 6, 0.54) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(44, 14, 7, 0.42) 0%,
+      rgba(64, 21, 10, 0.28) 28%,
+      rgba(54, 18, 9, 0.38) 72%,
+      rgba(16, 40, 30, 0.56) 100%
+    );
+}
+
+/* Wider showcase container than the single-column reading pages */
+.apps-shell {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.apps-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+/* Shared translucent panel matching About Us transparency (no blur, no opaque slab) */
+.apps-panel {
+  position: relative;
+  background-color: rgba(58, 20, 10, 0.36);
+  border: 1px solid rgba(232, 202, 110, 0.32);
+  border-radius: 10px;
+  box-shadow:
+    0 14px 40px rgba(14, 6, 3, 0.3),
+    inset 0 1px 0 rgba(251, 244, 233, 0.12);
+  padding: clamp(2rem, 4.5vw, 3.35rem) clamp(1.4rem, 4.5vw, 3.35rem);
+  text-shadow:
+    0 1px 10px rgba(18, 6, 2, 0.78),
+    0 1px 2px rgba(14, 4, 2, 0.9);
+}
+
+#daily-dhikr,
+#hadith-library,
+#future-apps {
+  scroll-margin-top: clamp(6.5rem, 10vw, 7.5rem);
+}
+
+.apps-panel::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(232, 202, 110, 0.18);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   1. Page Introduction
+   ========================================================================== */
+.apps-intro {
+  text-align: center;
+  padding-block: clamp(2.15rem, 4.5vw, 3.15rem);
+}
+
+.apps-intro__lead {
+  margin: 0.9rem auto 0;
+  max-width: 44rem;
+  font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+  line-height: 1.72;
+  color: var(--cream);
+}
+
+.apps-intro__promise {
+  margin: 1.15rem auto 0;
+  max-width: 40rem;
+  font-family: var(--font-serif);
+  font-size: clamp(0.98rem, 1.25vw, 1.08rem);
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--gold-light);
+}
+
+/* ==========================================================================
+   2. Daily Dhikr Showcase — 2-Column Split with Android Mockup
+   ========================================================================== */
+.apps-kicker {
+  margin: 0 0 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.apps-showcase-title {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.95rem, 3.4vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: 0.005em;
+  color: var(--cream);
+  text-wrap: balance;
+  text-shadow:
+    0 2px 16px rgba(18, 6, 2, 0.84),
+    0 1px 3px rgba(14, 4, 2, 0.92);
+}
+
+.apps-showcase-lead {
+  margin: 0 0 1.4rem;
+  max-width: 34rem;
+  font-size: clamp(1.02rem, 1.3vw, 1.12rem);
+  line-height: 1.68;
+  color: var(--cream);
+}
+
+.apps-dhikr-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 4rem);
+}
+
+.apps-features-heading {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--gold-light);
+}
+
+.apps-feature-list {
+  list-style: none;
+  margin: 0 0 1.85rem;
+  padding: 0;
+  display: grid;
+  gap: 0.72rem;
+}
+
+.apps-feature-list li {
+  position: relative;
+  padding-left: 1.45rem;
+  font-size: clamp(0.98rem, 1.15vw, 1.03rem);
+  line-height: 1.6;
+  color: var(--cream);
+}
+
+.apps-feature-list li::before {
+  content: "";
+  position: absolute;
+  left: 0.18rem;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  background-color: var(--gold-light);
+  transform: rotate(45deg);
+  opacity: 0.92;
+}
+
+/* Action buttons row */
+.apps-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1rem;
+}
+
+.apps-actions .btn {
+  text-shadow: none;
+}
+
+/* Reserved / Coming Soon button treatment — never 404s, clearly marked */
+.apps-btn--reserved {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  cursor: default;
+  background-color: rgba(58, 20, 10, 0.44);
+  border-color: rgba(232, 202, 110, 0.48);
+  color: var(--cream-soft);
+}
+
+.apps-btn--reserved:hover {
+  transform: none;
+  background-color: rgba(58, 20, 10, 0.48);
+  border-color: rgba(232, 202, 110, 0.58);
+}
+
+.apps-btn__status {
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--gold-light);
+  opacity: 0.95;
+}
+
+.apps-actions__note {
+  margin: 0.85rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--cream-muted);
+}
+
+/* Realistic Android Smartphone Mockup with Future-Video-Ready Media Slot */
+.device-showcase {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.android-device {
+  position: relative;
+  width: min(100%, 268px);
+  padding: 10px 8px 11px;
+  border-radius: 36px;
+  background: linear-gradient(145deg, #353937 0%, #101412 38%, #1d211f 68%, #2e271d 100%);
+  border: 1px solid rgba(232, 202, 110, 0.46);
+  box-shadow:
+    0 28px 58px rgba(10, 5, 2, 0.62),
+    0 8px 18px rgba(10, 5, 2, 0.44),
+    inset 0 1px 1px rgba(255, 240, 200, 0.28),
+    inset 0 -1px 1px rgba(255, 240, 200, 0.1);
+}
+
+/* Physical Android side keys (volume rocker & power button) */
+.android-device::before,
+.android-device::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(180deg, #4b4f4c 0%, #1a1f1c 100%);
+}
+
+.android-device::before {
+  top: 22%;
+  height: 54px;
+}
+
+.android-device::after {
+  top: 36%;
+  height: 30px;
+}
+
+/* Subtle Android earpiece speaker & punch-hole camera */
+.android-device__speaker {
+  position: relative;
+  width: 44px;
+  height: 3px;
+  margin: 0 auto 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.android-device__screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 619 / 1600;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #0d2a20;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Subtle punch-hole camera dot sitting cleanly at top edge of display */
+.android-device__camera {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2d3e46 0%, #070909 70%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+/* Subtle diagonal glass sheen reflection along bezel */
+.android-device__sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 248, 228, 0.11) 0%,
+    rgba(255, 248, 228, 0.03) 26%,
+    transparent 44%
+  );
+}
+
+/* Reusable screen media slot — accepts <img> now or looping <video> later */
+.android-screen__media {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  line-height: 0;
+}
+
+.android-screen__asset {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   3. Hadith Library Showcase — Alternating Visual + Planned Features Grid
+   ========================================================================== */
+.apps-hadith-top {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 3.75rem);
+  padding-bottom: clamp(2rem, 4vw, 2.75rem);
+  border-bottom: 1px solid rgba(232, 202, 110, 0.24);
+}
+
+.hadith-visual {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 10px;
+  border: 1px solid rgba(232, 202, 110, 0.34);
+  background-color: rgba(18, 58, 43, 0.36);
+}
+
+.hadith-visual__svg {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 12px 24px rgba(10, 6, 3, 0.42));
+}
+
+.apps-planned-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-top: clamp(1.85rem, 3.5vw, 2.4rem);
+  margin-bottom: 1.45rem;
+}
+
+.apps-planned-heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.apps-planned-note {
+  margin: 0;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.apps-planned-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.1rem, 2.5vw, 1.5rem);
+}
+
+.planned-group {
+  padding: 1.4rem 1.35rem;
+  border-radius: 6px;
+  border: 1px solid rgba(232, 202, 110, 0.28);
+  background-color: rgba(18, 58, 43, 0.3);
+}
+
+.planned-group__title {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--gold-light);
+}
+
+.planned-group__intro {
+  margin: 0 0 0.85rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--cream-soft);
+}
+
+.planned-group .apps-feature-list {
+  margin: 0;
+  gap: 0.52rem;
+}
+
+.planned-group .apps-feature-list li {
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   4. Future Applications & Suggestions
+   ========================================================================== */
+.apps-future {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.apps-future__motif {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 1.15rem;
+  display: block;
+  filter: drop-shadow(0 8px 18px rgba(10, 6, 3, 0.38));
+}
+
+.apps-future__body {
+  margin: 0 auto 1.85rem;
+  max-width: 39rem;
+  font-size: clamp(1rem, 1.25vw, 1.07rem);
+  line-height: 1.72;
+  color: var(--cream);
+}
+
+.apps-future__invite {
+  padding-top: 1.65rem;
+  border-top: 1px solid rgba(232, 202, 110, 0.28);
+}
+
+.apps-future__invite-title {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.2vw, 1.58rem);
+  font-weight: 600;
+  color: var(--gold-light);
+}
+
+.apps-future__invite-text {
+  margin: 0 auto 1.55rem;
+  max-width: 36rem;
+  font-size: clamp(0.98rem, 1.2vw, 1.04rem);
+  line-height: 1.7;
+  color: var(--cream);
+}
+
+.apps-future .btn {
+  text-shadow: none;
+}
+
+/* ==========================================================================
+   5. Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 860px) {
+  .apps-dhikr-grid {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .apps-hadith-top {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .hadith-visual__svg {
+    max-width: 240px;
+  }
+
+  .apps-planned-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .android-device {
+    width: min(100%, 244px);
+  }
+}
+
+@media (max-width: 600px) {
+  .apps-panel {
+    padding: 1.75rem 1.2rem;
+    border-radius: 8px;
+  }
+
+  .apps-panel::before {
+    inset: 7px;
+  }
+
+  .apps-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .apps-actions .btn,
+  .apps-future .btn {
+    width: 100%;
+  }
+
+  .android-device {
+    width: min(100%, 220px);
+    padding: 9px 7px 10px;
+    border-radius: 32px;
+  }
+
+  .android-device__screen {
+    border-radius: 23px;
+  }
+}

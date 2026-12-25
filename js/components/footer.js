@@ -69,10 +69,12 @@ export function initFooter() {
       link.textContent = email;
       fragment.appendChild(link);
     } else {
-      const label = document.createElement('p');
-      label.className = 'site-footer__contact-note';
-      label.textContent = footer.contact?.unconfiguredLabel || 'Contact email not yet configured';
-      fragment.appendChild(label);
+      const link = document.createElement('a');
+      link.className = 'site-footer__link site-footer__email';
+      const fallbackEmail = footer.contact?.unconfiguredLabel || 'oursadaqah.app@gmail.com';
+      link.href = `mailto:${fallbackEmail}`;
+      link.textContent = fallbackEmail;
+      fragment.appendChild(link);
     }
 
     container.replaceChildren(fragment);

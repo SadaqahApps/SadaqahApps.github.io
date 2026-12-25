@@ -1,0 +1,23 @@
+/* Privacy Policy page — distinct formal Andalusian/Moroccan tiled chamber backdrop */
+/* Reuses css/about.css fixed-backdrop positioning, translucency & typography */
+
+.privacy-backdrop {
+  background-image: url("../assets/images/privacy-tiled-chamber.jpg");
+  background-position: center 46%;
+}
+
+.privacy-backdrop::after {
+  background:
+    radial-gradient(
+      ellipse 90% 76% at 50% 40%,
+      rgba(62, 20, 10, 0.2) 0%,
+      rgba(38, 12, 6, 0.48) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(44, 14, 7, 0.36) 0%,
+      rgba(62, 20, 10, 0.24) 28%,
+      rgba(52, 17, 9, 0.36) 74%,
+      rgba(16, 40, 30, 0.52) 100%
+    );
+}

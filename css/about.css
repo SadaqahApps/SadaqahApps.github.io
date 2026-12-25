@@ -40,7 +40,11 @@
 }
 
 /* Keeps the header and footer solid and crisp above the fixed courtyard scene */
-.about-page .site-header,
+.about-page .site-header {
+  position: relative;
+  z-index: 50;
+}
+
 .about-page .site-footer {
   position: relative;
   z-index: 2;

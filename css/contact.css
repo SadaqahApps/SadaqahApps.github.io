@@ -139,6 +139,16 @@
   overflow-wrap: anywhere;
 }
 
+.contact-email-address a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.contact-email-address a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .contact-email-btn {
   text-shadow: none;
 }

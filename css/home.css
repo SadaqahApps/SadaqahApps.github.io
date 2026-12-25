@@ -26,7 +26,11 @@ body[data-page="home"]::before {
   will-change: transform;
 }
 
-body[data-page="home"] .site-header,
+body[data-page="home"] .site-header {
+  position: relative;
+  z-index: 50;
+}
+
 body[data-page="home"] .site-footer {
   position: relative;
   z-index: 2;
