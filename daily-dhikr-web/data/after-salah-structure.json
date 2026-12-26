@@ -1,0 +1,106 @@
+{
+  "prayers": [
+    {
+      "id": "fajr",
+      "titleKey": "salah_fajr",
+      "defaultTitle": "Fajr"
+    },
+    {
+      "id": "dhuhr",
+      "titleKey": "salah_dhuhr",
+      "defaultTitle": "Dhuhr"
+    },
+    {
+      "id": "asr",
+      "titleKey": "salah_asr",
+      "defaultTitle": "Asr"
+    },
+    {
+      "id": "maghrib",
+      "titleKey": "salah_maghrib",
+      "defaultTitle": "Maghrib"
+    },
+    {
+      "id": "isha",
+      "titleKey": "salah_isha",
+      "defaultTitle": "Isha"
+    }
+  ],
+  "sharedBaseIds": [
+    "s_istighfar_salam",
+    "s_tahlil_la_mania",
+    "s_tahlil_mukhlishin",
+    "s_subhanallah_33",
+    "s_alhamdulillah_33",
+    "s_allahu_akbar_33",
+    "s_complete_100",
+    "s_ayat_kursi"
+  ],
+  "idsByPrayer": {
+    "fajr": [
+      "s_istighfar_salam",
+      "s_tahlil_la_mania",
+      "s_tahlil_mukhlishin",
+      "s_subhanallah_33",
+      "s_alhamdulillah_33",
+      "s_allahu_akbar_33",
+      "s_complete_100",
+      "s_ayat_kursi",
+      "s_three_quls_3",
+      "s_tahlil_yuhyi_yumit_10",
+      "s_ajirni_minan_nar_7",
+      "s_ainni_ala_dhikrika",
+      "s_ilman_nafian_fajr"
+    ],
+    "dhuhr": [
+      "s_istighfar_salam",
+      "s_tahlil_la_mania",
+      "s_tahlil_mukhlishin",
+      "s_subhanallah_33",
+      "s_alhamdulillah_33",
+      "s_allahu_akbar_33",
+      "s_complete_100",
+      "s_ayat_kursi",
+      "s_three_quls_1",
+      "s_ainni_ala_dhikrika"
+    ],
+    "asr": [
+      "s_istighfar_salam",
+      "s_tahlil_la_mania",
+      "s_tahlil_mukhlishin",
+      "s_subhanallah_33",
+      "s_alhamdulillah_33",
+      "s_allahu_akbar_33",
+      "s_complete_100",
+      "s_ayat_kursi",
+      "s_three_quls_1",
+      "s_ainni_ala_dhikrika"
+    ],
+    "maghrib": [
+      "s_istighfar_salam",
+      "s_tahlil_la_mania",
+      "s_tahlil_mukhlishin",
+      "s_subhanallah_33",
+      "s_alhamdulillah_33",
+      "s_allahu_akbar_33",
+      "s_complete_100",
+      "s_ayat_kursi",
+      "s_three_quls_3",
+      "s_tahlil_yuhyi_yumit_10",
+      "s_ajirni_minan_nar_7",
+      "s_ainni_ala_dhikrika"
+    ],
+    "isha": [
+      "s_istighfar_salam",
+      "s_tahlil_la_mania",
+      "s_tahlil_mukhlishin",
+      "s_subhanallah_33",
+      "s_alhamdulillah_33",
+      "s_allahu_akbar_33",
+      "s_complete_100",
+      "s_ayat_kursi",
+      "s_three_quls_1",
+      "s_ainni_ala_dhikrika"
+    ]
+  }
+}

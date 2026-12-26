@@ -1,0 +1,233 @@
+{
+  "day": {
+    "default": {
+      "cardBase": "#F7F3EA",
+      "cardElevatedBase": "#FFFDF8",
+      "accent": "#23613B",
+      "heroStart": "#1A3324",
+      "heroMid": "#2E573C",
+      "heroEnd": "#4A7D5B",
+      "border": "rgba(35,97,59,0.278)"
+    },
+    "indigo": {
+      "cardBase": "#F3F2FA",
+      "cardElevatedBase": "#FCFBFF",
+      "accent": "#3F349C",
+      "heroStart": "#1E1A4E",
+      "heroMid": "#3E388E",
+      "heroEnd": "#6B60DB",
+      "border": "rgba(63,52,156,0.278)"
+    },
+    "emerald": {
+      "cardBase": "#EEF7F2",
+      "cardElevatedBase": "#FAFEFC",
+      "accent": "#0B5F44",
+      "heroStart": "#0A2E25",
+      "heroMid": "#145E4A",
+      "heroEnd": "#269B77",
+      "border": "rgba(11,95,68,0.278)"
+    },
+    "sapphire": {
+      "cardBase": "#EDF4FB",
+      "cardElevatedBase": "#F9FCFF",
+      "accent": "#14559E",
+      "heroStart": "#0B274D",
+      "heroMid": "#194B87",
+      "heroEnd": "#2F7AD1",
+      "border": "rgba(20,85,158,0.278)"
+    },
+    "amber": {
+      "cardBase": "#FAF4E8",
+      "cardElevatedBase": "#FFFDF7",
+      "accent": "#8A4700",
+      "heroStart": "#3B240C",
+      "heroMid": "#7D4813",
+      "heroEnd": "#C98022",
+      "border": "rgba(138,71,0,0.278)"
+    },
+    "rose": {
+      "cardBase": "#FAF0F4",
+      "cardElevatedBase": "#FFFAFC",
+      "accent": "#A62655",
+      "heroStart": "#3A1528",
+      "heroMid": "#7A2850",
+      "heroEnd": "#C24C7D",
+      "border": "rgba(166,38,85,0.278)"
+    },
+    "teal": {
+      "cardBase": "#EDF6F7",
+      "cardElevatedBase": "#F9FEFF",
+      "accent": "#0A5B63",
+      "heroStart": "#0C2A35",
+      "heroMid": "#165768",
+      "heroEnd": "#268DA3",
+      "border": "rgba(10,91,99,0.278)"
+    },
+    "plum": {
+      "cardBase": "#F5EFFA",
+      "cardElevatedBase": "#FDF9FF",
+      "accent": "#6B2FA0",
+      "heroStart": "#2B1340",
+      "heroMid": "#5D2A87",
+      "heroEnd": "#9653CC",
+      "border": "rgba(107,47,160,0.278)"
+    },
+    "slate": {
+      "cardBase": "#F1F4F7",
+      "cardElevatedBase": "#FAFCFE",
+      "accent": "#334A66",
+      "heroStart": "#1A2534",
+      "heroMid": "#32455E",
+      "heroEnd": "#567294",
+      "border": "rgba(51,74,102,0.278)"
+    },
+    "garnet": {
+      "cardBase": "#F9EFF1",
+      "cardElevatedBase": "#FFFAFB",
+      "accent": "#96233C",
+      "heroStart": "#36121B",
+      "heroMid": "#702337",
+      "heroEnd": "#B5415C",
+      "border": "rgba(150,35,60,0.278)"
+    },
+    "copper": {
+      "cardBase": "#F8F1ED",
+      "cardElevatedBase": "#FFFCFA",
+      "accent": "#8C4324",
+      "heroStart": "#361E14",
+      "heroMid": "#733F28",
+      "heroEnd": "#B86D4B",
+      "border": "rgba(140,67,36,0.278)"
+    },
+    "lavender": {
+      "cardBase": "#F4F2FA",
+      "cardElevatedBase": "#FCFBFF",
+      "accent": "#4B3DA6",
+      "heroStart": "#231D47",
+      "heroMid": "#4C4191",
+      "heroEnd": "#8173D9",
+      "border": "rgba(75,61,166,0.278)"
+    }
+  },
+  "night": {
+    "default": {
+      "cardBase": "#10132A",
+      "cardElevatedBase": "#1A1F40",
+      "accent": "#A4A2FF",
+      "heroStart": "#201B4D",
+      "heroMid": "#3F398F",
+      "heroEnd": "#6D62DE",
+      "border": "rgba(159,180,255,0.349)"
+    },
+    "indigo": {
+      "cardBase": "#141838",
+      "cardElevatedBase": "#1D224D",
+      "accent": "#9C96FF",
+      "heroStart": "#1E1A4E",
+      "heroMid": "#3E388E",
+      "heroEnd": "#6B60DB",
+      "border": "rgba(164,162,255,0.400)"
+    },
+    "emerald": {
+      "cardBase": "#0A261F",
+      "cardElevatedBase": "#10382D",
+      "accent": "#3AD19B",
+      "heroStart": "#0A2E25",
+      "heroMid": "#145E4A",
+      "heroEnd": "#269B77",
+      "border": "rgba(58,209,155,0.400)"
+    },
+    "sapphire": {
+      "cardBase": "#0B1F3A",
+      "cardElevatedBase": "#122F56",
+      "accent": "#5FAEFF",
+      "heroStart": "#0B274D",
+      "heroMid": "#194B87",
+      "heroEnd": "#2F7AD1",
+      "border": "rgba(95,174,255,0.400)"
+    },
+    "amber": {
+      "cardBase": "#2A1C0A",
+      "cardElevatedBase": "#3B2810",
+      "accent": "#FFC154",
+      "heroStart": "#3B240C",
+      "heroMid": "#7D4813",
+      "heroEnd": "#C98022",
+      "border": "rgba(255,193,84,0.400)"
+    },
+    "rose": {
+      "cardBase": "#2C1220",
+      "cardElevatedBase": "#3D1B2D",
+      "accent": "#F582A7",
+      "heroStart": "#3A1528",
+      "heroMid": "#7A2850",
+      "heroEnd": "#C24C7D",
+      "border": "rgba(245,130,167,0.400)"
+    },
+    "teal": {
+      "cardBase": "#09242C",
+      "cardElevatedBase": "#103540",
+      "accent": "#4CD6DD",
+      "heroStart": "#0C2A35",
+      "heroMid": "#165768",
+      "heroEnd": "#268DA3",
+      "border": "rgba(76,214,221,0.400)"
+    },
+    "plum": {
+      "cardBase": "#241333",
+      "cardElevatedBase": "#341C4A",
+      "accent": "#C58CF5",
+      "heroStart": "#2B1340",
+      "heroMid": "#5D2A87",
+      "heroEnd": "#9653CC",
+      "border": "rgba(197,140,245,0.400)"
+    },
+    "slate": {
+      "cardBase": "#17202C",
+      "cardElevatedBase": "#222F40",
+      "accent": "#9BB4D4",
+      "heroStart": "#1A2534",
+      "heroMid": "#32455E",
+      "heroEnd": "#567294",
+      "border": "rgba(155,180,212,0.400)"
+    },
+    "garnet": {
+      "cardBase": "#2B1218",
+      "cardElevatedBase": "#3D1A23",
+      "accent": "#ED6D86",
+      "heroStart": "#36121B",
+      "heroMid": "#702337",
+      "heroEnd": "#B5415C",
+      "border": "rgba(237,109,134,0.400)"
+    },
+    "copper": {
+      "cardBase": "#2A1912",
+      "cardElevatedBase": "#3D251B",
+      "accent": "#E89B74",
+      "heroStart": "#361E14",
+      "heroMid": "#733F28",
+      "heroEnd": "#B86D4B",
+      "border": "rgba(232,155,116,0.400)"
+    },
+    "lavender": {
+      "cardBase": "#1C1836",
+      "cardElevatedBase": "#28224D",
+      "accent": "#B8AEFF",
+      "heroStart": "#231D47",
+      "heroMid": "#4C4191",
+      "heroEnd": "#8173D9",
+      "border": "rgba(184,174,255,0.400)"
+    }
+  },
+  "bedtime": {
+    "default": {
+      "cardBase": "#0E1628",
+      "cardElevatedBase": "#16243D",
+      "accent": "#4FD1C5",
+      "heroStart": "#0D2438",
+      "heroMid": "#194461",
+      "heroEnd": "#2D738E",
+      "border": "rgba(79,209,197,0.349)"
+    }
+  }
+}

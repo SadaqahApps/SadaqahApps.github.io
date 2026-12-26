@@ -1,0 +1,780 @@
+{
+  "m_ayat_kursi": {
+    "entryId": "entry-000075"
+  },
+  "m_three_quls": {
+    "entryId": "entry-000076",
+    "isCombinedRecording": true,
+    "combinedNote": "Combined recitation of Surahs Al-Ikhlas, Al-Falaq & An-Nas"
+  },
+  "m_asbahna_mulku": {
+    "entryId": "entry-000077",
+    "preferredVariationId": "morning"
+  },
+  "m_bika_asbahna": {
+    "entryId": "entry-000078",
+    "preferredVariationId": "morning"
+  },
+  "m_sayyid_istighfar": {
+    "entryId": "entry-000079"
+  },
+  "m_ushhiduka": {
+    "entryId": "entry-000080",
+    "preferredVariationId": "morning"
+  },
+  "m_ma_asbaha_nimah": {
+    "entryId": "entry-000081",
+    "preferredVariationId": "morning"
+  },
+  "m_afini": {
+    "entryId": "entry-000082"
+  },
+  "m_hasbiyallah": {
+    "entryId": "entry-000083"
+  },
+  "m_raditu": {
+    "entryId": "entry-000087"
+  },
+  "m_ya_hayyu": {
+    "entryId": "entry-000088"
+  },
+  "m_rabbil_alamin": {
+    "entryId": "entry-000089",
+    "preferredVariationId": "morning"
+  },
+  "m_fitratil_islam": {
+    "entryId": "entry-000090",
+    "preferredVariationId": "morning"
+  },
+  "m_adada_khalqihi": {
+    "entryId": "entry-000094"
+  },
+  "m_ilman_nafian": {
+    "entryId": "entry-000095"
+  },
+  "m_afwa_wal_afiyah": {
+    "entryId": "entry-000084"
+  },
+  "m_alimal_ghayb": {
+    "entryId": "entry-000085"
+  },
+  "m_bismillah_la_yadurru": {
+    "entryId": "entry-000086"
+  },
+  "m_subhanallah_wabihamdihi": {
+    "entryId": "entry-000091"
+  },
+  "m_la_ilaha_10": {
+    "entryId": "entry-000092"
+  },
+  "m_istighfar_100": {
+    "entryId": "entry-000096"
+  },
+  "m_salawat_10": {
+    "entryId": "entry-000098"
+  },
+  "e_ayat_kursi": {
+    "entryId": "entry-000075"
+  },
+  "e_three_quls": {
+    "entryId": "entry-000076",
+    "isCombinedRecording": true,
+    "combinedNote": "Combined recitation of Surahs Al-Ikhlas, Al-Falaq & An-Nas"
+  },
+  "e_amsayna_mulku": {
+    "entryId": "entry-000077",
+    "preferredVariationId": "evening"
+  },
+  "e_bika_amsayna": {
+    "entryId": "entry-000078",
+    "preferredVariationId": "evening"
+  },
+  "e_sayyid_istighfar": {
+    "entryId": "entry-000079"
+  },
+  "e_ushhiduka": {
+    "entryId": "entry-000080",
+    "preferredVariationId": "evening"
+  },
+  "e_ma_amsa_nimah": {
+    "entryId": "entry-000081",
+    "preferredVariationId": "evening"
+  },
+  "e_afini": {
+    "entryId": "entry-000082"
+  },
+  "e_hasbiyallah": {
+    "entryId": "entry-000083"
+  },
+  "e_raditu": {
+    "entryId": "entry-000087"
+  },
+  "e_ya_hayyu": {
+    "entryId": "entry-000088"
+  },
+  "e_rabbil_alamin": {
+    "entryId": "entry-000089",
+    "preferredVariationId": "evening"
+  },
+  "e_fitratil_islam": {
+    "entryId": "entry-000090",
+    "preferredVariationId": "evening"
+  },
+  "e_afwa_wal_afiyah": {
+    "entryId": "entry-000084"
+  },
+  "e_alimal_ghayb": {
+    "entryId": "entry-000085"
+  },
+  "e_bismillah_la_yadurru": {
+    "entryId": "entry-000086"
+  },
+  "e_kalimat_tammat": {
+    "entryId": "entry-000097"
+  },
+  "e_subhanallah_wabihamdihi": {
+    "entryId": "entry-000091"
+  },
+  "e_la_ilaha_10": {
+    "entryId": "entry-000092"
+  },
+  "e_salawat_10": {
+    "entryId": "entry-000098"
+  },
+  "e_istighfar_100": {
+    "entryId": "entry-000096"
+  },
+  "b_ayat_kursi": {
+    "entryId": "entry-000100"
+  },
+  "b_last_two_baqarah": {
+    "entryId": "entry-000101"
+  },
+  "b_three_quls_blow": {
+    "entryId": "entry-000099",
+    "isCombinedRecording": true,
+    "combinedNote": "Combined recitation of Surahs Al-Ikhlas, Al-Falaq & An-Nas"
+  },
+  "b_bismika_amutu": {
+    "entryId": "entry-000105"
+  },
+  "b_tasbih_fatimah": {
+    "entryId": "entry-000240"
+  },
+  "b_tahmid_fatimah": {
+    "entryId": "entry-000264",
+    "preferredRecordingId": "recording-000247"
+  },
+  "b_takbir_fatimah": {
+    "entryId": "entry-000241"
+  },
+  "b_qini_adhabaka": {
+    "entryId": "entry-000104"
+  },
+  "b_alhamdulillah_atamana": {
+    "entryId": "entry-000108"
+  },
+  "b_alimal_ghayb": {
+    "entryId": "entry-000085"
+  },
+  "s_istighfar_salam": {
+    "entryId": "entry-000066"
+  },
+  "s_tahlil_la_mania": {
+    "entryId": "entry-000067"
+  },
+  "s_tahlil_mukhlishin": {
+    "entryId": "entry-000068"
+  },
+  "s_subhanallah_33": {
+    "entryId": "entry-000240"
+  },
+  "s_alhamdulillah_33": {
+    "entryId": "entry-000264",
+    "preferredRecordingId": "recording-000247"
+  },
+  "s_allahu_akbar_33": {
+    "entryId": "entry-000241"
+  },
+  "s_complete_100": {
+    "entryId": "entry-000092"
+  },
+  "s_ayat_kursi": {
+    "entryId": "entry-000071"
+  },
+  "s_three_quls_1": {
+    "entryId": "entry-000070",
+    "isCombinedRecording": true,
+    "combinedNote": "Combined recitation of Surahs Al-Ikhlas, Al-Falaq & An-Nas"
+  },
+  "s_three_quls_3": {
+    "entryId": "entry-000070",
+    "isCombinedRecording": true,
+    "combinedNote": "Combined recitation of Surahs Al-Ikhlas, Al-Falaq & An-Nas"
+  },
+  "s_tahlil_yuhyi_yumit_10": {
+    "entryId": "entry-000072"
+  },
+  "s_ainni_ala_dhikrika": {
+    "entryId": "entry-000059"
+  },
+  "s_ilman_nafian_fajr": {
+    "entryId": "entry-000073"
+  },
+  "h_trv_vehicle": {
+    "entryId": "entry-000206"
+  },
+  "h_trv_journey": {
+    "entryId": "entry-000207",
+    "preferredVariationId": "outbound"
+  },
+  "h_trv_returning": {
+    "entryId": "entry-000217"
+  },
+  "h_trv_enter_town": {
+    "entryId": "entry-000208"
+  },
+  "h_trv_enter_market": {
+    "entryId": "entry-000209"
+  },
+  "h_trv_vehicle_stumble": {
+    "entryId": "entry-000210"
+  },
+  "h_trv_for_family": {
+    "entryId": "entry-000211"
+  },
+  "h_trv_for_traveler_1": {
+    "entryId": "entry-000212"
+  },
+  "h_trv_for_traveler_2": {
+    "entryId": "entry-000213"
+  },
+  "h_trv_dawn": {
+    "entryId": "entry-000215"
+  },
+  "h_trv_layover": {
+    "entryId": "entry-000216"
+  },
+  "h_haj_talbiyah": {
+    "entryId": "entry-000233"
+  },
+  "h_haj_yemeni_corner": {
+    "entryId": "entry-000235"
+  },
+  "h_haj_safa_marwah": {
+    "entryId": "entry-000236",
+    "preferredRecordingId": "recording-000226"
+  },
+  "h_haj_arafat": {
+    "entryId": "entry-000237"
+  },
+  "h_wel_visit_1": {
+    "entryId": "entry-000147"
+  },
+  "h_wel_cure_7": {
+    "entryId": "entry-000148"
+  },
+  "h_wel_body_pain": {
+    "entryId": "entry-000243"
+  },
+  "h_wel_rafiq_ala": {
+    "entryId": "entry-000150"
+  },
+  "h_wel_agony_dhikr": {
+    "entryId": "entry-000152"
+  },
+  "h_ruq_children": {
+    "entryId": "entry-000146"
+  },
+  "h_ruq_foil_devil": {
+    "entryId": "entry-000247"
+  },
+  "h_ruq_afraid_sleep": {
+    "entryId": "entry-000113"
+  },
+  "h_ruq_prayer_distraction": {
+    "entryId": "entry-000138"
+  },
+  "h_ruq_fear_shirk": {
+    "entryId": "entry-000203"
+  },
+  "h_ref_ruler_1": {
+    "entryId": "entry-000126"
+  },
+  "h_ref_ruler_2": {
+    "entryId": "entry-000127"
+  },
+  "h_ref_fear_people": {
+    "entryId": "entry-000132"
+  },
+  "h_ref_doubt_1": {
+    "entryId": "entry-000134"
+  },
+  "h_ref_doubt_2": {
+    "entryId": "entry-000135"
+  },
+  "h_ref_evil_omen": {
+    "entryId": "entry-000205"
+  },
+  "h_ref_frightened": {
+    "entryId": "entry-000245"
+  },
+  "h_qur_rabbana_dunya": {
+    "entryId": "entry-000235"
+  },
+  "h_qur_la_ilaha_illa_anta": {
+    "entryId": "entry-000124"
+  },
+  "h_qur_hasbunallah": {
+    "entryId": "entry-000128"
+  },
+  "h_ram_new_moon": {
+    "entryId": "entry-000175"
+  },
+  "h_ram_qunut_witr": {
+    "entryId": "entry-000116"
+  },
+  "h_ram_after_witr": {
+    "entryId": "entry-000119"
+  },
+  "h_ram_first_dates": {
+    "entryId": "entry-000187"
+  },
+  "h_fst_iftar_thirst": {
+    "entryId": "entry-000176"
+  },
+  "h_fst_iftar_mercy": {
+    "entryId": "entry-000177"
+  },
+  "h_fst_host_iftar": {
+    "entryId": "entry-000184"
+  },
+  "h_fst_when_insulted": {
+    "entryId": "entry-000186"
+  },
+  "h_fod_before_eating": {
+    "entryId": "entry-000178",
+    "preferredVariationId": "before-eating"
+  },
+  "h_fod_forgotten_bismillah": {
+    "entryId": "entry-000178",
+    "preferredVariationId": "when-forgotten"
+  },
+  "h_fod_blessing_food": {
+    "entryId": "entry-000179",
+    "preferredVariationId": "food"
+  },
+  "h_fod_blessing_milk": {
+    "entryId": "entry-000179",
+    "preferredVariationId": "milk"
+  },
+  "h_fod_after_eating_1": {
+    "entryId": "entry-000180"
+  },
+  "h_fod_after_eating_2": {
+    "entryId": "entry-000181"
+  },
+  "h_fod_for_host": {
+    "entryId": "entry-000182"
+  },
+  "h_fod_for_giver": {
+    "entryId": "entry-000183"
+  },
+  "h_fam_waking_up": {
+    "entryId": "entry-000001"
+  },
+  "h_fam_leaving_home": {
+    "entryId": "entry-000016"
+  },
+  "h_fam_entering_home": {
+    "entryId": "entry-000018"
+  },
+  "h_fam_newborn": {
+    "entryId": "entry-000145",
+    "preferredRecordingId": "recording-000141"
+  },
+  "h_fam_groom": {
+    "entryId": "entry-000190"
+  },
+  "h_fam_wedding_night": {
+    "entryId": "entry-000191"
+  },
+  "h_rzq_debt_1": {
+    "entryId": "entry-000136"
+  },
+  "h_rzq_debt_2": {
+    "entryId": "entry-000137"
+  },
+  "h_rzq_make_easy": {
+    "entryId": "entry-000139"
+  },
+  "h_rzq_wealth_offer": {
+    "entryId": "entry-000201"
+  },
+  "h_rzq_repay_loan": {
+    "entryId": "entry-000202"
+  },
+  "h_grt_istighfar_qayyum": {
+    "entryId": "entry-000250"
+  },
+  "h_grt_pleased": {
+    "entryId": "entry-000218",
+    "preferredVariationId": "pleased"
+  },
+  "h_grt_seeing_afflicted": {
+    "entryId": "entry-000194"
+  },
+  "h_grt_comprehensive_5": {
+    "entryId": "entry-000263"
+  },
+  "h_pur_enter_restroom": {
+    "entryId": "entry-000010"
+  },
+  "h_pur_leave_restroom": {
+    "entryId": "entry-000011"
+  },
+  "h_pur_before_wudu": {
+    "entryId": "entry-000012"
+  },
+  "h_pur_after_wudu_1": {
+    "entryId": "entry-000013"
+  },
+  "h_pur_after_wudu_2": {
+    "entryId": "entry-000014"
+  },
+  "h_pur_after_wudu_3": {
+    "entryId": "entry-000015"
+  },
+  "h_clo_getting_dressed": {
+    "entryId": "entry-000005"
+  },
+  "h_clo_new_clothes": {
+    "entryId": "entry-000006"
+  },
+  "h_clo_for_other_1": {
+    "entryId": "entry-000007"
+  },
+  "h_clo_for_other_2": {
+    "entryId": "entry-000008"
+  },
+  "h_clo_undressing": {
+    "entryId": "entry-000009"
+  },
+  "h_soc_sneeze": {
+    "entryId": "entry-000188",
+    "preferredRecordingId": "recording-000187"
+  },
+  "h_soc_kaffarah_majlis": {
+    "entryId": "entry-000196"
+  },
+  "h_soc_forgive_reply": {
+    "entryId": "entry-000197"
+  },
+  "h_soc_jazakallah": {
+    "entryId": "entry-000198"
+  },
+  "h_soc_love_for_allah": {
+    "entryId": "entry-000200"
+  },
+  "h_soc_barakallah_reply": {
+    "entryId": "entry-000204"
+  },
+  "h_soc_praise_muslim": {
+    "entryId": "entry-000231"
+  },
+  "h_soc_when_praised": {
+    "entryId": "entry-000232"
+  },
+  "h_nat_wind_1": {
+    "entryId": "entry-000166"
+  },
+  "h_nat_wind_2": {
+    "entryId": "entry-000167"
+  },
+  "h_nat_thunder": {
+    "entryId": "entry-000168"
+  },
+  "h_nat_ask_rain": {
+    "entryId": "entry-000169"
+  },
+  "h_nat_during_rain": {
+    "entryId": "entry-000172"
+  },
+  "h_nat_after_rain": {
+    "entryId": "entry-000173"
+  },
+  "h_nat_heavy_rain": {
+    "entryId": "entry-000174"
+  },
+  "h_joy_worry_grief": {
+    "entryId": "entry-000120"
+  },
+  "h_joy_anguish_1": {
+    "entryId": "entry-000122"
+  },
+  "h_joy_anguish_2": {
+    "entryId": "entry-000123"
+  },
+  "h_joy_allah_rabbi": {
+    "entryId": "entry-000125"
+  },
+  "h_joy_qadarullah": {
+    "entryId": "entry-000144"
+  },
+  "h_joy_displeased": {
+    "entryId": "entry-000218",
+    "preferredVariationId": "displeased"
+  },
+  "h_joy_anger": {
+    "entryId": "entry-000193"
+  },
+  "h_prs_subhanallah_100": {
+    "entryId": "entry-000254"
+  },
+  "h_prs_beloved_words": {
+    "entryId": "entry-000256"
+  },
+  "h_prs_baqiyat_salihat": {
+    "entryId": "entry-000257"
+  },
+  "h_prs_tree_jannah": {
+    "entryId": "entry-000259"
+  },
+  "h_prs_treasure_jannah": {
+    "entryId": "entry-000260"
+  },
+  "h_prs_five_words": {
+    "entryId": "entry-000265"
+  },
+  "h_prs_salawat_ibrahim": {
+    "entryId": "entry-000053"
+  },
+  "h_dth_talqin": {
+    "entryId": "entry-000153"
+  },
+  "h_dth_tragedy": {
+    "entryId": "entry-000154"
+  },
+  "h_dth_closing_eyes": {
+    "entryId": "entry-000155"
+  },
+  "h_dth_janazah": {
+    "entryId": "entry-000156"
+  },
+  "h_dth_condolence": {
+    "entryId": "entry-000162",
+    "preferredVariationId": "primary"
+  },
+  "h_dth_placing_grave": {
+    "entryId": "entry-000163"
+  },
+  "h_dth_after_burial": {
+    "entryId": "entry-000164"
+  },
+  "h_dth_visiting_graves": {
+    "entryId": "entry-000165"
+  },
+  "h_haj_black_stone": {
+    "entryId": "entry-000241"
+  },
+  "h_haj_jamarat": {
+    "entryId": "entry-000241"
+  },
+  "h_haj_slaughter": {
+    "entryId": "entry-000246"
+  },
+  "h_trv_ascend": {
+    "entryId": "entry-000241"
+  },
+  "h_trv_descend": {
+    "entryId": "entry-000240"
+  },
+  "h_ref_munzil_kitab": {
+    "entryId": "entry-000131"
+  },
+  "h_soc_greeting_nonmuslim": {
+    "entryId": "entry-000227"
+  },
+  "h_soc_sneeze_nonmuslim": {
+    "entryId": "entry-000188",
+    "preferredRecordingId": "recording-000189"
+  },
+  "h_soc_sitting_gathering": {
+    "entryId": "entry-000195"
+  },
+  "h_joy_startled": {
+    "entryId": "entry-000240"
+  },
+  "h_joy_amazed": {
+    "entryId": "entry-000241"
+  },
+  "h_dth_deceased_child": {
+    "entryId": "entry-000161"
+  },
+  "h_dth_janazah_2": {
+    "entryId": "entry-000157"
+  },
+  "h_grt_istighfar_100": {
+    "entryId": "entry-000096"
+  },
+  "h_slp_lay_side": {
+    "entryId": "entry-000102"
+  },
+  "h_slp_created_soul": {
+    "entryId": "entry-000103"
+  },
+  "h_slp_seven_heavens": {
+    "entryId": "entry-000107"
+  },
+  "h_slp_alimal_ghayb": {
+    "entryId": "entry-000085"
+  },
+  "h_slp_aslamtu_nafsi": {
+    "entryId": "entry-000111"
+  },
+  "h_slp_turn_night": {
+    "entryId": "entry-000112"
+  },
+  "h_slp_bad_dream": {
+    "entryId": "entry-000138"
+  },
+  "h_nat_donkey": {
+    "entryId": "entry-000138"
+  },
+  "h_nat_dogs": {
+    "entryId": "entry-000138"
+  },
+  "h_nat_nightfall_bismillah": {
+    "entryId": "entry-000009"
+  },
+  "h_msq_going": {
+    "entryId": "entry-000019"
+  },
+  "h_msq_entering": {
+    "entryId": "entry-000020"
+  },
+  "h_msq_leaving": {
+    "entryId": "entry-000021"
+  },
+  "h_adh_repeat": {
+    "entryId": "entry-000022"
+  },
+  "h_adh_shahadah": {
+    "entryId": "entry-000023"
+  },
+  "h_adh_salawat": {
+    "entryId": "entry-000053"
+  },
+  "h_adh_after_dua": {
+    "entryId": "entry-000025"
+  },
+  "h_sal_istiftah_baid": {
+    "entryId": "entry-000027"
+  },
+  "h_sal_istiftah_subhanaka": {
+    "entryId": "entry-000028"
+  },
+  "h_sal_istiftah_wajjahtu": {
+    "entryId": "entry-000029"
+  },
+  "h_sal_istiftah_jibrail": {
+    "entryId": "entry-000030"
+  },
+  "h_sal_istiftah_akbar": {
+    "entryId": "entry-000031"
+  },
+  "h_sal_istiftah_nur": {
+    "entryId": "entry-000032"
+  },
+  "h_sal_ruku_azim": {
+    "entryId": "entry-000033"
+  },
+  "h_sal_ruku_subhanaka": {
+    "entryId": "entry-000034"
+  },
+  "h_sal_ruku_subbuhun": {
+    "entryId": "entry-000035"
+  },
+  "h_sal_ruku_laka": {
+    "entryId": "entry-000036"
+  },
+  "h_sal_ruku_jabarut": {
+    "entryId": "entry-000037"
+  },
+  "h_sal_rise_sami": {
+    "entryId": "entry-000038"
+  },
+  "h_sal_rise_rabbana": {
+    "entryId": "entry-000039"
+  },
+  "h_sal_rise_mil": {
+    "entryId": "entry-000040"
+  },
+  "h_sal_istikharah": {
+    "entryId": "entry-000074",
+    "preferredVariationId": "religion-life-outcome"
+  },
+  "h_sal_sujud_ala": {
+    "entryId": "entry-000041"
+  },
+  "h_sal_sujud_subhanaka": {
+    "entryId": "entry-000034"
+  },
+  "h_sal_sujud_subbuhun": {
+    "entryId": "entry-000035"
+  },
+  "h_sal_sujud_laka": {
+    "entryId": "entry-000044"
+  },
+  "h_sal_sujud_jabarut": {
+    "entryId": "entry-000037"
+  },
+  "h_sal_sujud_dhanbi": {
+    "entryId": "entry-000046"
+  },
+  "h_sal_sujud_ridaka": {
+    "entryId": "entry-000047"
+  },
+  "h_sal_between_rabbighfir": {
+    "entryId": "entry-000048"
+  },
+  "h_sal_between_full": {
+    "entryId": "entry-000049"
+  },
+  "h_sal_tilawah_1": {
+    "entryId": "entry-000050"
+  },
+  "h_sal_tilawah_2": {
+    "entryId": "entry-000051"
+  },
+  "h_sal_tashahhud": {
+    "entryId": "entry-000052"
+  },
+  "h_sal_salam_4": {
+    "entryId": "entry-000055"
+  },
+  "h_sal_salam_debt": {
+    "entryId": "entry-000056"
+  },
+  "h_sal_salam_zalamtu": {
+    "entryId": "entry-000057"
+  },
+  "h_sal_salam_qaddamtu": {
+    "entryId": "entry-000058"
+  },
+  "h_sal_salam_bukhl": {
+    "entryId": "entry-000060"
+  },
+  "h_sal_salam_jannah": {
+    "entryId": "entry-000061"
+  },
+  "h_sal_salam_ghayb": {
+    "entryId": "entry-000062"
+  },
+  "h_sal_salam_ahad": {
+    "entryId": "entry-000063"
+  },
+  "h_sal_salam_mannan": {
+    "entryId": "entry-000064"
+  }
+}

@@ -1,0 +1,459 @@
+Daily Dhikr — Web Application Implementation Specification
+Document Purpose: Complete read-only technical specification for recreating the Daily Dhikr Android application as an independent static browser-based web application (HTML / CSS / JavaScript) hosted on GitHub Pages at https://sadaqahapps.github.io/daily-dhikr-web/.
+Important: Facts marked as verified come directly from inspecting the existing Android project source files. Web architecture, directory structure, and browser alternatives are recommendations for the separate web project.
+1. Android Application Overview
+Property	Verified Value	Source
+Application ID	com.sadaqahapps.dailydhikr	app/build.gradle.kts
+Version Name / Code	1.1.0 (versionCode = 3)	app/build.gradle.kts
+Namespace	com.example	app/build.gradle.kts
+Min / Target / Compile SDK	24 / 37 / 37	app/build.gradle.kts
+Primary Language & UI	Kotlin + Jetpack Compose + Material 3	gradle/libs.versions.toml
+Architecture	Single-Activity MVVM (MainActivity → DhikrViewModel → DhikrRepository → Room + SharedPreferences)	app/src/main/java/com/example/
+Local Database	Room (daily_dhikr_db, version 1, 5 entities)	data/local/AppDatabase.kt, data/local/Entities.kt
+Preferences	SharedPreferences (daily_dhikr_prefs)	data/local/AppPreferences.kt
+Audio Source	OpenDua v2 API (https://api.opendua.org/v2), reciter Muhammad Jumah (reciter-0001), CC BY 4.0	data/opendua/OpenDuaModels.kt, OpenDuaApiClient.kt
+App Licence	Islamic Software License – Copyleft (ISL-C), Version 1.2	app/src/main/assets/LICENSE_ISL_C_1_2.txt
+Backend / Accounts	None (100% client-side, zero user accounts, no cloud database used at runtime)	Verified across app/src/main/java/
+Note on Firebase dependencies: app/build.gradle.kts declares firebase-ai, firebase-appcheck-recaptcha, and firebase-appcheck-debug from the template configuration (with Firestore and Auth commented out), while Daily Dhikr's runtime features require no backend or accounts.
+2. Complete Feature Inventory
+Implemented Features (Verified in Source)
+Time-Aware Home Dashboard (HomeScreen.kt, TimeSchedule.kt)
+Automatically shifts period & theme based on local clock:
+Morning (Day theme): 02:00 – 13:59 (DhikrPeriod.MORNING)
+Evening (Night theme): 14:00 – 20:59 (DhikrPeriod.EVENING)
+Bedtime (Night theme): 21:00 – 01:59 (DhikrPeriod.BEDTIME)
+Animated celestial background (bg_day.jpg / bg_night.jpg) with rendered sun (day) and mathematically computed lunar-phase moon (CelestialBodies.kt, IslamicLunarCalendar.kt).
+Localized Hijri date display with user-configurable correction offset (-3 to +3 days).
+Quick-start card for the current period, daily progress rings, streak summary, and navigation tiles for After Salah, More Adhkar, Bookmarks, Collections, Streak History, Achievements, and Settings.
+Interactive Dhikr Reader (DhikrReaderScreen.kt, DhikrCardContent.kt, DhikrReaderOverlays.kt)
+Horizontal swipeable card pager (HorizontalPager) with auto-resume to the first incomplete item for Morning, Evening, Bedtime, and After-Salah sessions.
+Tap counter mode (default): Circular progress ring (CircularProgressRing) + increment-by-tapping either the ring or anywhere on the card body/bottom bar. Per-item reset button when 0 < count < targetCount.
+1-tap complete mode (oneTapCompleteDhikrIds): User-configurable per dhikr or per category via OneTapCompleteDialog.kt (checkbox picker designed for users counting on their fingers). Shows "Tap to Complete" → "Completed" and supports tapping anywhere on the card (added in latest update).
+Auto-advance: On final tap (after a 280ms delay), automatically scrolls to the next card. Tapping an already-completed card advances to the next card.
+Interactive sideways fast-scroll dots map (SidewaysScrollDotsMap): Drag to scrub live across cards or tap a dot to jump.
+Card content layers (all independently toggleable):
+Arabic text (with Amiri font, adjustable size arabicFontSizeSp, default 27sp, multi-paragraph dividers on \n\n).
+Word-by-word Arabic breakdown (showWordByWord, default false, wbwFontSizeSp default 12sp, completed dynamically by WordByWordCompleter.kt).
+Transliteration (showTransliteration, default true, transliterationFontSizeSp default 15sp, script-localized by TransliterationLocalizer.kt).
+Translation (showTranslation, default true, translationFontSizeSp default 15sp).
+Source reference (localized by SourceLocalizer.kt).
+Note: When language is Arabic (ar), hidesTranslationAndTransliteration = true hides both transliteration and translation and displays Arabic only.
+Card actions row: Share (plain text via OS share sheet), Bookmark toggle, Add/Assign to multiple custom folders, Open Dua Picture Studio, Edit custom dhikr (if isCustom).
+Benefits & Virtues popup (BenefitsPopupDialog) triggered from the docked bottom bar.
+Special Morning Tahlil target: Item m_la_ilaha_10 supports user choice of 10× (default) or 100× (morningTahlilTargetCount).
+Session reset: Resets progress for the current category (or only the active prayer tab in After-Salah).
+Completion celebration banner when all streak-included items in a session (or prayer) are completed.
+After-Salah Tabbed View (BuiltInAfterSalah.kt, SalahTimeCalculator.kt, ApproxLocationProvider.kt)
+5 independent prayer tabs: Fajr, Dhuhr, Asr, Maghrib, Isha.
+Progress is stored independently per prayer using composite keys: "${dhikrId}__${prayer.id}".
+Ordering is stored independently per prayer: "after_salah_${prayer.id}".
+Backend-only solar prayer-window selection (SalahTimeCalculator.kt): NOAA / MWL solar math (Fajr 18°, Isha 17°, Shafi'i Asr shadow factor 1.0) with no visible prayer-time UI. Automatically advances to the next prayer tab (including Isha) 60 minutes before the calculated general prayer time regardless of completion. Uses optional ACCESS_COARSE_LOCATION (requested once on opening After-Salah, cached locally) with an IANA timezone coordinate lookup fallback table.
+More Adhkar — Hisnul Muslim Catalogue (MoreAdhkarScreen.kt, HisnulCategory.kt, BuiltInHisnul*.kt)
+22 categorized collections with custom Day/Night PNG icon artwork (ic_hisnul_day.png / _night.png) and decorative plaque backgrounds (ic_hisnul_plaque.png).
+Non-SALAH_DUAS Hisnul items open in read-only reader mode (showCounter = false). SALAH_DUAS aliases BuiltInAfterSalah.items and shows counters.
+Search bar at top of screen.
+Multilingual Adhkar Search (AdhkarSearchEngine.kt, AdhkarSearchResultsScreen.kt)
+Searches across all built-in adhkar (Morning, Evening, Bedtime, After-Salah, and all Hisnul Muslim categories) plus custom adhkar.
+Supports search by word, "exact phrase" (in quotes), and topic.
+Works across any of the 15 supported languages simultaneously.
+Stop-word filtering avoids matching solely on filler words (e.g., "a", "the", "if", "of").
+Relevance-ranked results with total found count at top and category badge for each result.
+Streaks, History & Achievement Badges (StreakHistoryScreen.kt, AchievementsScreen.kt, AchievementCalculator.kt, SalahAchievementCalculator.kt, AchievementMedallion.kt)
+Daily Dhikr streaks: Tracks Morning, Evening, and Bedtime completion per yyyy-MM-dd date. Tracks current streak, longest streak, total perfect days (all 3 done), total sessions completed, per-category totals, and total individual dhikrs completed.
+After-Salah streaks: Independently tracks Fajr, Dhuhr, Asr, Maghrib, and Isha per day. Tracks current/longest streak, "All 5 in One Day" count, per-prayer totals, and total completed salah dhikrs.
+Achievement badges: 80 bespoke badge PNGs — 34 Daily Dhikr badges + 46 After-Salah badges (covering 1-time, streaks 1d–365d, weekly milestones, Friday habits, individual prayer habits, all-5 milestones, and dhikr count milestones 33–100,000).
+Bookmarks (BookmarksScreen.kt)
+Save/remove bookmarks on any built-in or custom dhikr.
+Filter/jump dropdown and direct launch into Reader in bookmarksOnly mode.
+Custom Dhikr & Nested Folders (CollectionsScreen.kt, FolderDetailScreen.kt, FolderDialogs.kt, CollectionDialogs.kt, FolderHierarchy.kt)
+Create/edit/delete custom dhikrs (title, Arabic, transliteration, translation, benefits, reference, target count, optional assignment to Morning/Evening/Bedtime, include-in-streak toggle).
+Create/edit/delete custom folders with nested subfolder hierarchy (folderParentMap), custom icon (17 icon choices in FolderIconHelper.kt), description, and color index.
+Multi-folder assignment: Any built-in or custom dhikr can belong to multiple folders simultaneously (folderDhikrIdsMap).
+Custom item reordering within folders and within the Custom list.
+Manage Dhikr (ManageDhikrScreen.kt, OneTapCompleteDialog.kt)
+Manage Morning, Evening, Bedtime, After-Salah (per prayer tab), and Custom lists.
+Enable/hide built-in items (disabledDhikrIds).
+Drag-and-drop reordering (dhikrOrderMap) with per-category order reset.
+Override streak inclusion per dhikr (streakIncludedOverrides).
+Switch Morning Tahlil target between 10× and 100×.
+Configure 1-tap complete mode via multi-select category/dhikr checkbox dialog (with "All" option).
+Dua Picture Studio (DuaPictureStudioScreen.kt, DuaCardRenderer.kt, DuaFramePresets.kt, DuaCardExporter.kt)
+Generates shareable Islamic dua image cards using 21 photographic/artistic frame presets (img_frame_*.jpg).
+Renders title, Arabic text, optional transliteration/translation, source reference, and subtle watermark/branding into a downloadable/shareable PNG/JPEG image.
+Theming, Appearance & Typography (ThemeSettingsScreen.kt, CustomThemeScreen.kt, ThemePresets.kt, Theme.kt, Color.kt, Type.kt)
+3 Appearance Modes: Auto (Time), Day, Night.
+12 Color Themes: Default, Indigo, Emerald, Sapphire, Amber, Rose, Teal, Plum, Slate, Garnet, Copper, Lavender.
+Custom Theme Editor: Custom Morning/Evening background images (picked via Android Photo Picker), container color + opacity (customContainerAlpha), primary/secondary text colors, header color, transliteration color, and word-by-word text color.
+5 UI Font Options: Lora (default), Plus Jakarta Sans, Inter, Merriweather, Nunito — plus Amiri for Arabic/Perso-Arabic scripts.
+Per-page font targeting: Apply chosen font to All Pages, Home, Dhikr Reader, Settings, Bookmarks & Custom, or Streak & Achievements.
+Adjustable font sizes for Arabic, Transliteration, Translation, and Word-by-Word.
+OpenDua Audio Playback & Offline Cache (OpenDuaAudioPlayer.kt, OpenDuaAudioRepository.kt, DhikrAudioBar.kt, FloatingAudioOverlay.kt, OpenDuaSettingsSection.kt)
+Detailed in Section 6.
+Interactive Guided Tour (ui/tour/*)
+5 animated sections, all starting from Home:
+MORNING_ADHKAR (GuidedTourMorningDemo.kt) — Reader, pager, counter, audio, bookmark, benefits, dots map.
+MANAGE_ADHKAR (GuidedTourManageDemo.kt) — Reordering, drag handle, Tahlil 100×, 1-tap complete popup.
+CUSTOM_FOLDERS_DHIKR (GuidedTourCollectionsDemo.kt) — Navigating to Collections, creating folder & custom dhikr (localized demo text).
+BOOKMARKS (GuidedTourBookmarksDemo.kt) — Navigating to Bookmarks and filtering.
+SEARCH_ADHKAR (GuidedTourSearchDemo.kt) — Navigating to More Adhkar, entering a localized search word, viewing results, and demonstrating a quoted "phrase" search.
+Anchors spotlight and animated 3D hand (ic_guided_tour_hand.xml) onto real live UI element bounds (TourTargetRegistry).
+Auto-shows once per app version (CURRENT_GUIDED_TOUR_VERSION = "1.1.0") and can be replayed from Settings.
+Settings, About, Legal & Licence (SettingsScreen.kt, SettingsDialogs.kt, SettingsDisplayAndWidgetsDialogs.kt, LanguageSettingsScreen.kt, AboutScreen.kt, LegalScreen.kt, AppLicenseScreen.kt)
+Hub with popups for Notifications, Hijri Date correction, Reading & Display, Widgets, OpenDua Audio, Replay Guided Tour, App Updates, and About & Legal.
+Displays full ISL-C 1.2 licence text from assets/LICENSE_ISL_C_1_2.txt, open-source library attributions, permissions summary, and zero-data-collection privacy statement.
+Android-Only Features (Summarized — Detailed in Section 8)
+Local Scheduled Notifications (ReminderScheduler, ReminderReceiver, NotificationHelper).
+Home-Screen App Widgets (5 providers across small/standard/large sizes + config activity).
+GitHub Release In-App APK Updater (update/*, AppUpdateController.kt).
+Tactile Haptic Feedback (HapticFeedbackType.TextHandleMove).
+Not Implemented / Absent Features (Verified)
+No Import / Export or Backup / Restore feature: No JSON export, file picker restore, or user-initiated backup exists in code (AppPreferences, DhikrViewModel, Settings*). Only Android's manifest android:allowBackup="true" (backup_rules.xml, data_extraction_rules.xml) is present.
+No background 24-hour GitHub update scheduler or system update notification: As verified in the prior audit, update checking runs only on app launch (24h cooldown) or manually from Settings, and shows an in-app dialog only.
+No user accounts, login, cloud sync, analytics, or ads.
+No visible prayer-time display/calculator UI. (Prayer math in SalahTimeCalculator.kt is strictly backend-only for After-Salah tab selection.)
+No MediaSession / foreground service for audio (audio uses in-process MediaPlayer).
+No "Download & Install" one-tap APK button (separate Download → Install steps).
+3. Application Navigation and Screen Descriptions
+Navigation in Android uses a custom in-memory back stack (MutableStateFlow<List<AppRoute>>) in DhikrViewModel with BackHandler on secondary screens (ui/navigation/AppRoute.kt).
+Route (AppRoute)	Screen File	Purpose & Key UI
+Home	HomeScreen.kt	Time-aware hero greeting, celestial sun/moon, Hijri date, current period quick-start card, period progress, navigation cards.
+Reader(category, initialDhikrId?, folderId?, bookmarksOnly, hisnulCategoryId?)	DhikrReaderScreen.kt	Swipeable dhikr card reader, counters / 1-tap complete, audio bar, fast-scroll dots map, After-Salah 5-prayer tabs, benefits popup, folder picker, custom editor modal.
+MoreAdhkar	MoreAdhkarScreen.kt	Multilingual search bar + grid of 22 Hisnul Muslim categories with day/night icons & plaques.
+AdhkarSearchResults(query)	AdhkarSearchResultsScreen.kt	Search bar (edit & re-search), total match count, ranked results list with category badges, tap opens Reader at item.
+StreakHistory	StreakHistoryScreen.kt	Calendar/history view of Daily Dhikr (Morning/Evening/Bedtime) & After-Salah (Fajr–Isha) completion counts and streaks.
+Achievements	AchievementsScreen.kt	34 Daily Dhikr badge medallions with progress bars and unlocked/locked states.
+SalahAchievements	AchievementsScreen.kt (SalahAchievementsScreen)	46 After-Salah badge medallions with progress bars and unlocked/locked states.
+Bookmarks	BookmarksScreen.kt	List of bookmarked adhkar with filter dropdown and Reader launch.
+Collections	CollectionsScreen.kt	Root custom folders, unfiled custom adhkar, create folder/custom dhikr buttons.
+FolderDetail(folderId)	FolderDetailScreen.kt	Subfolders, assigned built-in & custom dhikrs, add existing dhikr, create nested subfolder, reorder items.
+ManageDhikr(initialCategory)	ManageDhikrScreen.kt	Category/prayer tabs, enable/hide switches, drag-reorder handles, streak-inclusion toggle, Morning Tahlil 10×/100× toggle, 1-tap complete dialog trigger.
+Settings	SettingsScreen.kt	Grouped settings menu cards with popups (SettingsDialogs.kt, SettingsDisplayAndWidgetsDialogs.kt).
+LanguageSettings	LanguageSettingsScreen.kt	Selector for all 15 languages with native names and immediate RTL/LTR switching.
+ThemeSettings	ThemeSettingsScreen.kt	Appearance mode (Auto/Day/Night), 12 color themes, link to Custom Theme editor.
+CustomTheme	CustomThemeScreen.kt	Custom background photo pickers, container alpha slider, 6 color pickers, font family selector & target pages.
+DuaPictureStudio(dhikrId)	DuaPictureStudioScreen.kt	Live dua image preview, 21 frame presets, content toggles, export/share image.
+Legal	LegalScreen.kt	Privacy statement, permissions table, open-source library licences, audio attribution.
+AppLicense	AppLicenseScreen.kt	Full ISL-C Version 1.2 licence viewer.
+About	AboutScreen.kt	App mission, version info, contact links.
+Web Navigation Recommendation: Use hash-based routing (#/, #/reader/morning, #/more, #/search?q=..., #/collections, #/folder/12, #/settings/language, etc.) so GitHub Pages subpath hosting (https://sadaqahapps.github.io/daily-dhikr-web/) works with deep links and browser Back/Forward without needing server-side URL rewriting or 404.html hacks.
+4. Dhikr Content and Data Resources
+All built-in content is currently defined in Kotlin object files under app/src/main/java/com/example/data/model/.
+Verified Item Counts (269 unique built-in items total)
+Collection	Source File(s)	Item Count	Items w/ inline wordByWord	Notes
+Morning	BuiltInMorningPart1.kt, BuiltInMorningPart2.kt (BuiltInMorning.kt)	22	20	includedInStreak = true
+Evening	BuiltInEveningPart1.kt, BuiltInEveningPart2.kt (BuiltInEvening.kt)	21	19	includedInStreak = true
+Bedtime	BuiltInBedtime.kt	10	8	includedInStreak = true
+After-Salah	BuiltInAfterSalah.kt	14	11	Split across 5 prayer tabs (shared base + prayer-specific items); tracked independently per prayer
+Hisnul Muslim (21 unique categories)	BuiltInHisnul.kt, BuiltInHisnulPart1.kt–BuiltInHisnulPart10.kt	202	202	Read-only in More Adhkar (showCounter = false)
+Grand Total (BuiltInDhikrs.all)	BuiltInDhikrs.kt	269	260	Shared Quran texts also live in QuranTexts.kt
+Exact Breakdown of the 22 HisnulCategory Sections (HisnulCategory.kt & BuiltInHisnul.kt)
+#	ID	Default Title	Count	Source Properties
+1	travel	Travel	14	Part1.travel (11) + Part9.travelExtras (3)
+2	hajj_umrah	Hajj & Umrah	8	Part1.hajjUmrah (6) + Part9.hajjUmrahExtras (2)
+3	wellness	Wellness & Healing	7	Part1.wellness (5) + Part10.wellnessExtras (2)
+4	ruqyah	Ruqyah	5	Part2.ruqyah (5)
+5	seeking_refuge	Seeking Refuge	10	Part2.seekingRefuge (7) + Part9 (2) + Part10 (1)
+6	quranic_duas	Quranic Duas	8	Part2.quranicDuas (8)
+7	salah_duas	Salah	14*	*Aliases BuiltInAfterSalah.items (excluded from BuiltInHisnul.allItems to prevent duplicates)
+8	ramadan	Ramadan	5	Part3.ramadan (5)
+9	fasting	Fasting	5	Part3.fasting (5)
+10	food_drink	Food & Drink	8	Part3.foodDrink (8)
+11	family_home	Family & Home	13	Part3.familyHome (6) + Part9.familyHomeExtras (7)
+12	rizq	Rizq	5	Part4.rizq (5)
+13	gratitude	Gratitude & Repentance	6	Part4.gratitude (4) + Part10.gratitudeExtras (2)
+14	purification	Purification	6	Part4.purification (6)
+15	clothes	Clothes	5	Part4.clothes (5)
+16	social_manners	Social Manners	14	Part5.socialManners (8) + Part10.socialMannersExtras (6)
+17	nature	Nature	11	Part5.nature (7) + Part9.natureExtras (4)
+18	joy_distress	Joy & Distress	10	Part5.joyDistress (7) + Part10.joyDistressExtras (3)
+19	praising_allah	Praising Allah	9	Part6.praisingAllah (7) + Part10.praisingAllahExtras (2)
+20	death_funeral	Death & Funeral	10	Part6.deathFuneral (8) + Part10.deathFuneralExtras (2)
+21	mosque_adhan	Mosque & Adhan	7	Part7.mosqueAdhan (7)
+22	inside_salah	During Salah	36	Part7.insideSalahPart1 (15) + Part8.insideSalahPart2 (21)
+Data Model Per DhikrItem (DhikrModels.kt)
+id, category, title, arabic, transliteration, translation, wordByWord: List<WordMeaning> (arabic, transliteration, meaning, isSectionBreak), benefits, reference, targetCount, isCustom, folderId, isBookmarked, orderIndex.
+Supporting Content Helpers (Must Be Ported to JS)
+canonicalKeyById (DhikrTranslations.kt, lines 37–106): Maps 68 item IDs (Morning/Evening/Bedtime/After-Salah) to 45 shared canonical keys (e.g., Ayat al-Kursi, Three Quls, Sayyid al-Istighfar). Without this map, those 67/68 items will miss their localized titles and translations in JSON lookup!
+WordByWordCompleter.kt (163 lines): Automatically fills any missing trailing/section-break tokens when wordByWord is non-empty.
+TransliterationLocalizer.kt (683 lines): Converts English Latin transliteration (or vocalized Arabic) into:
+Perso-Arabic phonetic script (ur, fa, ps)
+Cyrillic (ru)
+Bengali (bn)
+Somali Islamic orthography from vocalized Arabic (so)
+Adapted Latin digraphs (tr, bs, pl, de, fr, es, ha)
+Blank for Arabic (ar)
+SourceLocalizer.kt (666 lines): Localizes Hadith/Quran source citations (e.g., "Sahih Muslim 591").
+AdhkarSearchEngine.kt (615 lines): Multilingual tokenization, normalization, stop-word filtering, quoted "phrase" matching, topic keywords, and relevance ranking.
+IslamicLunarCalendar.kt (98 lines): On-device Hijri date & lunar phase computation with day correction offset (-3..+3).
+SalahTimeCalculator.kt (332 lines): On-device NOAA/MWL solar prayer-time math for backend After-Salah tab switching (advanceMinutes = 60).
+5. All 15 Supported Languages
+All 15 languages are defined in enum class AppLanguage (app/src/main/java/com/example/data/model/DhikrModels.kt:113-135). English is embedded directly in Kotlin source files (BuiltIn*.kt + res/values/strings.xml, 105 string entries + inline fallback strings in DhikrTranslations.ui(...)). All 14 other languages live in bundled JSON files under app/src/main/assets/translations/.
+Verified JSON schema (each <code>.json):
+ui: 736 keys (UI labels, dialogs, badges, guided tour, settings, errors, search labels)
+titles: 247 keys (202 Hisnul IDs + 45 shared canonical keys → covers all 269/269 items)
+translations: 247 keys (0 in ar.json, intentional because Arabic mode hides translations)
+benefits: 269 keys (one per built-in dhikr ID)
+Verified Word-by-Word JSON schema (assets/translations/wbw/<code>.json):
+943 keys per file (mapping English word-meaning gloss → translated gloss) across 13 files (no en since inline English is default; no ar since Arabic hides WBW).
+| # | Language | Code | Native Name | RTL | Main Translation File | WBW File | Verified Coverage | Missing / Incomplete Notes |
+|---:|---|---|---|:---:|---|---|---|
+| 1 | English | en | English | No | Inline in BuiltIn*.kt, DhikrTranslations.ui(...) fallbacks, res/values/strings.xml (105 entries) | Inline WordMeaning.meaning | Full (baseline) | Needs extraction into data/dhikrs.json & i18n/en.json for web |
+| 2 | French | fr | Français | No | translations/fr.json (137 KB) | wbw/fr.json (46 KB) | Full (736 UI, 247 titles, 247 tr, 269 ben, 943 WBW) | 0 missing, 0 empty |
+| 3 | Spanish | es | Español | No | translations/es.json (127 KB) | wbw/es.json (45 KB) | Full (736 / 247 / 247 / 269 / 943) | 0 missing, 0 empty |
+| 4 | Polish | pl | Polski | No | translations/pl.json (132 KB) | wbw/pl.json (46 KB) | Full (736 / 247 / 247 / 269 / 943) | 0 missing, 0 empty |
+| 5 | German | de | Deutsch | No | translations/de.json (127 KB) | wbw/de.json (47 KB) | Full (736 / 247 / 247 / 269 / 943) | 0 missing, 0 empty |
+| 6 | Russian | ru | Русский | No | translations/ru.json (185 KB) | wbw/ru.json (57 KB) | Full (736 / 247 / 247 / 269 / 943) | 0 missing, 0 empty |
+| 7 | Hausa | ha | Hausa | No | translations/ha.json (126 KB) | wbw/ha.json (44 KB) | Full (736 / 247 / 247 / 269 / 943) | 0 missing, 0 empty |
+| 8 | Bosnian | bs | Bosanski | No | translations/bs.json (124 KB) | wbw/bs.json (44 KB) | Full (736 / 247 / 247 / 269 / 943) | 0 missing, 0 empty |
+| 9 | Somali | so | Soomaali | No | translations/so.json (132 KB) | wbw/so.json (45 KB) | Full (736 / 247 / 247 / 269 / 943) | 0 missing, 0 empty |
+| 10 | Bengali | bn | বাংলা | No | translations/bn.json (258 KB) | wbw/bn.json (76 KB) | Full (736 / 247 / 247 / 269 / 943) | 0 missing, 0 empty |
+| 11 | Farsi | fa | فارسی | Yes | translations/fa.json (160 KB) | wbw/fa.json (52 KB) | Full (736 / 247 / 247 / 269 / 943) | 0 missing, 0 empty |
+| 12 | Urdu | ur | اردو | Yes | translations/ur.json (170 KB) | wbw/ur.json (56 KB) | Full (736 / 247 / 247 / 269 / 943) | 0 missing, 0 empty |
+| 13 | Pashto (Afghani) | ps | پښتو | Yes | translations/ps.json (171 KB) | wbw/ps.json (55 KB) | Full (736 / 247 / 247 / 269 / 943) | 0 missing, 0 empty |
+| 14 | Turkish | tr | Türkçe | No | translations/tr.json (129 KB) | wbw/tr.json (44 KB) | Full (736 / 247 / 247 / 269 / 943) | 0 missing, 0 empty |
+| 15 | Arabic | ar | العربية | Yes | translations/ar.json (111 KB) | None (hidden by design) | Full (736 UI, 247 titles, 269 ben, 0 tr by design) | 3 intentionally empty UI keys: preview_subhanallah, translation_label, transliteration_label (hidesTranslationAndTransliteration = true) |
+Note on verification: Key-level presence is 100% complete across all 14 JSON files; human linguistic proofreading quality cannot be verified automatically from code alone. Note also that a few English UI fallback strings may exist inline inside Kotlin files without appearing in strings.xml, so extraction should capture all DhikrTranslations.ui("key", lang, "English fallback") default strings to create i18n/en.json.
+Web RTL Implementation: Toggle <html dir="rtl" lang="<code>"> for fa, ur, ps, ar (and dir="ltr" otherwise). Use CSS logical properties (margin-inline-start, padding-inline-end, inset-inline, text-align: start) so layouts mirror cleanly. Always keep Arabic supplication text in dir="rtl" with font-family: 'Amiri', serif, and keep transliteration dir="rtl" for ur, fa, ps (TransliterationLocalizer.usesRtlScript).
+6. Audio and Media Functionality
+Android Implementation (Verified)
+No bundled MP3 files: All audio streams or downloads on demand from OpenDua v2 API:
+Base URL: https://api.opendua.org/v2
+Endpoint: GET /entries/{entryId}
+Reciter: Muhammad Jumah (reciter-0001), Licence: CC BY 4.0 (https://opendua.org/licence/audio).
+Mapping coverage (OpenDuaMapping.kt): 235 mapped dhikr IDs resolving to 196 unique OpenDua entry IDs (shared recordings deduplicated via storageKey = "${entryId}${preferredVariationId}[${preferredRecordingId}]"). Remaining 34 built-in items have no mapped recording and simply hide the audio bar.
+Caching:
+API JSON metadata cached on disk (opendua_api_cache/, 7-day TTL) with stale offline fallback.
+MP3 files downloaded to app-private files directory (OpenDuaAudioRepository.kt) with single-item download/delete, collection batch download with progress/cancel, and "clear all cache".
+Player (OpenDuaAudioPlayer.kt): Uses Android MediaPlayer + AudioManager audio focus (no MediaSession or ForegroundService). Features:
+Play / pause / replay / stop / seek / skip prev & next
+Variable playback speed via MediaPlayer.playbackParams
+Repeat to full count (repeatToFullCount)
+Count toward streak (countTowardStreak — marks dhikr complete after audio finishes)
+Sleep timer (sleepTimerRemainingSec)
+Play All session queue (isPlayAllActive, playAllCategory)
+3 UI modes (FloatingAudioOverlay.kt): MINI_BAR, EXPANDED, MINIMIZED_AVATAR (plus HIDDEN).
+Localized reciter name/initials and attribution.
+Web Implementation Recommendation
+Playback engine: HTML5 <audio> element wrapped in a singleton audioPlayer.js controller:
+audio.playbackRate natively reproduces variable speed.
+ended event drives repeatToFullCount, countTowardStreak, and Play All queue advancement.
+setInterval drives the sleep timer and progress bar.
+Add Media Session API (navigator.mediaSession) for OS/lock-screen play/pause/skip controls (major upgrade over basic Android MediaPlayer!).
+Offline audio caching: Use the browser Cache API (caches.open('daily-dhikr-audio-v1')) inside a Service Worker or directly from JS to cache both OpenDua /entries/{id} JSON responses and MP3 blobs. Provide per-item download/remove, collection download progress, and cache size readout (navigator.storage.estimate() / summing cached Content-Length).
+Critical CORS check (to verify during web build): Before writing the final web audio player, verify from a browser that https://api.opendua.org/v2/entries/{entryId} and the returned MP3 CDN URLs return permissive Access-Control-Allow-Origin headers. Plain <audio src="..."> usually plays cross-origin MP3s without CORS, but fetch() for offline caching requires CORS headers on both the API JSON and MP3 host. If API JSON lacks CORS, pre-generate a static data/opendua-manifest.json snapshot at build time (or use a read-only proxy only if permitted—remember GitHub Pages has no server).
+Important browser limitation: Mobile browsers (especially iOS Safari) block autoplay without a direct user gesture, so Play All chaining works smoothly once started by a tap, though background tab throttling or locking the phone may pause chained track transitions in some mobile browsers.
+Keep mandatory attribution: Display "Recitation by Muhammad Jumah for OpenDua" and CC BY 4.0 licence link (https://opendua.org/licence/audio), localized in all 15 languages.
+7. Storage and User Data
+Android Storage Inventory (Verified)
+Room Database (daily_dhikr_db, v1):
+Table	Primary Key	Columns
+bookmarks	dhikrId	dhikrId, bookmarkedAt
+custom_folders	id (auto)	id, name, description, iconKey, colorIndex, createdAt
+custom_dhikrs	id (auto)	id, folderId?, title, arabic, transliteration, translation, benefits, reference, targetCount, createdAt
+daily_progress	(dateKey, dhikrId)	dateKey, dhikrId, categoryId, currentCount, targetCount, completed, updatedAt
+streak_records	dateKey	dateKey, morningDone, eveningDone, bedtimeDone
+After-Salah completion records are derived from daily_progress rows whose dhikrId ends with __fajr, __dhuhr, __asr, __maghrib, or __isha (DhikrViewModel.kt, DhikrRepository.kt).
+SharedPreferences (daily_dhikr_prefs):
+Typography: arabic_font_size (27), translit_font_size (15), translation_font_size (15), wbw_font_size (12), selected_font_key, font_target_pages
+Display toggles: show_translation, show_transliteration, show_word_by_word, haptic_feedback, hijri_date_correction_days
+Theme: appearance_mode, color_theme, custom_bg_morning_path, custom_bg_evening_path, custom_container_color_hex, custom_container_alpha, custom_primary_text_hex, custom_secondary_text_hex, custom_header_color_hex, custom_translit_color_hex, custom_wbw_color_hex
+Language: selected_language, selected_language_explicit
+Reminders & Widgets: notif_enabled, per-period enable/hour/minute, widget_*, pinned_widget_dhikr_ids, widget_rotation_hours
+Customization & Hierarchy: disabled_dhikr_ids, custom_dhikr_periods, dhikr_order_map, streak_included_overrides, morning_tahlil_target_count, one_tap_complete_dhikr_ids, folder_parent_map, folder_dhikr_ids_map
+Onboarding/Tour: seen_tutorial_features, guided_tour_completed_version
+Update Cache (Android-only): last_update_check_ms, last_known_latest_version, last_update_summary, dismissed_update_version, downloaded_apk_path, downloaded_apk_version, active_update_download_id
+Backend Approx Location: approx_lat_bits, approx_lon_bits, approx_location_prompted
+Recommended Web Storage Architecture (Zero Backend)
+localStorage (dd_settings_v1): Lightweight JSON object for all AppSettings (language, font sizes, toggles, theme colors, order maps, 1-tap IDs, disabled IDs, folder maps, tour version, cached approximate coordinates).
+IndexedDB (daily_dhikr_web_db, version 1): Structured durable storage matching Room's 5 object stores (bookmarks, custom_folders, custom_dhikrs, daily_progress, streak_records) plus an optional custom_backgrounds store for user-uploaded theme image Blobs (avoids localStorage's ~5 MB quota!).
+Cache API (daily-dhikr-audio-v1, daily-dhikr-static-v1): Offline OpenDua MP3s/API JSON and PWA app shell assets.
+Recommended Web-Only Enhancement (clearly optional): Add a simple JSON Export / Import Backup button in Settings on the web (since clearing browser data otherwise erases localStorage/IndexedDB). Note explicitly that this does not currently exist in Android.
+8. Android-Specific Features and Web Alternatives
+Android Feature	Android Mechanism	Identical on Web?	Web Alternative / Handling	Limitations
+Scheduled Daily Reminders	AlarmManager + ReminderReceiver (BOOT_COMPLETED, exact alarms) + NotificationHelper	No	In-app visual reminder banner when open + optional Notification API while tab is active; or downloadable .ics calendar reminder file; document clearly as web limitation	Static GitHub Pages has no push server, so closed browsers cannot reliably fire daily local alarms
+Home-Screen Widgets (5 providers)	AppWidgetProvider (DhikrReminderWidget*, CustomDuaWidget*) + CustomDuaWidgetConfigActivity	No	PWA installability (manifest.json, icons, "Add to Home Screen") + optional compact Daily Pin card at top of Home	Browsers cannot place live native Android/iOS home-screen widgets from a static site
+In-App GitHub APK Updater	GitHubUpdateChecker, ApkUpdateDownloader, DownloadManager, FileProvider, REQUEST_INSTALL_PACKAGES	Not needed	Always serves latest web build; Service Worker detects new version and shows a gentle "Refresh to update" banner. Optionally link to the Android GitHub Releases page in About/Settings	N/A for browser runtime
+Approximate Geolocation (After-Salah tab)	ACCESS_COARSE_LOCATION + LocationManager + timezone fallback	Yes (with prompt)	navigator.geolocation.getCurrentPosition(..., { enableHighAccuracy: false, maximumAge: 86400000 }) requested once on entering After-Salah, with the exact same SalahTimeCalculator JS port and IANA timezone lookup fallback (Intl.DateTimeFormat().resolvedOptions().timeZone)	Requires HTTPS (GitHub Pages supports HTTPS) and user permission; falls back smoothly if denied
+Haptic Feedback	LocalHapticFeedback.performHapticFeedback	Partial	navigator.vibrate?.(12) on Android Chrome when hapticFeedback is enabled	Ignored silently on iOS Safari and desktop browsers
+Share Sheet (Text & Dua Cards)	Intent.ACTION_SEND + FileProvider PNG export	Yes / Partial	Web Share API (navigator.share with files for images) with automatic fallback to Copy to Clipboard (text) and Download PNG (<a download>)	Desktop browsers often lack navigator.share
+Dua Picture Studio Rendering	Jetpack Compose / Android Canvas (DuaCardRenderer.kt)	Yes	HTML5 <canvas> 2D renderer using img_frame_*.jpg, loaded Amiri + UI fonts, RTL shaping via ctx.direction = 'rtl', exported via canvas.toBlob('image/png')	Verify Arabic shaping and font load (document.fonts.ready) before drawing
+Custom Theme Photo Picker	Android Photo Picker (PickVisualMedia)	Yes	<input type="file" accept="image/*"> stored as compressed Blob in IndexedDB	Subject to browser storage quota
+Background Audio & Controls	MediaPlayer + AudioManager	Partial	HTML5 <audio> + navigator.mediaSession + Wake Lock (optional)	Mobile OSes may suspend queued track changes in background tabs
+Offline Persistence	Room SQLite + SharedPreferences + private MP3 files	Yes	IndexedDB + localStorage + Cache API + Service Worker (with navigator.storage.persist() request)	Browser/OS may evict cache if device storage is critically low or user clears site data
+Guided Tour Spotlight & Hand	Modifier.tourTarget (boundsInRoot()) overlay	Yes	DOM getBoundingClientRect() spotlight cutout + SVG/CSS animated hand overlay using data-tour-target="..." attributes	Recompute coordinates on resize / scroll / orientationchange
+9. Web Application Architecture
+Recommended Stack (No Backend, No Build Step Required—or Optional Lightweight Bundler):
+HTML5 + Modern CSS3 (CSS Custom Properties for theming/dark-light/custom colors, CSS Grid/Flexbox, logical properties for RTL, scroll-snap-type for card pager).
+Vanilla ES Modules JavaScript (type="module") — zero framework lock-in, instant GitHub Pages deployment, fast mobile load, easy to maintain inside the Sadaqah Apps static website repository.
+PWA Support: manifest.webmanifest + sw.js (Service Worker scoped strictly to /daily-dhikr-web/ so it does not interfere with other Sadaqah Apps pages!).
+State Management: Centralized reactive store (src/state/store.js) implementing pub/sub updates (mirroring DhikrViewModel + MainUiState StateFlow), persisting settings to localStorage and records to IndexedDB.
+Routing: Hash router (#/, #/reader/:category, #/more, #/search, #/collections, #/folder/:id, #/bookmarks, #/manage/:category, #/history, #/achievements, #/salah-achievements, #/settings, #/settings/language, #/settings/theme, #/settings/custom-theme, #/studio/:dhikrId, #/about, #/legal, #/license).
+Base Path Safety: Use relative URLs (./assets/..., ./data/..., ./translations/...) everywhere so hosting at https://sadaqahapps.github.io/daily-dhikr-web/ (or previewing locally) works seamlessly.
+Content Localization Pipeline: Load data/dhikrs.json once + lazy-load only the active translations/<code>.json and translations/wbw/<code>.json (plus cache them in memory and Service Worker). That keeps initial page load very light (~200–300 KB instead of loading all 2.65 MB of translations upfront!).
+10. Proposed Directory and File Structure
+Text
+daily-dhikr-web/
+├── index.html                        # App shell, meta tags, RTL/LTR root, font links
+├── manifest.webmanifest              # PWA manifest (scoped to /daily-dhikr-web/)
+├── sw.js                             # Service Worker (app shell, JSON, optional audio cache)
+├── LICENSE_ISL_C_1_2.txt             # Copied from Android assets/
+├── README.md                         # Deployment & maintenance notes
+├── css/
+│   ├── tokens.css                    # 12 color themes, day/night palettes, custom theme vars
+│   ├── base.css                      # Reset, typography, @font-face rules, RTL utilities
+│   ├── layout.css                    # Responsive breakpoints (mobile/tablet/desktop)
+│   ├── components.css                # GlassCard, rings, buttons, dialogs, dots map, audio bar
+│   ├── screens.css                   # Screen-specific layouts
+│   └── tour.css                      # Spotlight cutout & animated hand keyframes
+├── js/
+│   ├── app.js                        # Bootstrap, router mount, clock ticker, SW registration
+│   ├── router.js                     # Hash-based SPA router + Back handling
+│   ├── state/
+│   │   ├── store.js                  # Reactive central state store (mirrors MainUiState)
+│   │   ├── db.js                     # IndexedDB wrapper (5 stores + custom_backgrounds)
+│   │   └── prefs.js                  # localStorage settings wrapper & defaults
+│   ├── core/
+│   │   ├── timeSchedule.js           # Port of TimeSchedule.kt (Morning/Evening/Bedtime)
+│   │   ├── salahTimeCalculator.js    # Port of SalahTimeCalculator.kt (NOAA/MWL, -60m, tz table)
+│   │   ├── approxLocation.js         # Web Geolocation API wrapper (coarse, prompt once)
+│   │   ├── lunarCalendar.js          # Port of IslamicLunarCalendar.kt
+│   │   ├── i18n.js                   # Port of DhikrTranslations.kt + canonicalKeyById
+│   │   ├── transliterationLocalizer.js # Port of TransliterationLocalizer.kt
+│   │   ├── sourceLocalizer.js        # Port of SourceLocalizer.kt
+│   │   ├── wbwCompleter.js           # Port of WordByWordCompleter.kt
+│   │   ├── searchEngine.js           # Port of AdhkarSearchEngine.kt
+│   │   ├── achievements.js           # Port of AchievementCalculator + SalahAchievementCalculator
+│   │   └── folderHierarchy.js        # Port of FolderHierarchy.kt
+│   ├── audio/
+│   │   ├── openDuaClient.js          # OpenDua v2 API + Cache API storage
+│   │   └── audioPlayer.js            # HTML5 Audio + speed, repeat, sleep timer, Play All, MediaSession
+│   ├── components/
+│   │   ├── atmosphericBg.js          # Day/night image + SVG/Canvas sun & lunar phase moon
+│   │   ├── dhikrCard.js              # Card body, tap-anywhere, 1-tap complete, WBW, actions
+│   │   ├── dotsMap.js                # Interactive fast-scroll dots strip (pointer scrub + tap)
+│   │   ├── audioOverlay.js           # Floating mini bar / expanded / minimized avatar
+│   │   ├── progressRing.js           # SVG circular progress ring
+│   │   └── modals.js                 # Benefits, folder assign, custom editor, 1-tap setup
+│   ├── screens/                      # One module per AppRoute screen (18 screens)
+│   │   ├── homeScreen.js
+│   │   ├── readerScreen.js
+│   │   ├── moreAdhkarScreen.js
+│   │   ├── searchResultsScreen.js
+│   │   ├── streakHistoryScreen.js
+│   │   ├── achievementsScreen.js
+│   │   ├── bookmarksScreen.js
+│   │   ├── collectionsScreen.js
+│   │   ├── folderDetailScreen.js
+│   │   ├── manageDhikrScreen.js
+│   │   ├── settingsScreen.js
+│   │   ├── languageScreen.js
+│   │   ├── themeScreen.js
+│   │   ├── customThemeScreen.js
+│   │   ├── duaPictureStudioScreen.js # Uses Canvas 2D renderer
+│   │   ├── aboutScreen.js
+│   │   ├── legalScreen.js
+│   │   └── licenseScreen.js
+│   └── tour/
+│       ├── guidedTour.js             # 5-section animated spotlight + hand engine
+│       └── tourDemos.js              # Morning, Manage, Collections, Bookmarks, Search demos
+├── data/
+│   ├── dhikrs.json                   # Extracted from BuiltIn*.kt (269 items, English + Arabic + WBW)
+│   ├── hisnul-categories.json        # Extracted from HisnulCategory.kt (22 categories)
+│   ├── after-salah-structure.json    # Prayer tab item mappings from BuiltInAfterSalah.kt
+│   ├── opendua-mapping.json          # Extracted from OpenDuaMapping.kt (235 mappings)
+│   └── frames.json                   # Extracted from DuaFramePresets.kt (21 frame definitions)
+├── translations/
+│   ├── en.json                       # Extracted English UI fallbacks + strings.xml
+│   ├── ar.json ... ur.json           # Copied directly from Android assets/translations/
+│   └── wbw/
+│       └── bn.json ... ur.json       # Copied directly from Android assets/translations/wbw/
+└── assets/
+    ├── fonts/                        # amiri.ttf, inter.ttf, lora.ttf, merriweather.ttf, nunito.ttf, plus_jakarta_sans.ttf
+    ├── bg/                           # bg_day.jpg, bg_night.jpg
+    ├── icons/                        # App icons, PWA icons, ic_hisnul_*_day/night.png, plaques, tour hand SVG
+    ├── badges/                       # 80 badge_*.png (optimize to WebP optional)
+    └── frames/                       # 21 img_frame_*.jpg
+11. Reusable Resources and Exact Source Paths
+Total raw size of reusable Android resources: ~10.43 MB (can be reduced significantly by lazy-loading badges/frames and optionally converting PNGs to WebP).
+Resource	Exact Android Source Path(s)	Size / Count	Web Reuse
+Translation JSON packs (14 langs)	app/src/main/assets/translations/{ar,bn,bs,de,es,fa,fr,ha,pl,ps,ru,so,tr,ur}.json	14 files (~2.0 MB)	Copy as-is
+Word-by-Word JSON packs (13 langs)	app/src/main/assets/translations/wbw/{bn,bs,de,es,fa,fr,ha,pl,ps,ru,so,tr,ur}.json	13 files (~0.65 MB)	Copy as-is
+ISL-C 1.2 Licence	app/src/main/assets/LICENSE_ISL_C_1_2.txt	1 file (35.8 KB)	Copy as-is
+Fonts	app/src/main/res/font/{amiri,inter,lora,merriweather,nunito,plus_jakarta_sans}.ttf	6 files (0.34 MB)	Copy as-is (optionally convert to .woff2 for smaller downloads)
+Background Art	app/src/main/res/drawable/bg_day.jpg, bg_night.jpg	2 files (~410 KB)	Copy as-is
+Dua Picture Studio Frames	app/src/main/res/drawable/img_frame_*.jpg	21 files (~1.5 MB)	Copy as-is (lazy-load in Studio)
+Hisnul Category Icons & Plaques	app/src/main/res/drawable-nodpi/ic_hisnul_*.png	48 files	Copy as-is (optional WebP conversion)
+Achievement Badge Medallions	app/src/main/res/drawable-nodpi/badge_daily_.png, badge_salah_.png	80 files (~4–5 MB total w/ icons)	Copy as-is (lazy-load on Achievements screens; WebP recommended)
+App Icon / PWA Foreground	app/src/main/res/drawable/ic_dhikr_foreground.png, app/src/main/res/mipmap-xxxhdpi/ic_launcher*.png	PNGs	Adapt into 192×192, 512×512, maskable PWA icons & favicon
+Guided Tour Hand Icon	app/src/main/res/drawable/ic_guided_tour_hand.xml	1 Vector XML (4 KB)	Convert Android <vector> paths to standard <svg>
+Built-In Dhikr Text Content	app/src/main/java/com/example/data/model/BuiltIn{MorningPart1,MorningPart2,EveningPart1,EveningPart2,Bedtime,AfterSalah,HisnulPart1..10}.kt + QuranTexts.kt	269 items	Extract via one-time script into data/dhikrs.json
+Canonical Key Map & English UI Strings	data/translations/DhikrTranslations.kt + res/values/strings.xml + inline ui() fallbacks	68 canonical mappings, 736 UI keys	Extract into canonicalKeyById in i18n.js + translations/en.json
+OpenDua Audio Mapping	app/src/main/java/com/example/data/opendua/OpenDuaMapping.kt	235 mapped IDs	Extract into data/opendua-mapping.json
+Frame Metadata	app/src/main/java/com/example/ui/screens/DuaFramePresets.kt	21 presets	Extract into data/frames.json
+Pure Logic Modules	TimeSchedule.kt, SalahTimeCalculator.kt, IslamicLunarCalendar.kt, WordByWordCompleter.kt, TransliterationLocalizer.kt, SourceLocalizer.kt, AdhkarSearchEngine.kt, AchievementCalculator.kt, SalahAchievementCalculator.kt, FolderHierarchy.kt	10 Kotlin files	Port directly to clean ES modules
+Do NOT reuse	notifications/, widgets/, update/*, AppDatabase.kt, DhikrDao.kt, MainActivity.kt, AndroidManifest.xml, build.gradle.kts, keystores	Android-only	Replaced by web equivalents
+12. Responsive Design Requirements
+Mobile Phones (< 600px): Primary single-column layout, full-height swipeable reader card with comfortable thumb reach, min-height: 48px touch targets, 100dvh with env(safe-area-inset-top/bottom) for notched phones.
+Tablets / Foldables (600px – 1024px): Centered content column (max-width: 680px for Reader/Forms, 2–3 column grids for More Adhkar, Achievements, and Collections).
+Desktop (> 1024px): Centered reading experience (max-width: 720px–960px depending on screen) with generous scenic background margins, keyboard navigation (ArrowLeft/ArrowRight reversed in RTL, Space/Enter to increment/complete card, Escape to close modals), hover states, and optional compact side/top navigation rail.
+Typography & Accessibility:
+Respect user font-size sliders and browser zoom.
+Proper aria-label on icon buttons, focus rings for keyboard users, prefers-reduced-motion support to tone down animations.
+Clean RTL mirroring on <html dir="rtl"> for fa, ur, ps, and ar.
+13. Feature Parity Checklist
+Feature	Android	Planned Web Parity	Notes
+Morning / Evening / Bedtime time-aware themes	Yes	Full	TimeSchedule port
+Celestial sun & Hijri moon phase + offset	Yes	Full	IslamicLunarCalendar port
+All 269 built-in adhkar + 22 Hisnul categories	Yes	Full	Extracted JSON
+All 15 languages + RTL (fa, ur, ps, ar)	Yes	Full	Reuses all 27 JSON files + en.json
+Word-by-Word + Transliteration localization	Yes	Full	Ports completer + localizer
+Tap-counter + tap-anywhere + 1-tap complete	Yes	Full	Identical UX + keyboard support
+Auto-advance + sideways fast-scroll dots map	Yes	Full	CSS scroll-snap + pointer scrub
+After-Salah 5 independent prayer tabs	Yes	Full	Composite keys
+Backend solar prayer-window advancement (-1 hr)	Yes	Full	Coarse Geolocation + timezone fallback
+Multilingual Search (word / "phrase" / topic)	Yes	Full	AdhkarSearchEngine port
+Bookmarks & Custom Dhikr & Nested Multi-Folders	Yes	Full	IndexedDB + localStorage
+Manage Dhikr (hide, reorder, Tahlil 10/100, streak)	Yes	Full	Pointer/drag reorder
+Daily & After-Salah Streaks + History + 80 Badges	Yes	Full	Ports calculators + PNG/WebP badges
+Dua Picture Studio (21 frames)	Yes	Full	HTML5 Canvas 2D export
+12 Color Themes + Custom Theme + 5 Fonts	Yes	Full	CSS variables + IndexedDB bg blobs
+OpenDua Audio (speed, repeat, timer, Play All)	Yes	Full*	*Verify OpenDua CORS for offline caching
+Offline Audio Cache	Yes	Full*	*Cache API, subject to CORS & browser quota
+5-Section Localized Animated Guided Tour	Yes	Full	DOM bounding-rect spotlight + SVG hand
+Haptic feedback	Yes	Partial	Android Chrome only (navigator.vibrate)
+Daily local reminder alarms when app closed	Yes	Limited	Browser limitation; offer .ics calendar alternative
+Home-screen widgets (5 providers)	Yes	No	Replaced by PWA installability
+GitHub APK self-updater	Yes	N/A	Service Worker refresh prompt instead
+Data Export / Import JSON backup	No	Recommended+	Web-only safety net for clearing browser data
+14. Implementation Sequence (For the Separate Web Project)
+Data Extraction: Write a one-time script (in the new project, reading from a copy) to export dhikrs.json, en.json, hisnul-categories.json, after-salah-structure.json, opendua-mapping.json, and frames.json. Copy the 14 translation JSONs, 13 WBW JSONs, fonts, backgrounds, badges, icons, frames, and ISL-C licence.
+Core Shell & Design System: Build index.html, manifest.webmanifest, css/tokens.css (all 12 themes + Day/Night + Custom), base.css (RTL logical properties, @font-face), and router.js.
+Storage & Localization Layer: Implement prefs.js (localStorage), db.js (IndexedDB), store.js, i18n.js (with canonicalKeyById), transliterationLocalizer.js, sourceLocalizer.js, and wbwCompleter.js.
+Pure Domain Calculators: Port timeSchedule.js, salahTimeCalculator.js + approxLocation.js, lunarCalendar.js, folderHierarchy.js, achievements.js, and searchEngine.js.
+Primary Reading Experience: Build HomeScreen, DhikrReaderScreen (dhikrCard.js, dotsMap.js, progressRing.js, After-Salah tabs + auto-advance, tap-anywhere 1-tap complete), and MoreAdhkarScreen + AdhkarSearchResultsScreen.
+Audio System: Verify OpenDua CORS headers first; implement openDuaClient.js, audioPlayer.js, audioOverlay.js, and MediaSession integration.
+User Content & Management: Build BookmarksScreen, CollectionsScreen, FolderDetailScreen, ManageDhikrScreen (drag reorder + 1-tap setup modal), StreakHistoryScreen, and AchievementsScreen (Daily + Salah).
+Personalization & Media Export: Build SettingsScreen, LanguageScreen, ThemeScreen, CustomThemeScreen, DuaPictureStudioScreen (Canvas 2D), AboutScreen, LegalScreen, and LicenseScreen.
+Guided Tour & PWA Polish: Build the 5-section localized animated GuidedTour, configure sw.js scoped to /daily-dhikr-web/, add keyboard shortcuts, accessibility pass, and optional JSON backup/restore.
+15. Testing and Verification Requirements
+Data Integrity Check: Verify all 269 items resolve localized titles, translations (except ar), benefits, and WBW meanings across all 15 languages with zero missing keys (canonicalKeyById verified).
+RTL & Script Verification: Visually test ar, ur, fa, ps (RTL layout, Amiri Arabic rendering, Perso-Arabic transliteration), plus bn (Bengali) and ru (Cyrillic).
+Counting & Independence Tests: Verify Morning/Evening/Bedtime streak math, After-Salah per-prayer progress key isolation, m_la_ilaha_10 10× vs 100× toggle, and tap-anywhere completion in both normal and 1-tap complete modes.
+Solar Prayer-Window Tests: Verify salahTimeCalculator.js across winter/summer northern latitudes (especially Maghrib → Isha before 8 PM in winter), equatorial zones, and polar fallback without NaN, both with mocked coordinates and timezone fallback.
+Search Tests: Test English and non-English single-word, "exact phrase", and topic queries; verify stop-words alone do not pollute results.
+Audio & CORS Verification: Confirm live streaming from api.opendua.org/v2, test offline playback from Cache API, test speed/repeat/sleep timer/Play All, and test on both Android Chrome and iOS Safari.
+Responsive & Subpath Verification: Test hosted at /daily-dhikr-web/ on phone (360–412px), tablet (768px), and desktop (1280px+), confirming deep links (#/...), Service Worker scope, offline reload, and Canvas PNG export in Dua Picture Studio.
+Persistence Verification: Close and reopen tab/browser to verify localStorage, IndexedDB, custom folders, custom background images, and streaks persist.
+16. Known Limitations and Outstanding Questions
+OpenDua API & MP3 CDN CORS headers (cannot be verified from Android source alone): Must be tested from a real browser origin (https://sadaqahapps.github.io/daily-dhikr-web/). Plain <audio> streaming typically works, whereas offline MP3/JSON fetch() caching requires CORS headers.
+Closed-browser daily reminders: Static web hosting cannot send scheduled push notifications when the browser is closed. Decide whether to offer an optional .ics calendar reminder download or simply note this limitation in Settings.
+Device widgets: Not supported by web browsers; PWA home-screen installation is the closest equivalent.
+Asset optimization strategy: Badge medallions + Hisnul icons total ~5.22 MB as PNGs; decide whether to copy PNGs unchanged or convert to WebP for faster GitHub Pages loading.
+User data backup: Android currently has no JSON export/import UI. Decide whether to include an optional Export / Import Backup button in the web version to protect users who clear browser site data.
+Guided Tour wording: Confirm whether the 5-section animated tour should run automatically on first visit to the web app (just like Android) or only via a gentle prompt / Settings button.
+Links back to Android app: Decide whether the web version's About/Settings page should link to https://github.com/SadaqahApps/Daily_Dhikr/releases for users who want the native Android app with reminders and widgets.
+Final Confirmation
+The Android application was not modified.
+No files were created, changed, or deleted during this inspection.
+No GitHub changes, commits, or pushes were made.
+This specification is complete and ready to be used in the separate Sadaqah Apps website project.

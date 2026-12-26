@@ -1,0 +1,115 @@
+/* Design tokens matching Daily Dhikr Android ThemePresets (12 themes x Day/Night + Custom) */
+:root {
+  --font-arabic: "Amiri", "Traditional Arabic", "Scheherazade New", Georgia, serif;
+  --font-ui: "Lora", Georgia, serif;
+  --selected-font: "Lora", Georgia, serif;
+  --screen-font: "Lora", Georgia, serif;
+  --font-sans: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Dynamic font sizes (synced from prefs.js) */
+  --arabic-size: 27px;
+  --translit-size: 15px;
+  --translation-size: 15px;
+  --wbw-size: 12px;
+
+  /* Default Night theme variables matching ThemePresets.kt + Color.kt */
+  --bg-scrim-top: rgba(5, 8, 20, 0.16);
+  --bg-scrim-mid: rgba(5, 8, 20, 0.08);
+  --bg-scrim-bot: rgba(5, 8, 20, 0.34);
+  --card-bg: rgba(16, 19, 42, 0.74);
+  --card-elevated: rgba(24, 29, 60, 0.90);
+  --card-border: rgba(159, 180, 255, 0.30);
+  --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+  --accent: #A4A2FF;
+  --accent-contrast: #0E1026;
+  --accent-soft: rgba(164, 162, 255, 0.18);
+  --hero-start: rgba(32, 27, 77, 0.88);
+  --hero-mid: rgba(63, 57, 143, 0.88);
+  --hero-end: rgba(109, 98, 222, 0.88);
+
+  --text-primary: #F8FAFF;
+  --text-secondary: #D9E0F7;
+  --text-muted: #A7B3D6;
+  --header-color: #FDFEFF;
+  --translit-color: #D4DCFA;
+  --wbw-color: #E8EEFA;
+
+  /* Shared Android streak dot colors */
+  --streak-morning: #FFB648;
+  --streak-evening: #9C9BFF;
+  --streak-bedtime: #4FD1C5;
+
+  --gold: #FFB648;
+  --emerald: #4FD1C5;
+  --danger: #FF8A80;
+  --dot-nav-color: rgba(164, 162, 255, 0.46);
+  --dot-nav-border: rgba(164, 162, 255, 0.72);
+  --dot-nav-done: rgba(164, 162, 255, 0.78);
+  --dot-nav-active: #A4A2FF;
+
+  --surface-pill: rgba(255, 255, 255, 0.11);
+  --surface-pill-hover: rgba(255, 255, 255, 0.18);
+  --divider: rgba(255, 255, 255, 0.14);
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 22px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+:root[data-appearance="day"] {
+  --bg-scrim-top: rgba(250, 245, 234, 0.06);
+  --bg-scrim-mid: rgba(250, 245, 234, 0.03);
+  --bg-scrim-bot: rgba(235, 226, 208, 0.18);
+  --card-bg: rgba(247, 243, 234, 0.78);
+  --card-elevated: rgba(255, 253, 248, 0.92);
+  --card-border: rgba(35, 97, 59, 0.28);
+  --card-shadow: 0 10px 28px rgba(24, 34, 24, 0.12);
+  --accent: #23613B;
+  --accent-contrast: #FBF8F0;
+  --accent-soft: rgba(35, 97, 59, 0.12);
+  --hero-start: #1A3324;
+  --hero-mid: #2E573C;
+  --hero-end: #4A7D5B;
+
+  --dot-nav-color: rgba(35, 97, 59, 0.50);
+  --dot-nav-border: rgba(26, 51, 36, 0.48);
+  --dot-nav-done: rgba(35, 97, 59, 0.80);
+  --dot-nav-active: #23613B;
+
+  --text-primary: #1E2420;
+  --text-secondary: rgba(30, 36, 32, 0.78);
+  --text-muted: rgba(30, 36, 32, 0.58);
+  --header-color: #16241B;
+  --translit-color: #1F5B37;
+  --wbw-color: #4A4030;
+
+  --surface-pill: rgba(26, 42, 32, 0.08);
+  --surface-pill-hover: rgba(26, 42, 32, 0.14);
+  --divider: rgba(26, 42, 32, 0.12);
+}
+
+/* Font options */
+:root[data-font-ui="default"] { --selected-font: "Lora", Georgia, serif; }
+:root[data-font-ui="jakarta"] { --selected-font: "Plus Jakarta Sans", system-ui, sans-serif; }
+:root[data-font-ui="inter"] { --selected-font: "Inter", system-ui, sans-serif; }
+:root[data-font-ui="merriweather"] { --selected-font: "Merriweather", Georgia, serif; }
+:root[data-font-ui="nunito"] { --selected-font: "Nunito", system-ui, sans-serif; }
+
+/* Per-page multi-select font targeting */
+:root[data-font-target~="all"] body,
+:root[data-font-target~="home"] .screen--home,
+:root[data-font-target~="reader"] .screen--reader,
+:root[data-font-target~="settings"] .screen--settings,
+:root[data-font-target~="collections"] .screen--collections,
+:root[data-font-target~="progress"] .screen--progress {
+  --screen-font: var(--selected-font);
+  font-family: var(--screen-font);
+}

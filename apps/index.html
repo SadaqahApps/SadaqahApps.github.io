@@ -90,18 +90,15 @@
                   >
                     Download for Android
                   </a>
-                  <span
-                    class="btn btn--terracotta btn--lg apps-btn--reserved"
-                    role="link"
-                    aria-disabled="true"
-                    data-reserved-href="/web/"
+                  <a
+                    class="btn btn--terracotta btn--lg"
+                    href="../daily-dhikr-web/"
                   >
-                    <span>Open Web Version</span>
-                    <span class="apps-btn__status">· Coming Soon</span>
-                  </span>
+                    Open Web Version
+                  </a>
                 </div>
                 <p class="apps-actions__note">
-                  The web version is reserved for /web/ and is not yet available.
+                  Opens the local Daily Dhikr Web App inside this preview.
                 </p>
               </div>
 
@@ -122,15 +119,19 @@
                     <div
                       class="android-screen__media"
                       data-media-slot="daily-dhikr-demo"
-                      data-media-type="image"
+                      data-media-type="video"
                     >
-                      <img
+                      <video
                         class="android-screen__asset"
-                        src="../public/assets/aistudio/Daily-Dhikr-Phone_Image_16e7c25d.jpeg"
-                        alt="Daily Dhikr Android application interface showing Morning Dhikr, Evening Dhikr, Before Sleep, and weekly tracking"
-                        width="619"
-                        height="1600"
-                      />
+                        src="../public/assets/aistudio/Demophone_25151622.mp4"
+                        autoplay
+                        loop
+                        muted
+                        playsinline
+                        preload="auto"
+                        onended="this.currentTime=0;this.play();"
+                        aria-label="Demonstration video of Daily Dhikr application"
+                      ></video>
                     </div>
                   </div>
                 </div>
