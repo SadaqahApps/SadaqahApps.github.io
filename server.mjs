@@ -24,6 +24,7 @@ const MIME_TYPES = {
   '.woff': 'font/woff',
   '.ttf': 'font/ttf',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.mp4': 'video/mp4',
   '.txt': 'text/plain; charset=utf-8',
   '.md': 'text/markdown; charset=utf-8',
 };
@@ -65,7 +66,84 @@ const server = http.createServer((req, res) => {
   if (filePath) {
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-    res.writeHead(200, { 'Content-Type': contentType, 'Cache-Control': 'no-cache' });
+    const totalSize = fs.statSync(filePath).size;
+    const rangeHeader = req.headers.range;
+
+    if (rangeHeader) {
+      const match = /^bytes=(\d*)-(\d*)$/.exec(String(rangeHeader).trim());
+      let start;
+      let end;
+      let satisfiable = false;
+
+      if (match && totalSize > 0) {
+        const [, startStr, endStr] = match;
+        if (startStr === '' && endStr !== '') {
+          const suffixLength = Number(endStr);
+          if (Number.isSafeInteger(suffixLength) && suffixLength > 0) {
+            start = Math.max(0, totalSize - suffixLength);
+            end = totalSize - 1;
+            satisfiable = true;
+          }
+        } else if (startStr !== '' && endStr === '') {
+          const parsedStart = Number(startStr);
+          if (Number.isSafeInteger(parsedStart) && parsedStart < totalSize) {
+            start = parsedStart;
+            end = totalSize - 1;
+            satisfiable = true;
+          }
+        } else if (startStr !== '' && endStr !== '') {
+          const parsedStart = Number(startStr);
+          const parsedEnd = Number(endStr);
+          if (
+            Number.isSafeInteger(parsedStart) &&
+            Number.isSafeInteger(parsedEnd) &&
+            parsedStart <= parsedEnd &&
+            parsedStart < totalSize
+          ) {
+            start = parsedStart;
+            end = Math.min(parsedEnd, totalSize - 1);
+            satisfiable = true;
+          }
+        }
+      }
+
+      if (!satisfiable) {
+        res.writeHead(416, {
+          'Content-Range': `bytes */${totalSize}`,
+          'Accept-Ranges': 'bytes',
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Cache-Control': 'no-cache',
+        });
+        if (method === 'HEAD') {
+          res.end();
+          return;
+        }
+        res.end('Range Not Satisfiable');
+        return;
+      }
+
+      const chunkSize = end - start + 1;
+      res.writeHead(206, {
+        'Content-Type': contentType,
+        'Content-Range': `bytes ${start}-${end}/${totalSize}`,
+        'Accept-Ranges': 'bytes',
+        'Content-Length': chunkSize,
+        'Cache-Control': 'no-cache',
+      });
+      if (method === 'HEAD') {
+        res.end();
+        return;
+      }
+      fs.createReadStream(filePath, { start, end }).pipe(res);
+      return;
+    }
+
+    res.writeHead(200, {
+      'Content-Type': contentType,
+      'Accept-Ranges': 'bytes',
+      'Content-Length': totalSize,
+      'Cache-Control': 'no-cache',
+    });
     if (method === 'HEAD') {
       res.end();
       return;

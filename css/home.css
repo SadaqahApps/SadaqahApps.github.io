@@ -46,109 +46,116 @@ body[data-page="home"] .site-footer {
 }
 
 /* Smooth terracotta plaster scrim preserving readability on left & rich majlis warmth on right */
-.hero__scrim {
+body[data-page="home"] .hero__scrim {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
     linear-gradient(
       90deg,
-      rgba(96, 30, 14, 0.86) 0%,
-      rgba(112, 38, 19, 0.72) 36%,
-      rgba(104, 34, 17, 0.32) 60%,
-      rgba(44, 18, 10, 0.14) 100%
+      rgba(96, 30, 14, 0.84) 0%,
+      rgba(112, 38, 19, 0.68) 36%,
+      rgba(104, 34, 17, 0.28) 60%,
+      rgba(44, 18, 10, 0.12) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(48, 16, 8, 0.24) 0%,
-      transparent 24%,
-      transparent 82%,
-      rgba(58, 20, 10, 0.34) 100%
+      rgba(48, 16, 8, 0.22) 0%,
+      transparent 22%,
+      transparent 78%,
+      rgba(58, 20, 10, 0.42) 100%
     );
 }
 
-.hero__grid {
+body[data-page="home"] .hero__grid {
   position: relative;
   z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   align-items: center;
-  gap: clamp(2rem, 4vw, 3.5rem);
-  padding-block: clamp(3rem, 6vw, 4.75rem);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
 }
 
-.hero__content {
-  max-width: 35rem;
+body[data-page="home"] .hero__content {
+  max-width: 36rem;
 }
 
-.hero__capsule {
+body[data-page="home"] .hero__capsule {
   display: inline-block;
-  margin: 0 0 1.25rem;
-  padding: 0.35rem 0.95rem;
-  border-radius: 999px;
-  border: 1px solid rgba(212, 175, 55, 0.72);
-  background-color: rgba(18, 58, 43, 0.82);
+  margin: 0 0 1.4rem;
+  padding: 0 0 0.42rem;
+  border: 0;
+  border-bottom: 1px solid rgba(232, 202, 110, 0.54);
+  border-radius: 0;
+  background: transparent;
   color: var(--gold-light);
-  font-size: 0.72rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
+  line-height: 1.3;
   text-transform: uppercase;
+  text-shadow: 0 1px 10px rgba(28, 9, 3, 0.65);
 }
 
-.hero__title {
-  margin: 0 0 1.15rem;
+body[data-page="home"] .hero__title {
+  margin: 0 0 1.3rem;
   font-family: var(--font-serif);
   font-size: clamp(2.35rem, 4.2vw, 3.65rem);
   font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.005em;
+  line-height: 1.07;
+  letter-spacing: -0.01em;
   color: var(--cream);
   text-wrap: balance;
   text-shadow: 0 2px 18px rgba(32, 10, 4, 0.42);
 }
 
-.hero__lead {
-  margin: 0 0 1.35rem;
-  max-width: 31rem;
+body[data-page="home"] .hero__lead {
+  margin: 0 0 1.5rem;
+  max-width: 32rem;
   font-size: clamp(1rem, 1.35vw, 1.12rem);
-  line-height: 1.62;
+  line-height: 1.68;
   color: var(--cream-soft);
   text-shadow: 0 1px 10px rgba(32, 10, 4, 0.35);
 }
 
-.hero__actions {
+body[data-page="home"] .hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.95rem;
   margin-bottom: 1.45rem;
 }
 
-.hero__promise {
+body[data-page="home"] .hero__promise {
   margin: 0;
-  font-size: 0.9rem;
-  color: var(--cream-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--cream-soft);
+  opacity: 0.88;
   letter-spacing: 0.01em;
+  text-shadow: 0 1px 8px rgba(28, 9, 3, 0.55);
 }
 
 /* ==========================================================================
    2. Realistic HTML/CSS Smartphone Mockups
    ========================================================================== */
-.hero__showcase {
+body[data-page="home"] .hero__showcase {
   display: flex;
   justify-content: center;
   align-items: flex-end;
+  padding-block: 0.5rem;
 }
 
-.phone-stage {
-  --phone-width: 204px;
+body[data-page="home"] .phone-stage {
+  --phone-width: 210px;
   position: relative;
   width: 100%;
-  max-width: 440px;
-  height: calc(var(--phone-width) * 1600 / 619 + 40px);
+  max-width: 460px;
+  height: calc(var(--phone-width) * 1600 / 619 + 44px);
 }
 
 /* Identical outer device frame, proportions, corner radii, and aspect ratio for both phones */
-.phone {
+body[data-page="home"] .phone {
   position: absolute;
   left: 50%;
   bottom: 0;
@@ -156,25 +163,25 @@ body[data-page="home"] .site-footer {
   padding: 6px;
   border-radius: 28px;
   background: linear-gradient(145deg, #2d322f 0%, #0e1311 45%, #2a241b 100%);
-  border: 1px solid rgba(232, 202, 110, 0.42);
+  border: 1px solid rgba(232, 202, 110, 0.36);
   box-shadow:
-    0 24px 48px rgba(14, 7, 4, 0.62),
-    0 6px 14px rgba(14, 7, 4, 0.42),
-    inset 0 1px 1px rgba(255, 240, 200, 0.25);
+    0 20px 44px rgba(14, 7, 4, 0.48),
+    0 4px 12px rgba(14, 7, 4, 0.32),
+    inset 0 1px 1px rgba(255, 240, 200, 0.22);
 }
 
-.phone--primary {
+body[data-page="home"] .phone--primary {
   z-index: 2;
   transform: translateX(-82%);
 }
 
-.phone--secondary {
+body[data-page="home"] .phone--secondary {
   z-index: 1;
-  bottom: 22px;
+  bottom: 24px;
   transform: translateX(-18%);
   box-shadow:
-    0 20px 38px rgba(14, 7, 4, 0.56),
-    inset 0 1px 1px rgba(255, 240, 200, 0.18);
+    0 16px 34px rgba(14, 7, 4, 0.42),
+    inset 0 1px 1px rgba(255, 240, 200, 0.14);
 }
 
 .phone__bezel {
@@ -485,12 +492,17 @@ body[data-page="home"] .site-footer {
 /* ==========================================================================
    3. Our Applications Section — Arched Terracotta Framing
    ========================================================================== */
-.apps-section {
+body[data-page="home"] .apps-section {
   position: relative;
   overflow: hidden;
-  padding-block: clamp(2.1rem, 3.6vw, 2.75rem) clamp(1.5rem, 2.5vw, 2.1rem);
-  /* Matches About Us translucent terracotta tint so fixed architecture stays clearly visible behind all three arches */
-  background-color: rgba(58, 20, 10, 0.36);
+  padding-block: clamp(2.85rem, 4.8vw, 3.8rem) clamp(2.1rem, 3.6vw, 3rem);
+  /* Smoothly blends from the hero scrim while keeping fixed architecture clearly visible behind all three arches */
+  background: linear-gradient(
+    180deg,
+    rgba(58, 20, 10, 0.42) 0%,
+    rgba(58, 20, 10, 0.3) 48%,
+    rgba(58, 20, 10, 0.44) 100%
+  );
 }
 
 /* Full-height sculpted stucco corner arch spandrels */
@@ -636,26 +648,29 @@ body[data-page="home"] .site-footer {
   letter-spacing: 0.01em;
 }
 
-.app-arch__desc {
-  margin: 0 0 0.78rem;
-  font-size: 0.85rem;
-  line-height: 1.46;
-  color: var(--cream);
+body[data-page="home"] .app-arch__desc {
+  margin: 0 0 0.85rem;
+  font-size: 0.86rem;
+  line-height: 1.52;
+  color: var(--cream-soft);
   max-width: 14.5rem;
 }
 
-/* Quiet, understated platform / status badge matching the translucent terracotta palette */
-.app-arch__meta {
+/* Quiet, understated typographic platform / status label inside each Moorish arch */
+body[data-page="home"] .app-arch__meta {
   display: inline-block;
-  margin: auto 0 0.62rem;
-  padding: 0.18rem 0.72rem;
-  border-radius: 999px;
-  background-color: rgba(58, 20, 10, 0.42);
-  border: 1px solid rgba(242, 214, 169, 0.42);
-  font-size: 0.7rem;
+  margin: auto 0 0.55rem;
+  padding: 0 0 0.24rem;
+  border: 0;
+  border-bottom: 1px solid rgba(232, 202, 110, 0.34);
+  border-radius: 0;
+  background: transparent;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.03em;
-  color: var(--cream);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  opacity: 0.92;
   line-height: 1.25;
 }
 
@@ -699,14 +714,16 @@ body[data-page="home"] .site-footer {
   letter-spacing: 0.015em;
 }
 
-/* Inline accessible status disclosure panel */
+/* Inline accessible status disclosure note (restrained top/bottom hairlines, no heavy card box) */
 .app-notice {
   max-width: 720px;
   margin: 0.75rem auto 2rem;
-  border-radius: 8px;
-  background: rgba(18, 58, 43, 0.92);
-  border: 1px solid rgba(212, 175, 55, 0.65);
-  box-shadow: 0 12px 28px rgba(32, 10, 4, 0.35);
+  border-radius: 0;
+  background: rgba(18, 58, 43, 0.56);
+  border: 0;
+  border-top: 1px solid rgba(232, 202, 110, 0.48);
+  border-bottom: 1px solid rgba(232, 202, 110, 0.48);
+  box-shadow: none;
 }
 
 .app-notice__inner {
@@ -734,27 +751,30 @@ body[data-page="home"] .site-footer {
 
 .app-notice__close {
   flex-shrink: 0;
-  min-height: 36px;
-  padding: 0.35rem 0.85rem;
-  border-radius: 5px;
+  min-height: 0;
+  padding: 0.2rem 0;
+  border: 0;
+  border-bottom: 1px solid rgba(232, 202, 110, 0.5);
+  border-radius: 0;
   background: transparent;
-  border: 1px solid rgba(232, 202, 110, 0.55);
-  color: var(--cream);
-  font-size: 0.84rem;
+  color: var(--gold-light);
+  font-size: 0.86rem;
+  font-weight: 500;
   cursor: pointer;
+  transition: color 180ms var(--ease-out), border-color 180ms var(--ease-out);
 }
 
 .app-notice__close:hover {
-  border-color: var(--gold-light);
-  color: var(--gold-light);
+  border-color: var(--cream);
+  color: var(--cream);
 }
 
 /* ==========================================================================
    4. Our Purpose Section — Grand Maghrebi Archway
    ========================================================================== */
-.purpose {
+body[data-page="home"] .purpose {
   position: relative;
-  min-height: clamp(380px, 46vw, 480px);
+  min-height: clamp(410px, 48vw, 520px);
   display: flex;
   align-items: center;
   background-color: var(--terracotta-dark);
@@ -764,23 +784,31 @@ body[data-page="home"] .site-footer {
   background-repeat: no-repeat;
 }
 
-/* Soft central scrim ensuring text contrast inside the arch while keeping lanterns & zellij sharp */
-.purpose__scrim {
+/* Soft central scrim with top/bottom transitions bridging the brass divider and emerald footer */
+body[data-page="home"] .purpose__scrim {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(
-    ellipse 48% 68% at 50% 48%,
-    rgba(66, 22, 10, 0.72) 0%,
-    rgba(66, 22, 10, 0.42) 60%,
-    rgba(28, 12, 6, 0.18) 100%
-  );
+  background:
+    linear-gradient(
+      180deg,
+      rgba(58, 20, 10, 0.44) 0%,
+      transparent 20%,
+      transparent 78%,
+      rgba(18, 58, 43, 0.48) 100%
+    ),
+    radial-gradient(
+      ellipse 48% 68% at 50% 48%,
+      rgba(66, 22, 10, 0.7) 0%,
+      rgba(66, 22, 10, 0.38) 60%,
+      rgba(28, 12, 6, 0.16) 100%
+    );
 }
 
-.purpose__inner {
+body[data-page="home"] .purpose__inner {
   position: relative;
   z-index: 2;
-  padding-block: clamp(3.25rem, 6vw, 4.75rem);
+  padding-block: clamp(3.75rem, 6.5vw, 5.25rem);
 }
 
 .purpose__content {
@@ -843,11 +871,11 @@ body[data-page="home"] .site-footer {
     height: 70px;
   }
 
-  .app-arch__desc {
+  body[data-page="home"] .app-arch__desc {
     font-size: 0.8rem;
   }
 
-  .phone-stage {
+  body[data-page="home"] .phone-stage {
     --phone-width: 188px;
   }
 }
@@ -857,34 +885,34 @@ body[data-page="home"] .site-footer {
     background-position: 68% center;
   }
 
-  .hero__scrim {
+  body[data-page="home"] .hero__scrim {
     background: linear-gradient(
       180deg,
-      rgba(96, 30, 14, 0.82) 0%,
-      rgba(108, 36, 18, 0.64) 55%,
-      rgba(64, 21, 10, 0.44) 100%
+      rgba(96, 30, 14, 0.8) 0%,
+      rgba(108, 36, 18, 0.6) 55%,
+      rgba(58, 20, 10, 0.44) 100%
     );
   }
 
-  .hero__grid {
+  body[data-page="home"] .hero__grid {
     grid-template-columns: 1fr;
     text-align: center;
     padding-block: 3rem 3.5rem;
   }
 
-  .hero__content {
+  body[data-page="home"] .hero__content {
     margin-inline: auto;
   }
 
-  .hero__lead {
+  body[data-page="home"] .hero__lead {
     margin-inline: auto;
   }
 
-  .hero__actions {
+  body[data-page="home"] .hero__actions {
     justify-content: center;
   }
 
-  .phone-stage {
+  body[data-page="home"] .phone-stage {
     --phone-width: 184px;
     margin-inline: auto;
   }
@@ -893,8 +921,8 @@ body[data-page="home"] .site-footer {
     display: none;
   }
 
-  .apps-section {
-    padding-bottom: 2.25rem;
+  body[data-page="home"] .apps-section {
+    padding-bottom: 2.5rem;
   }
 
   .apps-grid {
@@ -911,26 +939,33 @@ body[data-page="home"] .site-footer {
     padding: 26% 14% 7%;
   }
 
-  .purpose {
+  body[data-page="home"] .purpose {
     background-position: center center;
   }
 
-  .purpose__scrim {
-    background: rgba(58, 20, 10, 0.64);
+  body[data-page="home"] .purpose__scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(58, 20, 10, 0.48) 0%,
+        rgba(58, 20, 10, 0.56) 50%,
+        rgba(18, 58, 43, 0.52) 100%
+      );
   }
 }
 
 @media (max-width: 480px) {
-  .hero__actions {
+  body[data-page="home"] .hero__actions {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .hero__actions .btn {
-    width: 100%;
+  body[data-page="home"] .hero__actions .editorial-link {
+    width: auto;
+    align-self: center;
   }
 
-  .phone-stage {
+  body[data-page="home"] .phone-stage {
     --phone-width: 158px;
     max-width: 320px;
   }
@@ -968,16 +1003,16 @@ body[data-page="home"] .site-footer {
     background-repeat: no-repeat;
   }
 
-  .hero__scrim {
+  body[data-page="home"] .hero__scrim {
     background: linear-gradient(
       180deg,
       rgba(96, 30, 14, 0.72) 0%,
       rgba(108, 36, 18, 0.56) 55%,
-      rgba(64, 21, 10, 0.42) 100%
+      rgba(58, 20, 10, 0.44) 100%
     );
   }
 
-  .purpose {
+  body[data-page="home"] .purpose {
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
@@ -1008,7 +1043,7 @@ body[data-page="home"] .site-footer {
     background-position: 78% center;
   }
 
-  .purpose {
+  body[data-page="home"] .purpose {
     background-position: center 42%;
   }
 }

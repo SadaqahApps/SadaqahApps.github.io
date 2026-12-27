@@ -15,15 +15,15 @@ body[data-page="privacy"] {
 .privacy-backdrop::after {
   background:
     radial-gradient(
-      ellipse 90% 76% at 50% 40%,
-      rgba(62, 20, 10, 0.2) 0%,
-      rgba(38, 12, 6, 0.48) 100%
+      ellipse 88% 76% at 50% 40%,
+      rgba(44, 14, 7, 0.48) 0%,
+      rgba(26, 9, 5, 0.66) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(44, 14, 7, 0.36) 0%,
-      rgba(62, 20, 10, 0.24) 28%,
-      rgba(52, 17, 9, 0.36) 74%,
-      rgba(16, 40, 30, 0.52) 100%
+      rgba(40, 13, 6, 0.46) 0%,
+      rgba(56, 18, 9, 0.36) 28%,
+      rgba(48, 16, 8, 0.44) 74%,
+      rgba(16, 40, 30, 0.58) 100%
     );
 }

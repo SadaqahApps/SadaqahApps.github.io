@@ -20,6 +20,7 @@
     <link rel="icon" type="image/svg+xml" href="../assets/icons/sadaqah-star-logo.svg" />
     <link rel="stylesheet" href="../css/main.css" />
     <link rel="stylesheet" href="../css/about.css" />
+    <link rel="stylesheet" href="../css/apps.css" />
     <link rel="stylesheet" href="../css/other-apps.css" />
   </head>
   <body class="about-page" data-root=".." data-page="other-apps">
@@ -31,8 +32,8 @@
 
     <main id="main-content" class="site-main about-main">
       <div class="container">
-        <div class="about-shell">
-          <article class="about-article other-apps-article" aria-labelledby="other-apps-title">
+        <div class="about-shell other-apps-stack">
+          <div class="about-article other-apps-article other-apps-header-panel">
             <header class="about-header">
               <div class="about-ornament" aria-hidden="true">
                 <span class="about-ornament__line"></span>
@@ -49,74 +50,623 @@
               <h1 id="other-apps-title" class="about-title">Other Apps</h1>
               <p class="about-tagline">Discover More Free Islamic Applications</p>
             </header>
+          </div>
 
-            <section class="coming-soon-stage" aria-labelledby="coming-soon-heading">
-              <div class="coming-soon-emblem" aria-hidden="true">
-                <svg viewBox="0 0 72 44" width="72" height="44">
-                  <path
-                    d="M8 40 L8 24 C8 14 18 9 27 8 C30 5 33 3 36 2 C39 3 42 5 45 8 C54 9 64 14 64 24 L64 40"
-                    fill="none"
-                    stroke="#EBC98E"
-                    stroke-width="1.4"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
+          <!-- Featured App: Tatmain -->
+          <section class="apps-panel tatmain-section" id="tatmain" aria-labelledby="tatmain-title">
+            <div class="tatmain-content">
+              <div class="tatmain-hero">
+                <div class="tatmain-title-area">
+                  <h2 id="tatmain-title" class="tatmain-heading">
+                    <a
+                      class="tatmain-artwork-link"
+                      href="https://tatmain.javedab.com/en/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Tatmain — visit official website"
+                    >
+                      <picture class="tatmain-artwork__picture">
+                        <source
+                          media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)"
+                          srcset="https://assets.tatmain.javedab.com/readme/arch-night-still-4d701de0dea8.webp"
+                        />
+                        <source
+                          media="(prefers-reduced-motion: reduce)"
+                          srcset="https://assets.tatmain.javedab.com/readme/arch-day-still-494908ab4e04.webp"
+                        />
+                        <source
+                          media="(prefers-color-scheme: dark)"
+                          srcset="https://assets.tatmain.javedab.com/readme/arch-night-ce536ff496df.svg"
+                        />
+                        <img
+                          class="tatmain-artwork__img"
+                          src="https://assets.tatmain.javedab.com/readme/arch-day-b3143a6d141f.svg"
+                          alt="Tatmain"
+                          width="1000"
+                          height="440"
+                        />
+                      </picture>
+                    </a>
+                  </h2>
+                </div>
+
+                <div class="tatmain-lead-col">
+                  <p class="apps-kicker tatmain-availability">Available on Android</p>
+
+                  <p class="tatmain-lead">
+                    Tatmain is a thoughtfully designed Islamic companion that brings together the
+                    Qur’an, prayer and daily worship in one peaceful Android app. Read the Qur’an in
+                    Arabic with translations, listen to beautiful recitations from different reciters,
+                    follow along as individual words are highlighted when timing information is
+                    available, and save your reading progress so you can easily continue where you
+                    left off. Personalise your reading experience with different backgrounds, layouts
+                    and text sizes, organise favourite verses into collections, and add private
+                    notes.
+                  </p>
+
+                  <p class="tatmain-summary__line">
+                    <strong>Availability: Android only.</strong> ·
+                    <strong>Free to use. No account. No ads. No tracking.</strong>
+                  </p>
+
+                  <div class="apps-actions tatmain-actions">
+                    <a
+                      class="editorial-link editorial-link--secondary editorial-link--lg tatmain-btn--github"
+                      href="https://github.com/jav-ed/tatmain"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      GitHub Repository
+                    </a>
+                    <a
+                      class="editorial-link editorial-link--secondary editorial-link--lg"
+                      href="https://tatmain.javedab.com/en/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Official Website
+                    </a>
+                    <a
+                      class="editorial-link editorial-link--primary editorial-link--lg"
+                      href="https://github.com/jav-ed/tatmain/releases/download/v0.17.0/tatmain-0.17.0.apk"
+                      download="tatmain-0.17.0.apk"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Download APK
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tatmain-prose tatmain-supporting">
+                <p>
+                  Beyond the Qur’an, Tatmain helps you stay connected to your daily prayers with
+                  accurate prayer-time information, customisable adhan notifications, a Qibla
+                  compass and beautifully designed Android home-screen widgets. You can also
+                  download your preferred translations and recitations for offline reading and
+                  listening.
+                </p>
+                <p>
+                  Built with privacy in mind, Tatmain keeps your notes, bookmarks and settings on
+                  your device. There is no account to create, no advertising and no tracking.
+                  Tatmain is free to use and is currently available for Android.
+                </p>
+              </div>
+
+              <div class="tatmain-features">
+                <h3 class="tatmain-features__heading">Features</h3>
+
+                <div class="apps-planned-grid tatmain-features__grid">
+                  <details class="tatmain-feature-card tatmain-feature-card--wide feature-accordion">
+                    <summary class="feature-accordion__summary">
+                      <span class="planned-group__title feature-accordion__label">
+                        Qur’an reading and listening
+                      </span>
+                      <svg class="feature-accordion__chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                        <path d="M5 7.5L10 12.5L15 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </summary>
+                    <div class="feature-accordion__body">
+                      <ul class="apps-feature-list tatmain-feature-list--two-col">
+                        <li>Read the Qur’an in Arabic with translations.</li>
+                        <li>Display Arabic and translations below or alongside one another.</li>
+                        <li>Adjust Arabic and translation text sizes independently.</li>
+                        <li>Listen to recitations from different reciters.</li>
+                        <li>Play, pause, repeat and navigate individual ayat.</li>
+                        <li>Follow along with word-by-word highlighting when audio timings are available.</li>
+                        <li>Resume reading from your last saved position.</li>
+                        <li>Navigate directly to a surah, page or juz.</li>
+                        <li>Add private notes to verses and save ayat to personal collections.</li>
+                      </ul>
+                    </div>
+                  </details>
+
+                  <details class="tatmain-feature-card feature-accordion">
+                    <summary class="feature-accordion__summary">
+                      <span class="planned-group__title feature-accordion__label">
+                        Personalised reading experience
+                      </span>
+                      <svg class="feature-accordion__chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                        <path d="M5 7.5L10 12.5L15 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </summary>
+                    <div class="feature-accordion__body">
+                      <ul class="apps-feature-list">
+                        <li>Choose from a selection of beautiful backgrounds and artwork.</li>
+                        <li>Enjoy subtle animated backgrounds while listening.</li>
+                        <li>Choose between light and dark themes.</li>
+                        <li>Disable background animations when preferred.</li>
+                        <li>Experience a dedicated full-screen ayah player.</li>
+                      </ul>
+                    </div>
+                  </details>
+
+                  <details class="tatmain-feature-card feature-accordion">
+                    <summary class="feature-accordion__summary">
+                      <span class="planned-group__title feature-accordion__label">
+                        Prayer and worship tools
+                      </span>
+                      <svg class="feature-accordion__chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                        <path d="M5 7.5L10 12.5L15 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </summary>
+                    <div class="feature-accordion__body">
+                      <ul class="apps-feature-list">
+                        <li>View daily prayer times.</li>
+                        <li>Receive prayer-time notifications.</li>
+                        <li>Choose when to hear the adhan.</li>
+                        <li>Customise prayer notification designs.</li>
+                        <li>Find the Qibla using the built-in compass.</li>
+                      </ul>
+                    </div>
+                  </details>
+
+                  <details class="tatmain-feature-card feature-accordion">
+                    <summary class="feature-accordion__summary">
+                      <span class="planned-group__title feature-accordion__label">
+                        Android widgets
+                      </span>
+                      <svg class="feature-accordion__chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                        <path d="M5 7.5L10 12.5L15 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </summary>
+                    <div class="feature-accordion__body">
+                      <ul class="apps-feature-list">
+                        <li>Add Qur’an reading widgets to your home screen.</li>
+                        <li>Resume reading with a single tap.</li>
+                        <li>Display the next prayer and Hijri date.</li>
+                        <li>Add a Qur’an audio player widget.</li>
+                        <li>Choose from different widget designs.</li>
+                      </ul>
+                    </div>
+                  </details>
+
+                  <details class="tatmain-feature-card feature-accordion">
+                    <summary class="feature-accordion__summary">
+                      <span class="planned-group__title feature-accordion__label">
+                        Offline access and privacy
+                      </span>
+                      <svg class="feature-accordion__chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                        <path d="M5 7.5L10 12.5L15 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </summary>
+                    <div class="feature-accordion__body">
+                      <ul class="apps-feature-list">
+                        <li>Download preferred Qur’an translations and recitations for offline use.</li>
+                        <li>Keep notes, bookmarks and settings stored on your device.</li>
+                        <li>Back up your reading position, notes and settings in a password-protected file.</li>
+                        <li>No account required.</li>
+                        <li>No advertisements.</li>
+                        <li>No tracking.</li>
+                      </ul>
+                    </div>
+                  </details>
+                </div>
+              </div>
+
+              <!-- Developer attribution & licensing -->
+              <footer class="falah-attribution">
+                <p class="falah-attribution__text">
+                  Tatmain is an independent Islamic application created by
+                  <a href="https://zetunweb.com/en/" target="_blank" rel="noopener noreferrer">Zetun Web</a>.
+                  Shared here as a useful resource to support Muslims in their daily worship and
+                  connection with the Qur’an.
+                </p>
+                <p class="falah-attribution__license">
+                  Tatmain is distributed under the Islamic Software License, Copyleft (ISL-C),
+                  version 1.2. Modified versions must remain open source and comply with the licence
+                  terms. Third-party content, translations, recitations, artwork and other resources
+                  retain their respective credits and licensing terms.
+                </p>
+              </footer>
+            </div>
+          </section>
+
+          <!-- Featured App: Falah -->
+          <section class="apps-panel falah-section" id="falah" aria-labelledby="falah-title">
+            <div class="falah-content">
+              <div class="falah-header-row">
+                <a
+                  class="falah-logo-link"
+                  href="https://falah.io/en/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img
+                    class="falah-logo"
+                    src="https://tatmain.javedab.com/_astro/Falah.CDNDYKbe.png"
+                    width="88"
+                    height="88"
+                    alt="Falah logo"
                   />
-                  <path
-                    d="M14 40 L14 25 C14 17 22 13 30 12 C32 9 34 7 36 6 C38 7 40 9 42 12 C50 13 58 17 58 25 L58 40"
-                    fill="none"
-                    stroke="#D4AF37"
-                    stroke-width="0.9"
-                    stroke-opacity="0.7"
-                  />
-                  <rect x="30" y="18" width="12" height="12" fill="#123A2B" stroke="#E8CA6E" stroke-width="1.05" />
-                  <rect x="30" y="18" width="12" height="12" fill="#123A2B" stroke="#E8CA6E" stroke-width="1.05" transform="rotate(45 36 24)" />
-                  <circle cx="36" cy="24" r="1.8" fill="#F8E7A2" />
-                </svg>
+                </a>
+                <div class="falah-header-meta">
+                  <p class="apps-kicker falah-availability">Available on the Web</p>
+                  <h2 id="falah-title" class="apps-showcase-title falah-heading">Falah</h2>
+                  <p class="falah-pillars">
+                    <strong>Free to use · Open source · No account required · No ads · No subscription</strong>
+                  </p>
+                </div>
               </div>
 
-              <h2 id="coming-soon-heading" class="coming-soon-heading">Coming Soon</h2>
-
-              <div class="coming-soon-rule" aria-hidden="true">
-                <span class="coming-soon-rule__line"></span>
-                <span class="coming-soon-rule__diamond"></span>
-                <span class="coming-soon-rule__line"></span>
-              </div>
-
-              <div class="other-apps-prose">
-                <p>
-                  This page will become a collection of useful, free Islamic applications from across
-                  the web, helping Muslims discover beneficial digital tools for their daily lives,
-                  worship, learning, and Islamic knowledge.
+              <div class="tatmain-prose falah-prose">
+                <p class="falah-lead">
+                  Falah is a free, open-source collection of 20 browser-based Islamic tools
+                  designed to support everyday worship, learning and practical needs. Explore prayer
+                  times, Qur'an reading and recitation, Tafseer, extensive Hadith collections, daily
+                  adhkar, Qibla direction, mosque locations, Hijri calendar tools and useful Islamic
+                  calculators.
                 </p>
                 <p>
-                  Our aim is to make it easier to find and access valuable Islamic applications
-                  without unnecessary barriers. We hope to feature a variety of free applications
-                  covering different areas of Muslim life.
+                  With no account required, no advertisements and no subscription or paywall, Falah
+                  brings together a wide range of useful Islamic resources in one accessible website.
+                  Many calculations are performed directly in your browser, and the website is
+                  available in five languages: English, Arabic, French, Indonesian and Spanish.
                 </p>
                 <p>
-                  New applications and resources will be added as the collection develops.
+                  Falah also offers offline functionality for selected tools. Some calculations and
+                  features can operate locally in your browser after the necessary resources have
+                  loaded, while Qur'an audio, maps and certain external content and services require
+                  an internet connection.
+                </p>
+                <p>
+                  Falah's public website uses Google Analytics for page-view statistics, and some
+                  features communicate with external services and APIs. These include location and
+                  geocoding services, OpenStreetMap, Qur'an and Hadith content providers, and
+                  currency-price services. Its source code is open source under the MIT licence.
                 </p>
               </div>
-            </section>
 
-            <footer class="other-apps-closing">
-              <p class="other-apps-closing__message">Check Back Soon</p>
-
-              <div class="about-closing__divider" aria-hidden="true">
-                <span class="about-closing__line"></span>
-                <svg class="about-ornament__star" viewBox="0 0 28 28" width="22" height="22">
-                  <rect x="6" y="6" width="16" height="16" fill="#123A2B" stroke="#D4AF37" stroke-width="1.2" />
-                  <rect x="6" y="6" width="16" height="16" fill="#123A2B" stroke="#D4AF37" stroke-width="1.2" transform="rotate(45 14 14)" />
-                  <circle cx="14" cy="14" r="2.2" fill="#E8CA6E" />
-                </svg>
-                <span class="about-closing__line"></span>
+              <div class="apps-actions falah-actions">
+                <a
+                  class="editorial-link editorial-link--primary editorial-link--lg"
+                  href="https://falah.io/en/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Official Website
+                </a>
+                <a
+                  class="editorial-link editorial-link--secondary editorial-link--lg tatmain-btn--github"
+                  href="https://github.com/abdessamadbettal/Falah"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub Repository
+                </a>
               </div>
 
-              <p class="about-closing__motto">
-                Sadaqah Apps — Free applications. Beneficial knowledge. By the permission of Allah.
-              </p>
-            </footer>
-          </article>
+              <div class="falah-features">
+                <h3 class="tatmain-features__heading">Features</h3>
+
+                <div class="falah-categories">
+                  <!-- Category 1: Prayer and time (5 tools) -->
+                  <details class="falah-category feature-accordion feature-accordion--category">
+                    <summary class="feature-accordion__summary">
+                      <span class="falah-category__title feature-accordion__label">Prayer and time</span>
+                      <svg class="feature-accordion__chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                        <path d="M5 7.5L10 12.5L15 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </summary>
+                    <div class="feature-accordion__body">
+                      <div class="falah-tools-grid">
+                        <div class="falah-tool-card">
+                          <h5 class="planned-group__title falah-tool-card__title">Prayer Times</h5>
+                          <ul class="apps-feature-list">
+                            <li>Prayer times for your location or approximately 7,700 cities.</li>
+                            <li>Live countdowns to upcoming prayers.</li>
+                            <li>Monthly prayer timetables.</li>
+                            <li>14 calculation methods.</li>
+                            <li>Standard and Hanafi Asr calculation options.</li>
+                          </ul>
+                        </div>
+                        <div class="falah-tool-card">
+                          <h5 class="planned-group__title falah-tool-card__title">Hijri Calendar</h5>
+                          <ul class="apps-feature-list">
+                            <li>Umm al-Qura calendar.</li>
+                            <li>White Days highlighted.</li>
+                            <li>Calendar export functionality.</li>
+                          </ul>
+                        </div>
+                        <div class="falah-tool-card">
+                          <h5 class="planned-group__title falah-tool-card__title">Ramadan Countdown</h5>
+                          <ul class="apps-feature-list">
+                            <li>Countdown to Ramadan.</li>
+                            <li>Daily Ramadan companion features.</li>
+                          </ul>
+                        </div>
+                        <div class="falah-tool-card">
+                          <h5 class="planned-group__title falah-tool-card__title">
+                            Hijri and Gregorian Converter
+                          </h5>
+                          <ul class="apps-feature-list">
+                            <li>Convert dates between the Hijri and Gregorian calendars.</li>
+                          </ul>
+                        </div>
+                        <div class="falah-tool-card falah-tool-card--wide">
+                          <h5 class="planned-group__title falah-tool-card__title">Tasbeeh Counter</h5>
+                          <ul class="apps-feature-list tatmain-feature-list--two-col">
+                            <li>Digital dhikr counter.</li>
+                            <li>Customisable targets and presets.</li>
+                            <li>Vibration feedback on supported devices.</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </details>
+
+                  <!-- Category 2: Qibla and locations (2 tools) -->
+                  <details class="falah-category feature-accordion feature-accordion--category">
+                    <summary class="feature-accordion__summary">
+                      <span class="falah-category__title feature-accordion__label">Qibla and locations</span>
+                      <svg class="feature-accordion__chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                        <path d="M5 7.5L10 12.5L15 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </summary>
+                    <div class="feature-accordion__body">
+                      <div class="falah-tools-grid">
+                        <div class="falah-tool-card">
+                          <h5 class="planned-group__title falah-tool-card__title">Qibla Finder</h5>
+                          <ul class="apps-feature-list">
+                            <li>Calculate the direction of the Kaaba.</li>
+                            <li>Live compass display.</li>
+                            <li>Device orientation sensor support.</li>
+                          </ul>
+                        </div>
+                        <div class="falah-tool-card">
+                          <h5 class="planned-group__title falah-tool-card__title">Mosque Finder</h5>
+                          <ul class="apps-feature-list">
+                            <li>Find nearby mosques and prayer rooms.</li>
+                            <li>Uses OpenStreetMap data.</li>
+                            <li>Provides directions to locations.</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </details>
+
+                  <!-- Category 3: Qur'an and Islamic knowledge (8 tools) -->
+                  <details class="falah-category feature-accordion feature-accordion--category">
+                    <summary class="feature-accordion__summary">
+                      <span class="falah-category__title feature-accordion__label">
+                        Qur'an and Islamic knowledge
+                      </span>
+                      <svg class="feature-accordion__chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                        <path d="M5 7.5L10 12.5L15 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </summary>
+                    <div class="feature-accordion__body">
+                      <div class="falah-tools-grid">
+                        <div class="falah-tool-card">
+                          <h5 class="planned-group__title falah-tool-card__title">Qur'an Reader</h5>
+                          <ul class="apps-feature-list">
+                            <li>Read the Qur'an in Uthmani script.</li>
+                            <li>Choose from eight reciters.</li>
+                            <li>Listen to individual ayat.</li>
+                            <li>Access translations and verse meanings.</li>
+                          </ul>
+                        </div>
+                        <div class="falah-tool-card">
+                          <h5 class="planned-group__title falah-tool-card__title">Tafseer</h5>
+                          <ul class="apps-feature-list">
+                            <li>Read Tafsir al-Muyassar.</li>
+                            <li>Read Tafsir al-Jalalayn.</li>
+                            <li>View explanations alongside the corresponding Arabic verses.</li>
+                          </ul>
+                        </div>
+                        <div class="falah-tool-card">
+                          <h5 class="planned-group__title falah-tool-card__title">Ayah Finder</h5>
+                          <ul class="apps-feature-list">
+                            <li>Search for Qur'anic verses by entering a fragment of Arabic.</li>
+                            <li>Voice-based search functionality.</li>
+                          </ul>
+                        </div>
+                        <div class="falah-tool-card">
+                          <h5 class="planned-group__title falah-tool-card__title">
+                            Hadith Collections
+                          </h5>
+                          <ul class="apps-feature-list">
+                            <li>Explore more than 36,000 hadiths.</li>
+                            <li>Six major Hadith books.</li>
+                            <li>Al-Muwatta.</li>
+                            <li>Three Forty Hadith collections.</li>
+                            <li>Arabic text and English translations.</li>
+                            <li>Named hadith gradings.</li>
+                          </ul>
+                        </div>
+                        <div class="falah-tool-card">
+                          <h5 class="planned-group__title falah-tool-card__title">
+                            99 Names of Allah
+                          </h5>
+                          <ul class="apps-feature-list">
+                            <li>Arabic Names.</li>
+                            <li>Transliteration.</li>
+                            <li>Meanings and explanations.</li>
+                            <li>Supporting evidence from the Qur'an and Sunnah.</li>
+                          </ul>
+                        </div>
+                        <div class="falah-tool-card">
+                          <h5 class="planned-group__title falah-tool-card__title">Hisnul Muslim</h5>
+                          <ul class="apps-feature-list">
+                            <li>Browse duas and adhkar from Fortress of the Muslim.</li>
+                            <li>Organised by occasion.</li>
+                            <li>Accompanied by audio.</li>
+                          </ul>
+                        </div>
+                        <div class="falah-tool-card">
+                          <h5 class="planned-group__title falah-tool-card__title">Khatam Planner</h5>
+                          <ul class="apps-feature-list">
+                            <li>Plan when to complete the Qur'an.</li>
+                            <li>Calculate required daily pages.</li>
+                            <li>Calculate reading portions per prayer.</li>
+                          </ul>
+                        </div>
+                        <div class="falah-tool-card">
+                          <h5 class="planned-group__title falah-tool-card__title">Umrah Simulator</h5>
+                          <ul class="apps-feature-list">
+                            <li>3D walkthrough of Tawaf and Sa'i.</li>
+                            <li>Duas for the different stages.</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </details>
+
+                  <!-- Category 4: Islamic calculators (3 tools) -->
+                  <details class="falah-category feature-accordion feature-accordion--category">
+                    <summary class="feature-accordion__summary">
+                      <span class="falah-category__title feature-accordion__label">Islamic calculators</span>
+                      <svg class="feature-accordion__chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                        <path d="M5 7.5L10 12.5L15 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </summary>
+                    <div class="feature-accordion__body">
+                      <div class="falah-tools-grid">
+                        <div class="falah-tool-card">
+                          <h5 class="planned-group__title falah-tool-card__title">Zakat Calculator</h5>
+                          <ul class="apps-feature-list">
+                            <li>
+                              Calculate Zakat on cash, gold, silver, investments and business assets.
+                            </li>
+                            <li>Live precious-metal prices.</li>
+                            <li>Nisab thresholds.</li>
+                          </ul>
+                        </div>
+                        <div class="falah-tool-card">
+                          <h5 class="planned-group__title falah-tool-card__title">
+                            Inheritance Calculator (Fara'id)
+                          </h5>
+                          <ul class="apps-feature-list">
+                            <li>Calculate estate distribution.</li>
+                            <li>Uses fixed Qur'anic shares and residuary heirs.</li>
+                          </ul>
+                        </div>
+                        <div class="falah-tool-card falah-tool-card--wide">
+                          <h5 class="planned-group__title falah-tool-card__title">Hijri Age</h5>
+                          <ul class="apps-feature-list tatmain-feature-list--two-col">
+                            <li>Calculate age using the Hijri calendar.</li>
+                            <li>See the next Hijri birthday.</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </details>
+
+                  <!-- Category 5: Creative tools (2 tools) -->
+                  <details class="falah-category feature-accordion feature-accordion--category">
+                    <summary class="feature-accordion__summary">
+                      <span class="falah-category__title feature-accordion__label">Creative tools</span>
+                      <svg class="feature-accordion__chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                        <path d="M5 7.5L10 12.5L15 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </summary>
+                    <div class="feature-accordion__body">
+                      <div class="falah-tools-grid">
+                        <div class="falah-tool-card">
+                          <h5 class="planned-group__title falah-tool-card__title">Qur'an Cards</h5>
+                          <ul class="apps-feature-list">
+                            <li>Create shareable Qur'anic verse images.</li>
+                            <li>Multiple colour palettes.</li>
+                            <li>Automatically sized text.</li>
+                            <li>Optional translations.</li>
+                          </ul>
+                        </div>
+                        <div class="falah-tool-card">
+                          <h5 class="planned-group__title falah-tool-card__title">Date Stamp</h5>
+                          <ul class="apps-feature-list">
+                            <li>Create Arabic letterhead date lines.</li>
+                            <li>Supports Hijri and Gregorian dates.</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </details>
+
+                  <!-- Language support (5 languages) -->
+                  <details class="falah-category feature-accordion feature-accordion--category">
+                    <summary class="feature-accordion__summary">
+                      <span class="falah-category__title feature-accordion__label">Language support</span>
+                      <svg class="feature-accordion__chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                        <path d="M5 7.5L10 12.5L15 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </summary>
+                    <div class="feature-accordion__body">
+                      <ul class="apps-feature-list falah-languages-list">
+                        <li>English</li>
+                        <li>Arabic, including full right-to-left layout.</li>
+                        <li>French</li>
+                        <li>Bahasa Indonesia</li>
+                        <li>Spanish</li>
+                      </ul>
+                    </div>
+                  </details>
+                </div>
+              </div>
+
+              <!-- Offline functionality and privacy -->
+              <div class="falah-info-grid">
+                <section class="falah-info-card" aria-labelledby="falah-offline-title">
+                  <h3 id="falah-offline-title" class="planned-group__title">
+                    Offline functionality
+                  </h3>
+                  <p class="falah-info-card__text">
+                    Some Falah features perform calculations directly in the browser and can work
+                    without continuous internet access once the necessary resources have loaded.
+                    However, some features depend on external services or online content. Qur'an
+                    audio, maps, geocoding and certain external data may require an internet
+                    connection.
+                  </p>
+                </section>
+
+                <section class="falah-info-card" aria-labelledby="falah-privacy-title">
+                  <h3 id="falah-privacy-title" class="planned-group__title">
+                    Privacy and transparency
+                  </h3>
+                  <p class="falah-info-card__text">
+                    Falah does not require an account, has no advertisements and does not require a
+                    subscription or paywall.
+                  </p>
+                  <p class="falah-info-card__text">
+                    The public website uses Google Analytics for page-view statistics. Certain tools
+                    also communicate with external services and APIs to provide their functionality.
+                  </p>
+                </section>
+              </div>
+
+              <!-- Developer attribution & licensing -->
+              <footer class="falah-attribution">
+                <p class="falah-attribution__text">
+                  Falah is an independent open-source project created by Abdessamad Bettal.
+                  Shared here as a useful Islamic resource.
+                </p>
+                <p class="falah-attribution__license">
+                  The code is distributed under the MIT licence. Third-party content, datasets and
+                  resources retain their respective licences.
+                </p>
+              </footer>
+            </div>
+          </section>
         </div>
       </div>
     </main>
