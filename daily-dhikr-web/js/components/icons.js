@@ -82,6 +82,7 @@ export const FOLDER_ICON_OPTIONS = [
 ];
 
 const FOLDER_ICON_ALIASES = {
+  customFolder: 'folder',
   menu_book: 'menuBook',
   favorite: 'heart',
   wb_sunny: 'sun',
@@ -94,25 +95,7 @@ export function normalizeFolderIconKey(iconKey) {
   return FOLDER_ICON_OPTIONS.some((opt) => opt.key === mapped) ? mapped : 'folder';
 }
 
-const FOLDER_ICON_GRID = {
-  folder: { row: 0, col: 0 },
-  book: { row: 0, col: 1 },
-  menuBook: { row: 0, col: 2 },
-  mosque: { row: 1, col: 0 },
-  sun: { row: 1, col: 1 },
-  moon: { row: 1, col: 2 },
-  heart: { row: 2, col: 0 },
-  compass: { row: 2, col: 1 },
-  sparkles: { row: 2, col: 2 },
-  bookmark: { row: 3, col: 0 },
-  star: { row: 3, col: 1 },
-  hands: { row: 3, col: 2 },
-};
-
 export function renderFolderIcon(iconKey) {
   const key = normalizeFolderIconKey(iconKey);
-  const pos = FOLDER_ICON_GRID[key] || FOLDER_ICON_GRID.folder;
-  const posX = pos.col === 0 ? '0%' : pos.col === 1 ? '50%' : '100%';
-  const posY = pos.row === 0 ? '0%' : pos.row === 1 ? '33.333%' : pos.row === 2 ? '66.666%' : '100%';
-  return `<span class="custom-folder-icon" style="background-position:${posX} ${posY}"></span>`;
+  return `<img class="folder-picker-image" src="assets/folder-icons/${key}.png" alt="" aria-hidden="true" />`;
 }

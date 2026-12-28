@@ -2,7 +2,7 @@
  * Daily Dhikr Web App Service Worker.
  * Strictly scoped to /daily-dhikr-web/ — never intercepts requests for the parent Sadaqah Apps website.
  */
-const APP_CACHE = 'daily-dhikr-shell-v25';
+const APP_CACHE = 'daily-dhikr-shell-v28';
 const AUDIO_CACHE = 'daily-dhikr-audio-v1';
 const API_CACHE = 'daily-dhikr-opendua-api-v1';
 
@@ -77,6 +77,18 @@ const APP_SHELL = [
   './assets/icons/ic_hisnul_plaque_day_tall.png',
   './assets/icons/ic_hisnul_plaque_night.png',
   './assets/icons/ic_hisnul_plaque_night_tall.png',
+  './assets/folder-icons/folder.png',
+  './assets/folder-icons/book.png',
+  './assets/folder-icons/menuBook.png',
+  './assets/folder-icons/mosque.png',
+  './assets/folder-icons/sun.png',
+  './assets/folder-icons/moon.png',
+  './assets/folder-icons/heart.png',
+  './assets/folder-icons/compass.png',
+  './assets/folder-icons/sparkles.png',
+  './assets/folder-icons/bookmark.png',
+  './assets/folder-icons/star.png',
+  './assets/folder-icons/hands.png',
   './assets/celestial/sun-realistic.webp',
   './assets/celestial/sunset-realistic.webp',
   './assets/celestial/moon-texture.webp',
