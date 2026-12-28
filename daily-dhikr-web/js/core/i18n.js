@@ -96,6 +96,8 @@ export function getLoadedPacks() {
 export function applyDocumentDirection(code) {
   document.documentElement.lang = code;
   document.documentElement.dir = isRtl(code) ? 'rtl' : 'ltr';
+  const skip = document.querySelector('.skip-link');
+  if (skip) skip.textContent = ui('skip_to_content', code, 'Skip to content');
 }
 
 export function ui(key, code, fallback = '') {
@@ -142,7 +144,7 @@ export function localizedBenefits(item, code) {
   if (item.isCustom || code === 'en') return item.benefits || '';
   const pack = packCache.get(code);
   if (!pack || !pack.benefits) return item.benefits || '';
-  return pack.benefits[item.id] || item.benefits || '';
+  return pack.benefits[item.id] || pack.benefits[resolveLookupKey(item.id)] || item.benefits || '';
 }
 
 export function localizedWbwMeaning(englishMeaning, code) {

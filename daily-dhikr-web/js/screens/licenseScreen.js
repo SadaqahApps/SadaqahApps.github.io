@@ -12,12 +12,12 @@ export function renderLicenseScreen(main) {
     <header class="top-bar">
       <button type="button" class="icon-btn" data-back aria-label="${escapeHtml(t('back', 'Back'))}">${ICONS.back()}</button>
       <div class="top-bar__title-wrap">
-        <h1 class="top-bar__title">ISL-C 1.2 Licence</h1>
+        <h1 class="top-bar__title">${escapeHtml(t('islc_license_title', 'ISL-C 1.2 Licence'))}</h1>
       </div>
     </header>
 
     <section class="glass-card">
-      <pre id="license-text" class="license-pre">Loading LICENSE_ISL_C_1_2.txt…</pre>
+      <pre id="license-text" class="license-pre">${escapeHtml(t('loading_license_text', 'Loading LICENSE_ISL_C_1_2.txt…'))}</pre>
     </section>`;
 
   main.querySelector('[data-back]')?.addEventListener('click', () => goBack('#/settings'));
@@ -27,6 +27,6 @@ export function renderLicenseScreen(main) {
     .then((r) => (r.ok ? r.text() : Promise.reject(new Error('Not found'))))
     .then((text) => { if (pre) pre.textContent = text; })
     .catch(() => {
-      if (pre) pre.textContent = 'Unable to load LICENSE_ISL_C_1_2.txt offline. Please visit the repository on GitHub.';
+      if (pre) pre.textContent = t('unable_load_license_text', 'Unable to load LICENSE_ISL_C_1_2.txt offline. Please visit the repository on GitHub.');
     });
 }

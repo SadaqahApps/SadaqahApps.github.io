@@ -2,25 +2,19 @@
  * StreakHistoryScreen — Daily Dhikr & After-Salah stats and traditional 7-column
  * monthly calendars (General Adhkar vs After-Salah).
  */
-import { state, t } from '../state/store.js';
+import { state, t, tf } from '../state/store.js';
 import { computeDailyStats, computeSalahStats } from '../core/achievements.js';
 import { shiftDateKey, todayDateKey } from '../core/timeSchedule.js';
 import { goBack, navigate } from '../router.js';
 import { escapeHtml } from '../components/modals.js';
 import { ICONS } from '../components/icons.js';
 
-const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const MONTH_NAMES = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
-];
-
 const SALAH_PRAYERS = [
-  { id: 'fajr', label: 'Fajr' },
-  { id: 'dhuhr', label: 'Dhuhr' },
-  { id: 'asr', label: 'Asr' },
-  { id: 'maghrib', label: 'Maghrib' },
-  { id: 'isha', label: 'Isha' },
+  { id: 'fajr', titleKey: 'salah_fajr', defaultTitle: 'Fajr' },
+  { id: 'dhuhr', titleKey: 'salah_dhuhr', defaultTitle: 'Dhuhr' },
+  { id: 'asr', titleKey: 'salah_asr', defaultTitle: 'Asr' },
+  { id: 'maghrib', titleKey: 'salah_maghrib', defaultTitle: 'Maghrib' },
+  { id: 'isha', titleKey: 'salah_isha', defaultTitle: 'Isha' },
 ];
 
 const SALAH_PRAYER_ROWS = [
@@ -28,23 +22,45 @@ const SALAH_PRAYER_ROWS = [
   SALAH_PRAYERS.slice(3, 5),
 ];
 
+function getLocalizedWeekdays(locale = 'en') {
+  const fmt = new Intl.DateTimeFormat(locale, { weekday: 'short' });
+  const labels = [];
+  for (let i = 0; i < 7; i++) {
+    // Jan 7, 2024 is Sunday
+    labels.push(fmt.format(new Date(2024, 0, 7 + i)));
+  }
+  return labels;
+}
+
+function getLocalizedMonthYear(year, month, locale = 'en') {
+  try {
+    return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(new Date(year, month, 1));
+  } catch {
+    return `${year}-${String(month + 1).padStart(2, '0')}`;
+  }
+}
+
 export function renderSalahCalendarDotsHtml(completedSet) {
   const count = completedSet ? completedSet.size : 0;
+  const doneLabel = t('completed_btn', 'Completed');
+  const incompleteLabel = t('status_incomplete', 'Incomplete');
   const rowsHtml = SALAH_PRAYER_ROWS.map((row) => {
-    const dotsHtml = row.map(({ id, label }) => {
+    const dotsHtml = row.map(({ id, titleKey, defaultTitle }) => {
+      const label = t(titleKey, defaultTitle);
       const done = !!(completedSet && completedSet.has(id));
       const cls = done ? `cal-dot is-${id}` : 'cal-dot cal-dot--salah-hollow';
-      const status = done ? 'Completed' : 'Incomplete';
-      return `<span class="${cls}" data-prayer="${id}" title="${label}: ${status}" aria-label="${label}: ${status}"></span>`;
+      const status = done ? doneLabel : incompleteLabel;
+      return `<span class="${cls}" data-prayer="${id}" title="${escapeHtml(`${label}: ${status}`)}" aria-label="${escapeHtml(`${label}: ${status}`)}"></span>`;
     }).join('');
     return `<span class="cal-dots">${dotsHtml}</span>`;
   }).join('');
-  return `<span class="cal-salah-dots" aria-label="${count} of 5 prayers completed">${rowsHtml}</span>`;
+  return `<span class="cal-salah-dots" aria-label="${escapeHtml(tf('prayers_completed_aria', '{0} of 5 prayers completed', count))}">${rowsHtml}</span>`;
 }
 
-export function getSalahWeekDays(refDate, todayKey, perDate) {
+export function getSalahWeekDays(refDate, todayKey, perDate, locale = 'en') {
+  const weekdays = getLocalizedWeekdays(locale);
   const startOffset = -refDate.getDay(); // Sunday of current week -> Saturday
-  return WEEKDAYS.map((label, i) => {
+  return weekdays.map((label, i) => {
     const dateKey = shiftDateKey(todayKey, startOffset + i);
     const completedSet = perDate.get(dateKey);
     return {
@@ -61,7 +77,7 @@ export function shiftYearMonth(year, month, delta) {
   return { year: d.getFullYear(), month: d.getMonth() };
 }
 
-export function buildCalendarMonth(year, month) {
+export function buildCalendarMonth(year, month, locale = 'en') {
   const firstDay = new Date(year, month, 1);
   const firstWeekday = firstDay.getDay(); // 0 = Sun .. 6 = Sat
   const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -80,7 +96,7 @@ export function buildCalendarMonth(year, month) {
   return {
     year,
     month,
-    label: `${MONTH_NAMES[month]} ${year}`,
+    label: getLocalizedMonthYear(year, month, locale),
     firstWeekday,
     daysInMonth,
     cells,
@@ -95,6 +111,7 @@ export function renderStreakHistoryScreen(main) {
   main.className = 'app-main app-main--narrow screen--progress';
   const today = todayDateKey(state.now);
   const refNow = state.now || new Date();
+  const locale = state.prefs.selectedLanguage || 'en';
 
   let dailyCalYear = refNow.getFullYear();
   let dailyCalMonth = refNow.getMonth();
@@ -105,39 +122,48 @@ export function renderStreakHistoryScreen(main) {
     const daily = computeDailyStats(state.streakRecords, state.dailyProgressList);
     const salah = computeSalahStats(state.dailyProgressList, state.afterSalahStructure);
     const recMap = new Map(state.streakRecords.map((r) => [r.dateKey, r]));
-    const salahWeek = getSalahWeekDays(refNow, today, salah.perDate);
+    const weekdays = getLocalizedWeekdays(locale);
+    const salahWeek = getSalahWeekDays(refNow, today, salah.perDate, locale);
 
-    const dailyCal = buildCalendarMonth(dailyCalYear, dailyCalMonth);
-    const salahCal = buildCalendarMonth(salahCalYear, salahCalMonth);
+    const dailyCal = buildCalendarMonth(dailyCalYear, dailyCalMonth, locale);
+    const salahCal = buildCalendarMonth(salahCalYear, salahCalMonth, locale);
     const dailyNextDisabled = isFutureMonth(dailyCalYear, dailyCalMonth, refNow);
     const salahNextDisabled = isFutureMonth(salahCalYear, salahCalMonth, refNow);
 
+    const morningLabel = t('cat_morning', 'Morning');
+    const eveningLabel = t('cat_evening', 'Evening');
+    const bedtimeLabel = t('cat_bedtime', 'Bedtime');
+    const doneLabel = t('completed_btn', 'Completed');
+    const incompleteLabel = t('status_incomplete', 'Incomplete');
+    const prevMonthLabel = t('previous_month', 'Previous month');
+    const nextMonthLabel = t('next_month', 'Next month');
+
     main.innerHTML = `
       <header class="top-bar">
-        <button type="button" class="icon-btn" data-back aria-label="Back">${ICONS.back()}</button>
+        <button type="button" class="icon-btn" data-back aria-label="${escapeHtml(t('back', 'Back'))}">${ICONS.back()}</button>
         <div class="top-bar__title-wrap">
-          <h1 class="top-bar__title">${escapeHtml(t('streak_history', 'Streak History'))}</h1>
-          <p class="top-bar__subtitle">Daily Dhikr &amp; After-Salah tracking</p>
+          <h1 class="top-bar__title">${escapeHtml(t('streak_history_title', 'Streak History'))}</h1>
+          <p class="top-bar__subtitle">${escapeHtml(t('streak_history_web_sub', 'Daily Dhikr & After-Salah tracking'))}</p>
         </div>
-        <button type="button" class="btn btn--sm" data-nav="#/achievements">${ICONS.trophy()}<span>Badges</span></button>
+        <button type="button" class="btn btn--sm" data-nav="#/achievements">${ICONS.trophy()}<span>${escapeHtml(t('badges_btn', 'Badges'))}</span></button>
       </header>
 
-      <p class="section-label">Daily Dhikr (Morning · Evening · Bedtime)</p>
+      <p class="section-label">${escapeHtml(t('daily_dhikr_periods_label', 'Daily Dhikr (Morning · Evening · Bedtime)'))}</p>
       <div class="grid-3" style="margin-bottom:0.75rem">
-        <div class="glass-card stat-card"><div class="stat-card__value">${daily.currentStreak}</div><div class="stat-card__label">Current Streak</div></div>
-        <div class="glass-card stat-card"><div class="stat-card__value">${daily.longestStreak}</div><div class="stat-card__label">Longest Streak</div></div>
-        <div class="glass-card stat-card"><div class="stat-card__value">${daily.perfectDays}</div><div class="stat-card__label">Perfect Days</div></div>
+        <div class="glass-card stat-card"><div class="stat-card__value">${daily.currentStreak}</div><div class="stat-card__label">${escapeHtml(t('current_streak', 'Current streak'))}</div></div>
+        <div class="glass-card stat-card"><div class="stat-card__value">${daily.longestStreak}</div><div class="stat-card__label">${escapeHtml(t('longest_streak', 'Longest streak'))}</div></div>
+        <div class="glass-card stat-card"><div class="stat-card__value">${daily.perfectDays}</div><div class="stat-card__label">${escapeHtml(t('perfect_days_label', 'Perfect Days'))}</div></div>
       </div>
 
       <!-- Daily Dhikr Monthly Calendar (7-column Sun–Sat) -->
-      <section class="glass-card cal-card" aria-label="Daily Dhikr Monthly Calendar" style="margin-bottom:1.1rem">
+      <section class="glass-card cal-card" aria-label="${escapeHtml(t('daily_cal_aria', 'Daily Dhikr Monthly Calendar'))}" style="margin-bottom:1.1rem">
         <div class="cal-header">
-          <button type="button" class="cal-nav-btn" data-cal="daily" data-dir="-1" aria-label="Previous month"><span class="flip-rtl">${ICONS.back()}</span></button>
+          <button type="button" class="cal-nav-btn" data-cal="daily" data-dir="-1" aria-label="${escapeHtml(prevMonthLabel)}" title="${escapeHtml(prevMonthLabel)}"><span class="flip-rtl">${ICONS.back()}</span></button>
           <div class="cal-header__month" id="daily-cal-label">${escapeHtml(dailyCal.label)}</div>
-          <button type="button" class="cal-nav-btn" data-cal="daily" data-dir="1" ${dailyNextDisabled ? 'disabled' : ''} aria-label="Next month">${ICONS.chevronRight()}</button>
+          <button type="button" class="cal-nav-btn" data-cal="daily" data-dir="1" ${dailyNextDisabled ? 'disabled' : ''} aria-label="${escapeHtml(nextMonthLabel)}" title="${escapeHtml(nextMonthLabel)}">${ICONS.chevronRight()}</button>
         </div>
         <div class="cal-weekdays">
-          ${WEEKDAYS.map((w) => `<div class="cal-weekday">${w}</div>`).join('')}
+          ${weekdays.map((w) => `<div class="cal-weekday">${escapeHtml(w)}</div>`).join('')}
         </div>
         <div class="cal-grid" id="daily-cal-grid">
           ${dailyCal.cells.map((cell) => {
@@ -150,58 +176,59 @@ export function renderStreakHistoryScreen(main) {
               <div class="cal-cell ${cell.dateKey === today ? 'is-today' : ''}" data-date="${cell.dateKey}">
                 <span class="cal-cell__day">${cell.day}</span>
                 <span class="cal-dots">
-                  <span class="cal-dot ${mDone ? 'is-morning' : ''}" title="Morning"></span>
-                  <span class="cal-dot ${eDone ? 'is-evening' : ''}" title="Evening"></span>
-                  <span class="cal-dot ${bDone ? 'is-bedtime' : ''}" title="Bedtime"></span>
+                  <span class="cal-dot ${mDone ? 'is-morning' : ''}" title="${escapeHtml(morningLabel)}"></span>
+                  <span class="cal-dot ${eDone ? 'is-evening' : ''}" title="${escapeHtml(eveningLabel)}"></span>
+                  <span class="cal-dot ${bDone ? 'is-bedtime' : ''}" title="${escapeHtml(bedtimeLabel)}"></span>
                 </span>
               </div>`;
           }).join('')}
         </div>
         <div class="week-legend">
-          <span class="legend-item"><span class="streak-dot is-morning"></span><span>${escapeHtml(t('morning_short', 'Morning'))}</span></span>
-          <span class="legend-item"><span class="streak-dot is-evening"></span><span>${escapeHtml(t('evening_short', 'Evening'))}</span></span>
-          <span class="legend-item"><span class="streak-dot is-bedtime"></span><span>${escapeHtml(t('bedtime_short', 'Bedtime'))}</span></span>
+          <span class="legend-item"><span class="streak-dot is-morning"></span><span>${escapeHtml(morningLabel)}</span></span>
+          <span class="legend-item"><span class="streak-dot is-evening"></span><span>${escapeHtml(eveningLabel)}</span></span>
+          <span class="legend-item"><span class="streak-dot is-bedtime"></span><span>${escapeHtml(bedtimeLabel)}</span></span>
         </div>
       </section>
 
-      <p class="section-label">After-Salah (Fajr · Dhuhr · Asr · Maghrib · Isha)</p>
+      <p class="section-label">${escapeHtml(t('after_salah_prayers_label', 'After-Salah (Fajr · Dhuhr · Asr · Maghrib · Isha)'))}</p>
       <div class="grid-3" style="margin-bottom:0.75rem">
-        <div class="glass-card stat-card"><div class="stat-card__value">${salah.currentStreak}</div><div class="stat-card__label">Current Streak</div></div>
-        <div class="glass-card stat-card"><div class="stat-card__value">${salah.all5Days}</div><div class="stat-card__label">All 5 Days</div></div>
-        <div class="glass-card stat-card"><div class="stat-card__value">${salah.totalSalahDhikrs}</div><div class="stat-card__label">Salah Dhikrs</div></div>
+        <div class="glass-card stat-card"><div class="stat-card__value">${salah.currentStreak}</div><div class="stat-card__label">${escapeHtml(t('current_streak', 'Current streak'))}</div></div>
+        <div class="glass-card stat-card"><div class="stat-card__value">${salah.all5Days}</div><div class="stat-card__label">${escapeHtml(t('all_5_days_label', 'All 5 Days'))}</div></div>
+        <div class="glass-card stat-card"><div class="stat-card__value">${salah.totalSalahDhikrs}</div><div class="stat-card__label">${escapeHtml(t('salah_dhikrs_label', 'Salah Dhikrs'))}</div></div>
       </div>
 
       <!-- After-Salah Weekly Strip Card (matching Android After-Salah Streak card) -->
-      <section class="glass-card cal-card salah-week-card" aria-label="After-Salah Weekly Progress" style="margin-bottom:0.75rem">
+      <section class="glass-card cal-card salah-week-card" aria-label="${escapeHtml(t('salah_week_aria', 'After-Salah Weekly Progress'))}" style="margin-bottom:0.75rem">
         <div class="salah-week-days" id="salah-week-grid">
           ${salahWeek.map((d) => `
             <div class="salah-week-day ${d.isToday ? 'is-today' : ''}" data-week-date="${d.dateKey}">
-              <span class="salah-week-day__label">${d.label}</span>
+              <span class="salah-week-day__label">${escapeHtml(d.label)}</span>
               <div class="salah-week-dots">
-                ${SALAH_PRAYERS.map(({ id, label }) => {
+                ${SALAH_PRAYERS.map(({ id, titleKey, defaultTitle }) => {
+                  const pLabel = t(titleKey, defaultTitle);
                   const done = !!(d.completedSet && d.completedSet.has(id));
-                  return `<span class="salah-week-dot ${done ? `is-${id}` : 'is-hollow'}" title="${label}: ${done ? 'Completed' : 'Incomplete'}"></span>`;
+                  return `<span class="salah-week-dot ${done ? `is-${id}` : 'is-hollow'}" title="${escapeHtml(`${pLabel}: ${done ? doneLabel : incompleteLabel}`)}"></span>`;
                 }).join('')}
               </div>
             </div>
           `).join('')}
         </div>
         <div class="week-legend salah-legend">
-          ${SALAH_PRAYERS.map(({ id, label }) => `
-            <span class="legend-item"><span class="streak-dot is-${id}"></span><span>${label}</span></span>
+          ${SALAH_PRAYERS.map(({ id, titleKey, defaultTitle }) => `
+            <span class="legend-item"><span class="streak-dot is-${id}"></span><span>${escapeHtml(t(titleKey, defaultTitle))}</span></span>
           `).join('')}
         </div>
       </section>
 
       <!-- Separate After-Salah Monthly Calendar (7-column Sun–Sat, 3-over-2 per-prayer dots) -->
-      <section class="glass-card cal-card salah-cal-card" aria-label="After-Salah Monthly Calendar" style="margin-bottom:1.1rem">
+      <section class="glass-card cal-card salah-cal-card" aria-label="${escapeHtml(t('salah_cal_aria', 'After-Salah Monthly Calendar'))}" style="margin-bottom:1.1rem">
         <div class="cal-header salah-cal-header">
-          <button type="button" class="cal-nav-btn salah-cal-nav-btn" data-cal="salah" data-dir="-1" aria-label="Previous Salah month"><span class="flip-rtl">${ICONS.back()}</span></button>
+          <button type="button" class="cal-nav-btn salah-cal-nav-btn" data-cal="salah" data-dir="-1" aria-label="${escapeHtml(prevMonthLabel)}" title="${escapeHtml(prevMonthLabel)}"><span class="flip-rtl">${ICONS.back()}</span></button>
           <div class="cal-header__month" id="salah-cal-label">${escapeHtml(salahCal.label)}</div>
-          <button type="button" class="cal-nav-btn salah-cal-nav-btn" data-cal="salah" data-dir="1" ${salahNextDisabled ? 'disabled' : ''} aria-label="Next Salah month">${ICONS.chevronRight()}</button>
+          <button type="button" class="cal-nav-btn salah-cal-nav-btn" data-cal="salah" data-dir="1" ${salahNextDisabled ? 'disabled' : ''} aria-label="${escapeHtml(nextMonthLabel)}" title="${escapeHtml(nextMonthLabel)}">${ICONS.chevronRight()}</button>
         </div>
         <div class="cal-weekdays">
-          ${WEEKDAYS.map((w) => `<div class="cal-weekday">${w}</div>`).join('')}
+          ${weekdays.map((w) => `<div class="cal-weekday">${escapeHtml(w)}</div>`).join('')}
         </div>
         <div class="cal-grid salah-cal-grid" id="salah-cal-grid">
           ${salahCal.cells.map((cell) => {

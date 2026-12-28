@@ -6,7 +6,7 @@ import { loadPrefs, savePrefs, replaceAllPrefs, normalizeFontTargets } from './p
 import { getAll, put, remove, getOne, exportAllData, importAllData, requestPersistentStorage } from './db.js';
 import { currentPeriodFor, effectiveIsDay, todayDateKey } from '../core/timeSchedule.js';
 import { activePrayerFor } from '../core/salahTimeCalculator.js';
-import { initI18n, loadLanguagePack, loadWbwPack, applyDocumentDirection, ui } from '../core/i18n.js';
+import { initI18n, loadLanguagePack, loadWbwPack, applyDocumentDirection, ui, uiFormat } from '../core/i18n.js';
 import { computeThemeCssVars } from '../core/themeEngine.js';
 
 const listeners = new Set();
@@ -53,6 +53,10 @@ export function notify() {
 
 export function t(key, fallback = '') {
   return ui(key, state.prefs.selectedLanguage, fallback);
+}
+
+export function tf(key, fallback = '', ...args) {
+  return uiFormat(key, state.prefs.selectedLanguage, fallback, ...args);
 }
 
 export function getIsDay() {
@@ -336,7 +340,7 @@ export async function deleteCustomFolder(folderId) {
 
 export async function saveCustomDhikr(dhikr, assignPeriods = []) {
   const payload = {
-    title: dhikr.title || 'Custom Dhikr',
+    title: dhikr.title || t('custom_dhikr_title', 'Custom Dhikr'),
     arabic: dhikr.arabic || '',
     transliteration: dhikr.transliteration || '',
     translation: dhikr.translation || '',

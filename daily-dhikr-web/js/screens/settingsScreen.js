@@ -10,9 +10,10 @@
  * 8. About & Legal -> AboutLegalPopupDialog (links to About, Legal, ISL-C 1.2 Licence)
  */
 import {
-  state, t, updatePrefs, exportBackupJson, importBackupJson, showToast,
+  state, t, tf, updatePrefs, exportBackupJson, importBackupJson, showToast,
 } from '../state/store.js';
-import { getLanguageMeta, isRtl } from '../core/i18n.js';
+import { getLanguageMeta } from '../core/i18n.js';
+import { THEME_LABELS } from '../core/themeEngine.js';
 import { getMoonInfo } from '../core/lunarCalendar.js';
 import { getAudioCacheStats, clearAllAudioCache } from '../audio/openDuaClient.js';
 import { navigate, goBack } from '../router.js';
@@ -28,6 +29,7 @@ function formatBytes(bytes) {
 function openReadingDisplayDialog() {
   const prefs = state.prefs;
   const arabicOnly = prefs.selectedLanguage === 'ar';
+  const hiddenArabicText = t('hidden_in_arabic', 'Hidden automatically in Arabic mode');
   openModal({
     title: t('display_section_title', 'Reading Display & Font Sizes'),
     bodyHtml: `
@@ -41,7 +43,7 @@ function openReadingDisplayDialog() {
               Subḥānallāhi wa biḥamdih
             </div>
             <div id="preview-translation" class="translation-text" style="font-size:${prefs.translationFontSize || 15}px;margin-top:0.25rem">
-              Glory and praise be to Allah.
+              ${escapeHtml(t('preview_subhanallah', 'Glory be to Allah and all praise is due to Him.'))}
             </div>` : ''}
         </div>
 
@@ -49,37 +51,37 @@ function openReadingDisplayDialog() {
           <label class="settings-row" style="cursor:pointer">
             <span>
               <div style="font-weight:600;font-size:0.9rem">${escapeHtml(t('show_translation', 'Show translation'))}</div>
-              <div style="font-size:0.75rem;color:var(--text-muted)">${arabicOnly ? 'Disabled in Arabic mode' : 'Meaning in selected language'}</div>
+              <div style="font-size:0.75rem;color:var(--text-muted)">${escapeHtml(arabicOnly ? hiddenArabicText : t('meaning_in_selected_lang', 'Meaning in selected language'))}</div>
             </span>
-            <input type="checkbox" data-pref="showTranslation" ${prefs.showTranslation ? 'checked' : ''} ${arabicOnly ? 'disabled' : ''} style="width:20px;height:20px;accent-color:var(--accent)" />
+            <input type="checkbox" data-pref="showTranslation" ${prefs.showTranslation ? 'checked' : ''} ${arabicOnly ? 'disabled' : ''} />
           </label>
           <label class="settings-row" style="cursor:pointer">
             <span>
               <div style="font-weight:600;font-size:0.9rem">${escapeHtml(t('show_transliteration', 'Show transliteration'))}</div>
-              <div style="font-size:0.75rem;color:var(--text-muted)">${arabicOnly ? 'Disabled in Arabic mode' : 'Phonetic reading guide'}</div>
+              <div style="font-size:0.75rem;color:var(--text-muted)">${escapeHtml(arabicOnly ? hiddenArabicText : t('phonetic_reading_guide', 'Phonetic reading guide'))}</div>
             </span>
-            <input type="checkbox" data-pref="showTransliteration" ${prefs.showTransliteration ? 'checked' : ''} ${arabicOnly ? 'disabled' : ''} style="width:20px;height:20px;accent-color:var(--accent)" />
+            <input type="checkbox" data-pref="showTransliteration" ${prefs.showTransliteration ? 'checked' : ''} ${arabicOnly ? 'disabled' : ''} />
           </label>
           <label class="settings-row" style="cursor:pointer">
             <span>
               <div style="font-weight:600;font-size:0.9rem">${escapeHtml(t('show_wbw', 'Show word by word'))}</div>
-              <div style="font-size:0.75rem;color:var(--text-muted)">${arabicOnly ? 'Disabled in Arabic mode' : 'Inline Arabic word meanings'}</div>
+              <div style="font-size:0.75rem;color:var(--text-muted)">${escapeHtml(arabicOnly ? hiddenArabicText : t('inline_word_meanings', 'Inline Arabic word meanings'))}</div>
             </span>
-            <input type="checkbox" data-pref="showWordByWord" ${prefs.showWordByWord ? 'checked' : ''} ${arabicOnly ? 'disabled' : ''} style="width:20px;height:20px;accent-color:var(--accent)" />
+            <input type="checkbox" data-pref="showWordByWord" ${prefs.showWordByWord ? 'checked' : ''} ${arabicOnly ? 'disabled' : ''} />
           </label>
           <label class="settings-row" style="cursor:pointer">
             <span>
-              <div style="font-weight:600;font-size:0.9rem">${escapeHtml(t('scroll_mode', 'Continuous scroll reader'))}</div>
-              <div style="font-size:0.75rem;color:var(--text-muted)">Stack cards vertically instead of horizontal pager</div>
+              <div style="font-weight:600;font-size:0.9rem">${escapeHtml(t('scroll_mode_title', 'Continuous scroll reader'))}</div>
+              <div style="font-size:0.75rem;color:var(--text-muted)">${escapeHtml(t('scroll_mode_sub', 'Stack cards vertically instead of horizontal pager'))}</div>
             </span>
-            <input type="checkbox" data-pref="readerScrollMode" ${prefs.readerScrollMode ? 'checked' : ''} style="width:20px;height:20px;accent-color:var(--accent)" />
+            <input type="checkbox" data-pref="readerScrollMode" ${prefs.readerScrollMode ? 'checked' : ''} />
           </label>
           <label class="settings-row" style="cursor:pointer">
             <span>
               <div style="font-weight:600;font-size:0.9rem">${escapeHtml(t('haptic_feedback', 'Haptic feedback'))}</div>
-              <div style="font-size:0.75rem;color:var(--text-muted)">Subtle vibration when tapping counter</div>
+              <div style="font-size:0.75rem;color:var(--text-muted)">${escapeHtml(t('haptic_feedback_sub', 'Subtle vibration when tapping counter'))}</div>
             </span>
-            <input type="checkbox" data-pref="hapticFeedback" ${prefs.hapticFeedback ? 'checked' : ''} style="width:20px;height:20px;accent-color:var(--accent)" />
+            <input type="checkbox" data-pref="hapticFeedback" ${prefs.hapticFeedback ? 'checked' : ''} />
           </label>
         </div>
 
@@ -99,7 +101,7 @@ function openReadingDisplayDialog() {
             </label>`).join('')}
         </div>
 
-        <button type="button" class="btn btn--primary btn--block" data-done>${escapeHtml(t('done', 'Done'))}</button>
+        <button type="button" class="btn btn--primary btn--block" data-done>${escapeHtml(t('done_btn', 'Done'))}</button>
       </div>`,
     onMount: (el, close) => {
       el.querySelectorAll('[data-pref]').forEach((cb) => {
@@ -147,9 +149,9 @@ function openHijriDateDialog(refreshParent) {
             </button>`).join('')}
         </div>
         <p style="margin:0;font-size:0.8rem;color:var(--text-muted);text-align:center">
-          Adjust to match your local moon sighting committee.
+          ${escapeHtml(t('hijri_local_moon_note', 'Adjust to match your local moon sighting committee.'))}
         </p>
-        <button type="button" class="btn btn--primary btn--block" data-done>${escapeHtml(t('done', 'Done'))}</button>
+        <button type="button" class="btn btn--primary btn--block" data-done>${escapeHtml(t('done_btn', 'Done'))}</button>
       </div>`;
     el.querySelectorAll('[data-offset]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -168,6 +170,7 @@ function openHijriDateDialog(refreshParent) {
 }
 
 function openOpenDuaDialog(refreshParent) {
+  const noRecordingsLabel = t('no_recordings_cached', 'No recordings saved for offline use yet.');
   openModal({
     title: t('opendua_section_title', 'OpenDua Audio & Offline Cache'),
     bodyHtml: `
@@ -176,23 +179,23 @@ function openOpenDuaDialog(refreshParent) {
           <label class="settings-row" style="cursor:pointer">
             <span>
               <div style="font-weight:600;font-size:0.9rem">${escapeHtml(t('opendua_repeats', 'Repeat recitation to full count'))}</div>
-              <div style="font-size:0.75rem;color:var(--text-muted)">Plays recordings 1× by default unless enabled</div>
+              <div style="font-size:0.75rem;color:var(--text-muted)">${escapeHtml(t('opendua_default_1x_sub', 'Plays recordings 1× by default unless enabled'))}</div>
             </span>
-            <input type="checkbox" id="od-repeat" ${state.prefs.repeatToFullCount ? 'checked' : ''} style="width:20px;height:20px;accent-color:var(--accent)" />
+            <input type="checkbox" id="od-repeat" ${state.prefs.repeatToFullCount ? 'checked' : ''} />
           </label>
           <div class="settings-row">
             <span>
-              <div style="font-weight:600;font-size:0.9rem">Offline Audio Cache</div>
-              <div id="od-cache-stats" style="font-size:0.76rem;color:var(--text-muted)">Checking cache…</div>
+              <div style="font-weight:600;font-size:0.9rem">${escapeHtml(t('offline_audio_cache', 'Offline Audio Cache'))}</div>
+              <div id="od-cache-stats" style="font-size:0.76rem;color:var(--text-muted)">${escapeHtml(t('checking_cache', 'Checking cache…'))}</div>
             </span>
-            <button type="button" class="btn btn--sm" id="od-clear-btn">Clear Cache</button>
+            <button type="button" class="btn btn--sm" id="od-clear-btn">${escapeHtml(t('clear_cache_btn', 'Clear Cache'))}</button>
           </div>
         </div>
         <div class="glass-card" style="font-size:0.8rem;color:var(--text-secondary);line-height:1.55">
-          <strong style="color:var(--header-color)">Audio Attribution &amp; Licence</strong><br />
-          Recitation by Muhammad Jumah for OpenDua (<a href="https://opendua.org/licence/audio" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:var(--accent)">CC BY 4.0</a>).
+          <strong style="color:var(--header-color)">${escapeHtml(t('audio_attr_title', 'Audio Attribution & Licence'))}</strong><br />
+          OpenDua · ${escapeHtml(t('reciter_name', 'Muhammad Jumah'))} (<a href="https://opendua.org/licence/audio" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:var(--accent)">${escapeHtml(t('audio_attr_licence', 'CC BY 4.0'))}</a>)
         </div>
-        <button type="button" class="btn btn--primary btn--block" data-done>${escapeHtml(t('done', 'Done'))}</button>
+        <button type="button" class="btn btn--primary btn--block" data-done>${escapeHtml(t('done_btn', 'Done'))}</button>
       </div>`,
     onMount: (el, close) => {
       el.querySelector('#od-repeat')?.addEventListener('change', (e) => {
@@ -202,14 +205,16 @@ function openOpenDuaDialog(refreshParent) {
       getAudioCacheStats().then(({ count, bytes }) => {
         if (statsEl) {
           statsEl.textContent = count === 0
-            ? 'No recordings saved for offline use yet.'
-            : `${count} cached recording${count === 1 ? '' : 's'} · ${formatBytes(bytes)}`;
+            ? noRecordingsLabel
+            : count === 1
+              ? tf('cached_recordings_one', '1 cached recording · {0}', formatBytes(bytes))
+              : tf('cached_recordings_many', '{0} cached recordings · {1}', count, formatBytes(bytes));
         }
       });
       el.querySelector('#od-clear-btn')?.addEventListener('click', async () => {
         await clearAllAudioCache();
-        showToast('Offline audio cache cleared.');
-        if (statsEl) statsEl.textContent = 'No recordings saved for offline use yet.';
+        showToast(t('offline_cache_cleared', 'Offline audio cache cleared.'));
+        if (statsEl) statsEl.textContent = noRecordingsLabel;
         refreshParent();
       });
       el.querySelector('[data-done]')?.addEventListener('click', close);
@@ -219,22 +224,22 @@ function openOpenDuaDialog(refreshParent) {
 
 function openBackupDialog(refreshParent) {
   openModal({
-    title: 'Web Backup & Restore',
+    title: t('web_backup_title', 'Web Backup & Restore'),
     bodyHtml: `
       <div class="stack" style="gap:0.85rem">
         <div class="glass-card" style="font-size:0.82rem;color:var(--text-secondary);line-height:1.55">
-          <strong style="color:var(--header-color)">Local Data Backup</strong><br />
-          All bookmarks, custom folders, custom adhkar, daily progress, streaks, and preferences are stored locally in this browser.
+          <strong style="color:var(--header-color)">${escapeHtml(t('local_data_backup', 'Local Data Backup'))}</strong><br />
+          ${escapeHtml(t('web_backup_desc', 'All bookmarks, custom folders, custom adhkar, daily progress, streaks, and preferences are stored locally in this browser.'))}
         </div>
         <div class="row row--wrap" style="justify-content:center;gap:0.55rem">
-          <button type="button" class="btn btn--primary btn--compact" id="export-backup-btn">${ICONS.download()}<span>Export JSON</span></button>
+          <button type="button" class="btn btn--primary btn--compact" id="export-backup-btn">${ICONS.download()}<span>${escapeHtml(t('export_json', 'Export JSON'))}</span></button>
           <label class="btn btn--compact" style="cursor:pointer">
-            <span>Import JSON</span>
+            <span>${escapeHtml(t('import_json', 'Import JSON'))}</span>
             <input type="file" id="import-backup-input" accept=".json,application/json" class="sr-only" />
           </label>
         </div>
         <div style="text-align:center">
-          <button type="button" class="btn btn--compact btn--ghost" data-done>${escapeHtml(t('close', 'Close'))}</button>
+          <button type="button" class="btn btn--compact btn--ghost" data-done>${escapeHtml(t('close_btn', 'Close'))}</button>
         </div>
       </div>`,
     onMount: (el, close) => {
@@ -250,9 +255,9 @@ function openBackupDialog(refreshParent) {
           a.click();
           a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
-          showToast('Backup JSON exported.');
+          showToast(t('backup_exported', 'Backup JSON exported.'));
         } catch {
-          showToast('Could not export backup.');
+          showToast(t('backup_export_error', 'Could not export backup.'));
         }
       });
       el.querySelector('#import-backup-input')?.addEventListener('change', async (e) => {
@@ -262,11 +267,11 @@ function openBackupDialog(refreshParent) {
           const text = await file.text();
           const payload = JSON.parse(text);
           await importBackupJson(payload);
-          showToast('Web backup restored.');
+          showToast(t('backup_restored', 'Web backup restored.'));
           close();
           refreshParent();
         } catch (err) {
-          showToast(err?.message || 'Invalid JSON backup file.');
+          showToast(err?.message || t('backup_invalid_file', 'Invalid JSON backup file.'));
         } finally {
           e.target.value = '';
         }
@@ -285,23 +290,23 @@ function openAboutLegalDialog() {
           <span class="menu-row__icon">${ICONS.info()}</span>
           <span class="menu-row__body">
             <div class="menu-row__title">${escapeHtml(t('about', 'About Daily Dhikr'))}</div>
-            <div class="menu-row__sub">100% free, private, ad-free</div>
+            <div class="menu-row__sub">${escapeHtml(t('about_free_short', '100% free, private, ad-free'))}</div>
           </span>
           <span class="menu-row__chev">${ICONS.chevronRight()}</span>
         </button>
         <button type="button" class="menu-row" data-go="#/legal">
           <span class="menu-row__icon">${ICONS.book()}</span>
           <span class="menu-row__body">
-            <div class="menu-row__title">Privacy, Attribution &amp; Limitations</div>
-            <div class="menu-row__sub">Data storage, OpenDua licence &amp; browser notes</div>
+            <div class="menu-row__title">${escapeHtml(t('privacy_attr_lim_title', 'Privacy, Attribution & Limitations'))}</div>
+            <div class="menu-row__sub">${escapeHtml(t('privacy_attr_lim_sub', 'Data storage, OpenDua licence & browser notes'))}</div>
           </span>
           <span class="menu-row__chev">${ICONS.chevronRight()}</span>
         </button>
         <button type="button" class="menu-row" data-go="#/license">
           <span class="menu-row__icon">${ICONS.menuBook()}</span>
           <span class="menu-row__body">
-            <div class="menu-row__title">ISL-C 1.2 Licence</div>
-            <div class="menu-row__sub">Full Islamic Source Licence text</div>
+            <div class="menu-row__title">${escapeHtml(t('islc_license_title', 'ISL-C 1.2 Licence'))}</div>
+            <div class="menu-row__sub">${escapeHtml(t('islc_license_sub', 'Full Islamic Source Licence text'))}</div>
           </span>
           <span class="menu-row__chev">${ICONS.chevronRight()}</span>
         </button>
@@ -323,9 +328,14 @@ export function renderSettingsScreen(main) {
   const langMeta = getLanguageMeta(prefs.selectedLanguage);
   const hijriOffset = Number(prefs.hijriDateCorrectionDays || 0);
   const moon = getMoonInfo(state.now, hijriOffset, t);
-  const offsetLabel = hijriOffset === 0 ? 'No adjustment' : `${hijriOffset > 0 ? `+${hijriOffset}` : hijriOffset}d`;
+  const offsetLabel = hijriOffset === 0 ? t('no_adjustment', 'No adjustment') : `${hijriOffset > 0 ? `+${hijriOffset}` : hijriOffset}d`;
   const fontSub = `${prefs.arabicFontSize || 27}px / ${prefs.translationFontSize || 15}px / ${prefs.wbwFontSize || 12}px`;
-  const themeSub = `${prefs.appearanceMode === 'auto' ? 'Auto' : prefs.appearanceMode === 'day' ? 'Day' : 'Night'} · ${prefs.colorTheme}`;
+  const modeLabel = t(`mode_${prefs.appearanceMode || 'auto'}`, prefs.appearanceMode || 'auto');
+  const themeKey = prefs.colorTheme || 'default';
+  const themeLabel = themeKey === 'custom'
+    ? t('custom_badge', 'Custom')
+    : t(`theme_${themeKey}`, THEME_LABELS[themeKey] || themeKey);
+  const themeSub = `${modeLabel} · ${themeLabel}`;
 
   const rerender = () => renderSettingsScreen(main);
 
@@ -350,8 +360,8 @@ export function renderSettingsScreen(main) {
       <button type="button" class="glass-card glass-card--interactive settings-menu-card" data-nav="#/settings/language">
         <span class="settings-menu-card__icon">${ICONS.globe()}</span>
         <span class="settings-menu-card__body">
-          <div class="settings-menu-card__title">${escapeHtml(t('lang_section_title', 'Language & Translations'))}</div>
-          <div class="settings-menu-card__sub">${escapeHtml(langMeta.nativeName)} · ${escapeHtml(langMeta.name)}${isRtl(langMeta.code) ? ' · RTL' : ''}</div>
+          <div class="settings-menu-card__title">${escapeHtml(t('lang_section_title', 'Language'))}</div>
+          <div class="settings-menu-card__sub">${escapeHtml(langMeta.nativeName)}${langMeta.name && langMeta.name !== langMeta.nativeName ? ` · ${escapeHtml(langMeta.name)}` : ''}</div>
         </span>
         <span class="menu-row__chev">${ICONS.chevronRight()}</span>
       </button>
@@ -360,7 +370,7 @@ export function renderSettingsScreen(main) {
         <span class="settings-menu-card__icon">${ICONS.palette()}</span>
         <span class="settings-menu-card__body">
           <div class="settings-menu-card__title">${escapeHtml(t('theme_section_title', 'Theme & Colors'))}</div>
-          <div class="settings-menu-card__sub" style="text-transform:capitalize">${escapeHtml(themeSub)}</div>
+          <div class="settings-menu-card__sub">${escapeHtml(themeSub)}</div>
         </span>
         <span class="menu-row__chev">${ICONS.chevronRight()}</span>
       </button>
@@ -384,9 +394,9 @@ export function renderSettingsScreen(main) {
       </button>
 
       <a class="glass-card glass-card--interactive settings-menu-card" href="../" style="text-decoration:none;color:inherit">
-        <span class="settings-menu-card__icon" style="color:var(--accent)">←</span>
+        <span class="settings-menu-card__icon flip-rtl" style="color:var(--accent)">←</span>
         <span class="settings-menu-card__body">
-          <div class="settings-menu-card__title">Return to Sadaqah Apps</div>
+          <div class="settings-menu-card__title">${escapeHtml(t('return_to_sadaqah_apps', 'Return to Sadaqah Apps'))}</div>
           <div class="settings-menu-card__sub">sadaqahapps.github.io</div>
         </span>
         <span class="menu-row__chev">${ICONS.chevronRight()}</span>
@@ -396,7 +406,7 @@ export function renderSettingsScreen(main) {
         <span class="settings-menu-card__icon">${ICONS.audioWave()}</span>
         <span class="settings-menu-card__body">
           <div class="settings-menu-card__title">${escapeHtml(t('opendua_section_title', 'OpenDua Audio & Offline Cache'))}</div>
-          <div class="settings-menu-card__sub" id="settings-audio-sub">Recitation by Muhammad Jumah · CC BY 4.0</div>
+          <div class="settings-menu-card__sub" id="settings-audio-sub">OpenDua · ${escapeHtml(t('reciter_name', 'Muhammad Jumah'))} · ${escapeHtml(t('audio_attr_licence', 'CC BY 4.0'))}</div>
         </span>
         <span class="menu-row__chev">${ICONS.chevronRight()}</span>
       </button>
@@ -404,8 +414,8 @@ export function renderSettingsScreen(main) {
       <button type="button" class="glass-card glass-card--interactive settings-menu-card" data-popup="backup">
         <span class="settings-menu-card__icon">${ICONS.download()}</span>
         <span class="settings-menu-card__body">
-          <div class="settings-menu-card__title">Web Backup &amp; Restore</div>
-          <div class="settings-menu-card__sub">JSON Export / Import</div>
+          <div class="settings-menu-card__title">${escapeHtml(t('web_backup_title', 'Web Backup & Restore'))}</div>
+          <div class="settings-menu-card__sub">${escapeHtml(t('web_backup_sub', 'JSON Export / Import'))}</div>
         </span>
         <span class="menu-row__chev">${ICONS.chevronRight()}</span>
       </button>
@@ -414,7 +424,7 @@ export function renderSettingsScreen(main) {
         <span class="settings-menu-card__icon">${ICONS.info()}</span>
         <span class="settings-menu-card__body">
           <div class="settings-menu-card__title">${escapeHtml(t('about_legal_section', 'About & Legal'))}</div>
-          <div class="settings-menu-card__sub">${escapeHtml(t('about_row_sub', '100% free · Privacy, licences & contact'))}</div>
+          <div class="settings-menu-card__sub">${escapeHtml(t('about_row_sub', '100% free · Questions, mistakes & suggestions'))}</div>
         </span>
         <span class="menu-row__chev">${ICONS.chevronRight()}</span>
       </button>
@@ -439,7 +449,9 @@ export function renderSettingsScreen(main) {
   getAudioCacheStats().then(({ count, bytes }) => {
     const sub = main.querySelector('#settings-audio-sub');
     if (sub && count > 0) {
-      sub.textContent = `${count} cached recording${count === 1 ? '' : 's'} · ${formatBytes(bytes)}`;
+      sub.textContent = count === 1
+        ? tf('cached_recordings_one', '1 cached recording · {0}', formatBytes(bytes))
+        : tf('cached_recordings_many', '{0} cached recordings · {1}', count, formatBytes(bytes));
     }
   });
 }

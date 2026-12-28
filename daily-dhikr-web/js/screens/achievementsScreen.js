@@ -2,7 +2,7 @@
  * AchievementsScreen — renders all 34 Daily Dhikr badges or 46 After-Salah badges
  * organized into distinct categories using the 80 authentic badge_*.png medallions.
  */
-import { state, t } from '../state/store.js';
+import { state, t, tf } from '../state/store.js';
 import {
   computeDailyStats, computeSalahStats, buildDailyBadges, buildSalahBadges, groupBadgesByCategory,
 } from '../core/achievements.js';
@@ -12,24 +12,25 @@ import { ICONS } from '../components/icons.js';
 
 export function renderAchievementsScreen(main, isSalah = false) {
   main.className = 'app-main app-main--grid screen--progress';
+  const lang = state.prefs.selectedLanguage || 'en';
   const badges = isSalah
-    ? buildSalahBadges(computeSalahStats(state.dailyProgressList, state.afterSalahStructure))
-    : buildDailyBadges(computeDailyStats(state.streakRecords, state.dailyProgressList));
+    ? buildSalahBadges(computeSalahStats(state.dailyProgressList, state.afterSalahStructure), lang)
+    : buildDailyBadges(computeDailyStats(state.streakRecords, state.dailyProgressList), lang);
   const unlocked = badges.filter((b) => b.unlocked).length;
   const groups = groupBadgesByCategory(badges);
 
   main.innerHTML = `
     <header class="top-bar">
-      <button type="button" class="icon-btn" data-back aria-label="Back">${ICONS.back()}</button>
+      <button type="button" class="icon-btn" data-back aria-label="${escapeHtml(t('back', 'Back'))}">${ICONS.back()}</button>
       <div class="top-bar__title-wrap">
-        <h1 class="top-bar__title">${escapeHtml(isSalah ? 'Salah Achievements' : t('achievements', 'Achievements'))}</h1>
-        <p class="top-bar__subtitle">${unlocked} / ${badges.length} unlocked</p>
+        <h1 class="top-bar__title">${escapeHtml(isSalah ? t('salah_achievements', 'After Salah Awards') : t('achievements', 'Achievements'))}</h1>
+        <p class="top-bar__subtitle">${escapeHtml(tf('unlocked_count_fmt', '{0} / {1} unlocked', unlocked, badges.length))}</p>
       </div>
     </header>
 
     <div class="tab-strip" style="margin-bottom:0.95rem">
-      <button type="button" class="tab-btn ${!isSalah ? 'is-active' : ''}" data-nav="#/achievements">Daily Dhikr (34)</button>
-      <button type="button" class="tab-btn ${isSalah ? 'is-active' : ''}" data-nav="#/salah-achievements">After-Salah (46)</button>
+      <button type="button" class="tab-btn ${!isSalah ? 'is-active' : ''}" data-nav="#/achievements">${escapeHtml(tf('daily_dhikr_tab_fmt', 'Daily Dhikr ({0})', 34))}</button>
+      <button type="button" class="tab-btn ${isSalah ? 'is-active' : ''}" data-nav="#/salah-achievements">${escapeHtml(tf('after_salah_tab_fmt', 'After-Salah ({0})', 46))}</button>
     </div>
 
     ${groups.map((grp) => {
@@ -49,7 +50,7 @@ export function renderAchievementsScreen(main, isSalah = false) {
                   <div class="badge-card__title">${escapeHtml(b.title)}</div>
                   <div class="badge-card__desc">${escapeHtml(b.desc)}</div>
                   <div class="progress-bar"><div class="progress-bar__fill" style="width:${pct}%"></div></div>
-                  <div style="font-size:0.7rem;color:var(--text-muted)">${b.current.toLocaleString()} / ${b.target.toLocaleString()}</div>
+                  <div style="font-size:0.7rem;color:var(--text-muted)">${b.current.toLocaleString(lang)} / ${b.target.toLocaleString(lang)}</div>
                 </div>`;
             }).join('')}
           </div>

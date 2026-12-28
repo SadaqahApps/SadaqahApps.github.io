@@ -3,6 +3,7 @@
  * SalahAchievementCalculator.kt (46 After-Salah badges), matching all 80 PNGs in assets/badges/.
  */
 import { shiftDateKey, todayDateKey } from './timeSchedule.js';
+import { ui, uiFormat } from './i18n.js';
 
 export function computeDailyStats(streakRecords, dailyProgress) {
   const byDate = new Map();
@@ -152,7 +153,17 @@ export function computeSalahStats(dailyProgress, afterSalahStructure) {
   };
 }
 
-export function buildDailyBadges(stats) {
+function formatLocaleNum(n, lang) {
+  try {
+    return Number(n).toLocaleString(lang || 'en');
+  } catch {
+    return String(n);
+  }
+}
+
+export function buildDailyBadges(stats, lang = 'en') {
+  const tr = (key, fb) => ui(key, lang, fb);
+  const tf = (key, fb, ...args) => uiFormat(key, lang, fb, ...args);
   const mk = (id, title, desc, img, current, target, group, groupTitle) => ({
     id, title, desc,
     icon: `./assets/badges/${img}.png`,
@@ -163,30 +174,66 @@ export function buildDailyBadges(stats) {
     groupTitle,
   });
 
+  const gStarter = tr('ach_sec_daily_starter', 'Starter & Early Steps');
+  const gPerfect = tr('ach_sec_daily_special', 'Special Habits & Challenges');
+  const gStreaks = tr('ach_sec_daily_streaks', 'Daily Consistency Streaks');
+  const gWeeks = tr('ach_sec_daily_weekly', 'Weekly Steadfastness');
+  const gVolume = tr('ach_sec_daily_volume', 'Total Dhikr Count');
+
   return [
-    mk('first_steps', 'First Steps', 'Complete your first dhikr session', 'badge_daily_first_steps', stats.totalSessions, 1, 'milestones', 'Milestones'),
-    mk('early_bird', 'Early Bird', 'Complete Morning Dhikr', 'badge_daily_early_bird', stats.morningTotal, 1, 'milestones', 'Milestones'),
-    mk('evening_calm', 'Evening Calm', 'Complete Evening Dhikr', 'badge_daily_evening_calm', stats.eveningTotal, 1, 'milestones', 'Milestones'),
-    mk('bedtime_peace', 'Bedtime Peace', 'Complete Bedtime Dhikr', 'badge_daily_bedtime_peace', stats.bedtimeTotal, 1, 'milestones', 'Milestones'),
-    mk('comeback', 'Comeback', 'Return after a 3-day break', 'badge_daily_comeback', stats.hasComeback ? 1 : 0, 1, 'milestones', 'Milestones'),
-    mk('perfect_day', 'Perfect Day', 'All 3 sessions in one day', 'badge_daily_perfect_day', stats.perfectDays, 1, 'perfect', 'Perfect Days'),
-    mk('perfect_week', 'Perfect Week', 'All 3 sessions for 7 days straight', 'badge_daily_perfect_week', stats.longestPerfectStreak, 7, 'perfect', 'Perfect Days'),
-    mk('perfect_month', 'Perfect Month', 'All 3 sessions for 30 days straight', 'badge_daily_perfect_month', stats.longestPerfectStreak, 30, 'perfect', 'Perfect Days'),
-    mk('perfect_6m', 'Half-Year Devotion', 'All 3 sessions for 180 days straight', 'badge_daily_perfect_6m', stats.longestPerfectStreak, 180, 'perfect', 'Perfect Days'),
-    mk('perfect_1y', 'Year of Remembrance', 'All 3 sessions for 365 days straight', 'badge_daily_perfect_1y', stats.longestPerfectStreak, 365, 'perfect', 'Perfect Days'),
+    mk('first_steps', tr('ach_first_steps_t', 'First Steps'), tr('ach_first_steps_d', 'Complete your first daily dhikr session.'), 'badge_daily_first_steps', stats.totalSessions, 1, 'milestones', gStarter),
+    mk('early_bird', tr('ach_early_bird_t', 'Early Bird'), tr('ach_early_bird_d', 'Complete Morning Dhikr.'), 'badge_daily_early_bird', stats.morningTotal, 1, 'milestones', gStarter),
+    mk('evening_calm', tr('ach_evening_calm_t', 'Evening Calm'), tr('ach_evening_calm_d', 'Complete Evening Dhikr.'), 'badge_daily_evening_calm', stats.eveningTotal, 1, 'milestones', gStarter),
+    mk('bedtime_peace', tr('ach_bedtime_peace_t', 'Bedtime Peace'), tr('ach_bedtime_peace_d', 'Complete Bedtime Dhikr.'), 'badge_daily_bedtime_peace', stats.bedtimeTotal, 1, 'milestones', gStarter),
+    mk('comeback', tr('ach_comeback_t', 'Comeback'), tr('ach_comeback_d', 'Return and complete a session after a break.'), 'badge_daily_comeback', stats.hasComeback ? 1 : 0, 1, 'milestones', gStarter),
+    mk('perfect_day', tr('ach_perfect_day_t', 'Perfect Day'), tr('ach_d_perfect_1', 'Morning, Evening & Bedtime completed in 1 day.'), 'badge_daily_perfect_day', stats.perfectDays, 1, 'perfect', gPerfect),
+    mk('perfect_week', tr('ach_perfect_week_t', 'Perfect Week'), tr('ach_perfect_week_d', 'Complete all 3 sessions for 7 consecutive days.'), 'badge_daily_perfect_week', stats.longestPerfectStreak, 7, 'perfect', gPerfect),
+    mk('perfect_month', tr('ach_perfect_month_t', 'Perfect Month'), tr('ach_perfect_month_d', 'Complete all 3 sessions for 30 consecutive days.'), 'badge_daily_perfect_month', stats.longestPerfectStreak, 30, 'perfect', gPerfect),
+    mk('perfect_6m', tr('ach_perfect_6m_t', '6 Months Perfect'), tf('ach_d_perfect_fmt', 'Morning, Evening & Bedtime daily for {0} days.', 180), 'badge_daily_perfect_6m', stats.longestPerfectStreak, 180, 'perfect', gPerfect),
+    mk('perfect_1y', tr('ach_perfect_1y_t', '1 Year Master'), tf('ach_d_perfect_fmt', 'Morning, Evening & Bedtime daily for {0} days.', 365), 'badge_daily_perfect_1y', stats.longestPerfectStreak, 365, 'perfect', gPerfect),
     ...[1, 3, 7, 14, 30, 60, 90, 180, 365].map((d) =>
-      mk(`d_streak_${d}`, `${d}-Day Streak`, `Maintain a ${d}-day daily streak`, `badge_daily_streak_${d}d`, stats.longestStreak, d, 'streaks', 'Streak Milestones')
+      mk(
+        `d_streak_${d}`,
+        d === 1 ? tr('ach_unit_day_one', '1 Day') : tf('ach_unit_days_fmt', '{0} Days', d),
+        d === 1 ? tr('ach_d_daily_streak_1', 'Maintain a daily dhikr streak for 1 day.') : tf('ach_d_daily_streak_fmt', 'Maintain a daily dhikr streak for {0} consecutive days.', d),
+        `badge_daily_streak_${d}d`,
+        stats.longestStreak,
+        d,
+        'streaks',
+        gStreaks
+      )
     ),
     ...[1, 2, 4, 12, 26, 38, 52].map((w) =>
-      mk(`d_week_${w}`, `${w} ${w === 1 ? 'Week' : 'Weeks'}`, `Complete ${w} weeks of consistency`, `badge_daily_week_${w}`, stats.completedWeeks, w, 'weeks', 'Consistency Weeks')
+      mk(
+        `d_week_${w}`,
+        w === 1 ? tr('ach_unit_week_one', '1 Week') : tf('ach_unit_weeks_fmt', '{0} Weeks', w),
+        w === 1 ? tr('ach_d_daily_week_1', 'Complete at least one daily dhikr session for 1 week.') : tf('ach_d_daily_week_fmt', 'Stay consistent with daily dhikr for {0} consecutive weeks.', w),
+        `badge_daily_week_${w}`,
+        stats.completedWeeks,
+        w,
+        'weeks',
+        gWeeks
+      )
     ),
-    ...[33, 100, 500, 1000, 5000, 10000, 50000, 100000].map((n) =>
-      mk(`d_vol_${n}`, `${n.toLocaleString()} Dhikrs`, `Complete ${n.toLocaleString()} daily dhikrs`, `badge_daily_dhikrs_${n}`, stats.totalDhikrs, n, 'volume', 'Total Dhikr Volume')
-    ),
+    ...[33, 100, 500, 1000, 5000, 10000, 50000, 100000].map((n) => {
+      const nFmt = formatLocaleNum(n, lang);
+      return mk(
+        `d_vol_${n}`,
+        tf('ach_unit_dhikrs_fmt', '{0} Dhikrs', nFmt),
+        tf('ach_d_daily_vol_fmt', 'Complete {0} Morning, Evening, or Bedtime dhikr entries.', nFmt),
+        `badge_daily_dhikrs_${n}`,
+        stats.totalDhikrs,
+        n,
+        'volume',
+        gVolume
+      );
+    }),
   ];
 }
 
-export function buildSalahBadges(stats) {
+export function buildSalahBadges(stats, lang = 'en') {
+  const tr = (key, fb) => ui(key, lang, fb);
+  const tf = (key, fb, ...args) => uiFormat(key, lang, fb, ...args);
   const mk = (id, title, desc, img, current, target, group, groupTitle) => ({
     id, title, desc,
     icon: `./assets/badges/${img}.png`,
@@ -197,25 +244,87 @@ export function buildSalahBadges(stats) {
     groupTitle,
   });
 
+  const gStreaks = tr('ach_sec_salah_streaks', 'Streak Progression');
+  const gAll5 = tr('ach_sec_salah_full_mastery', 'Daily Full Mastery');
+  const gHabit = tr('ach_sec_salah_individual', 'Individual Prayer Habit');
+  const gFridays = tr('ach_sec_salah_friday', 'Friday Blessings');
+  const gWeeks = tr('ach_sec_salah_weekly', 'Weekly Consistency');
+  const gVolume = tr('ach_sec_salah_volume', 'Total Dhikr Volume');
+
   return [
     ...[1, 3, 7, 14, 30, 60, 90, 180, 365].map((d) =>
-      mk(`s_streak_${d}`, `${d}-Day Salah Streak`, `After-Salah dhikr for ${d} days`, `badge_salah_streak_${d}d`, stats.longestStreak, d, 's_streaks', 'Salah Streak Milestones')
+      mk(
+        `s_streak_${d}`,
+        d === 1 ? tr('ach_unit_day_one', '1 Day') : tf('ach_unit_days_fmt', '{0} Days', d),
+        d === 1 ? tr('ach_d_salah_streak_1', 'Maintain an After Salah dhikr streak for 1 day.') : tf('ach_d_salah_streak_fmt', 'Maintain an After Salah dhikr streak for {0} consecutive days.', d),
+        `badge_salah_streak_${d}d`,
+        stats.longestStreak,
+        d,
+        's_streaks',
+        gStreaks
+      )
     ),
     ...[1, 3, 7, 14, 30, 90, 180, 365].map((d) =>
-      mk(`s_all5_${d}`, `All 5 (${d}d)`, `All 5 prayers in one day (${d} days)`, `badge_salah_all5_${d}d`, stats.longestAll5, d, 's_all5', 'All 5 Prayers Days')
+      mk(
+        `s_all5_${d}`,
+        tf('ach_salah_all5_title_fmt', 'All 5 ({0}d)', d),
+        d === 1 ? tr('ach_d_salah_all5_1', 'Complete After Salah dhikr for all 5 prayers in one day.') : tf('ach_d_salah_all5_fmt', "Complete all 5 prayers' After Salah dhikr for {0} consecutive days.", d),
+        `badge_salah_all5_${d}d`,
+        stats.longestAll5,
+        d,
+        's_all5',
+        gAll5
+      )
     ),
     ...[1, 3, 7, 14, 30, 90, 180, 365].map((d) =>
-      mk(`s_ind_${d}`, `Prayer Habit (${d})`, `Complete one prayer slot ${d} times`, `badge_salah_ind_${d}`, stats.maxIndividualPrayerDays, d, 's_habit', 'Single Prayer Habit')
+      mk(
+        `s_ind_${d}`,
+        tf('ach_salah_habit_title_fmt', 'Prayer Habit ({0})', d),
+        d === 1 ? tr('ach_d_salah_ind_1', "Complete the same prayer's After Salah dhikr 1 time (e.g., Fajr / Dawn).") : tf('ach_d_salah_ind_fmt', "Complete the same prayer's After Salah dhikr {0} times (e.g., Fajr / Dawn).", d),
+        `badge_salah_ind_${d}`,
+        stats.maxIndividualPrayerDays,
+        d,
+        's_habit',
+        gHabit
+      )
     ),
     ...[1, 3, 4, 12, 26, 52].map((w) =>
-      mk(`s_fri_${w}`, `${w} Fridays`, `After-Salah dhikr on ${w} Fridays`, `badge_salah_fri_${w}`, stats.fridayDays, w, 's_fridays', 'Blessed Fridays')
+      mk(
+        `s_fri_${w}`,
+        w === 1 ? tr('ach_unit_friday_one', '1 Friday') : tf('ach_unit_fridays_fmt', '{0} Fridays', w),
+        w === 1 ? tr('ach_d_salah_fri_1', "Complete After Salah dhikr on 1 Friday (Jumu'ah).") : tf('ach_d_salah_fri_fmt', "Complete After Salah dhikr on {0} Fridays (Jumu'ah).", w),
+        `badge_salah_fri_${w}`,
+        stats.fridayDays,
+        w,
+        's_fridays',
+        gFridays
+      )
     ),
     ...[1, 2, 4, 12, 26, 38, 52].map((w) =>
-      mk(`s_week_${w}`, `${w} Salah ${w === 1 ? 'Week' : 'Weeks'}`, `${w} weeks of After-Salah dhikr`, `badge_salah_week_${w}`, stats.completedWeeks, w, 's_weeks', 'Consistency Weeks')
+      mk(
+        `s_week_${w}`,
+        w === 1 ? tr('ach_unit_week_one', '1 Week') : tf('ach_unit_weeks_fmt', '{0} Weeks', w),
+        w === 1 ? tr('ach_d_salah_week_1', 'Complete After Salah dhikr in 1 week.') : tf('ach_d_salah_week_fmt', 'Complete After Salah dhikr for {0} consecutive weeks.', w),
+        `badge_salah_week_${w}`,
+        stats.completedWeeks,
+        w,
+        's_weeks',
+        gWeeks
+      )
     ),
-    ...[33, 100, 500, 1000, 5000, 10000, 50000, 100000].map((n) =>
-      mk(`s_vol_${n}`, `${n.toLocaleString()} Salah Dhikrs`, `Complete ${n.toLocaleString()} After-Salah dhikrs`, `badge_salah_dhikrs_${n}`, stats.totalSalahDhikrs, n, 's_volume', 'Total Volume')
-    ),
+    ...[33, 100, 500, 1000, 5000, 10000, 50000, 100000].map((n) => {
+      const nFmt = formatLocaleNum(n, lang);
+      return mk(
+        `s_vol_${n}`,
+        tf('ach_unit_dhikrs_fmt', '{0} Dhikrs', nFmt),
+        tf('ach_d_salah_vol_fmt', 'Complete {0} After Salah dhikr entries across Fajr–Isha.', nFmt),
+        `badge_salah_dhikrs_${n}`,
+        stats.totalSalahDhikrs,
+        n,
+        's_volume',
+        gVolume
+      );
+    }),
   ];
 }
 
@@ -226,7 +335,7 @@ export function groupBadgesByCategory(badges) {
     const key = badge.group || 'other';
     let entry = byKey.get(key);
     if (!entry) {
-      entry = { key, title: badge.groupTitle || 'Badges', badges: [] };
+      entry = { key, title: badge.groupTitle || '', badges: [] };
       byKey.set(key, entry);
       groups.push(entry);
     }

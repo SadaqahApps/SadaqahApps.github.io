@@ -4,6 +4,8 @@
  * return Access-Control-Allow-Origin: *, enabling genuine browser offline caching.
  * Reciter: Muhammad Jumah (reciter-0001), Licence: CC BY 4.0.
  */
+import { ui } from '../core/i18n.js';
+
 const API_BASE = 'https://api.opendua.org/v2';
 const AUDIO_CACHE_NAME = 'daily-dhikr-audio-v1';
 const API_CACHE_NAME = 'daily-dhikr-opendua-api-v1';
@@ -65,7 +67,7 @@ export async function fetchOpenDuaAudioInfo(ref) {
 
   if (!json) {
     const res = await fetch(apiUrl);
-    if (!res.ok) throw new Error('Audio metadata unavailable.');
+    if (!res.ok) throw new Error(ui('audio_err_failed', document.documentElement.lang || 'en', 'Audio playback failed.'));
     const clone = res.clone();
     json = await res.json();
     try {
@@ -94,14 +96,15 @@ export async function isAudioCached(audioUrl) {
 }
 
 export async function cacheAudioForOffline(ref) {
+  const lang = document.documentElement.lang || 'en';
   const info = await fetchOpenDuaAudioInfo(ref);
-  if (!info?.url) throw new Error('No Muhammad Jumah recording available.');
-  if (!('caches' in window)) throw new Error('Offline audio cache not supported in this browser.');
+  if (!info?.url) throw new Error(ui('audio_err_no_recording', lang, 'No Muhammad Jumah recording is available for this dhikr.'));
+  if (!('caches' in window)) throw new Error(ui('msg_audio_dl_err', lang, 'Could not download audio.'));
   const cache = await caches.open(AUDIO_CACHE_NAME);
   const existing = await cache.match(info.url);
   if (existing) return info;
   const res = await fetch(info.url);
-  if (!res.ok) throw new Error('Download failed.');
+  if (!res.ok) throw new Error(ui('msg_audio_dl_err', lang, 'Could not download audio.'));
   await cache.put(info.url, res);
   return info;
 }

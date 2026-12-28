@@ -2,7 +2,7 @@
  * Daily Dhikr Web App — main bootstrap entrypoint.
  * Zero frameworks, zero build step, strictly scoped to /daily-dhikr-web/.
  */
-import { initStore, subscribe, tickClock, state } from './state/store.js';
+import { initStore, subscribe, tickClock, state, t } from './state/store.js';
 import { initRouter, onRouteChange, parseHash } from './router.js';
 import { updateAtmosphericBg } from './components/atmosphericBg.js';
 import { mountAudioOverlay } from './components/audioOverlay.js';
@@ -108,8 +108,8 @@ function showUpdateBanner(worker) {
   if (!root) return;
   root.innerHTML = `
     <div class="glass-card row row--between" style="padding:0.7rem 0.95rem;border-color:var(--gold);gap:0.65rem">
-      <span style="font-size:0.84rem;font-weight:600">A new version of Daily Dhikr Web is ready.</span>
-      <button type="button" class="btn btn--sm btn--primary" id="sw-update-btn">Update</button>
+      <span style="font-size:0.84rem;font-weight:600">${t('web_update_ready', 'A new version of Daily Dhikr Web is ready.')}</span>
+      <button type="button" class="btn btn--sm btn--primary" id="sw-update-btn">${t('update_btn', 'Update')}</button>
     </div>`;
   root.querySelector('#sw-update-btn')?.addEventListener('click', () => {
     worker.postMessage({ type: 'SKIP_WAITING' });
@@ -152,9 +152,9 @@ async function boot() {
   if (mainEl) {
     mainEl.innerHTML = `
       <div class="empty-state" style="min-height:60vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0.75rem">
-        <img src="./assets/icons/ic_launcher_round.png" alt="Daily Dhikr" style="width:68px;height:68px;border-radius:18px" />
-        <div style="font-weight:700;font-size:1.1rem">Daily Dhikr</div>
-        <div style="font-size:0.86rem;opacity:0.75">Loading remembrance library…</div>
+        <img src="./assets/icons/ic_launcher_round.png" alt="${t('app_name', 'Daily Dhikr')}" style="width:68px;height:68px;border-radius:18px" />
+        <div style="font-weight:700;font-size:1.1rem">${t('app_name', 'Daily Dhikr')}</div>
+        <div style="font-size:0.86rem;opacity:0.75">${t('loading_library', 'Loading remembrance library…')}</div>
       </div>`;
   }
 
@@ -164,9 +164,9 @@ async function boot() {
     if (mainEl) {
       mainEl.innerHTML = `
         <div class="glass-card empty-state" style="margin-top:18vh">
-          <h1 style="margin:0 0 0.5rem;font-size:1.25rem">Could not load Daily Dhikr</h1>
+          <h1 style="margin:0 0 0.5rem;font-size:1.25rem">${t('could_not_load_app', 'Could not load Daily Dhikr')}</h1>
           <p style="margin:0 0 1rem;font-size:0.88rem;color:var(--text-secondary)">${String(err?.message || err)}</p>
-          <button type="button" class="btn btn--primary" onclick="location.reload()">Retry</button>
+          <button type="button" class="btn btn--primary" onclick="location.reload()">${t('retry_btn', 'Retry')}</button>
         </div>`;
     }
     return;

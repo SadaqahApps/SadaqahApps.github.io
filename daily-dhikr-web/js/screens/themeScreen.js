@@ -47,41 +47,42 @@ export function renderThemeScreen(main) {
     <header class="top-bar">
       <button type="button" class="icon-btn" data-back aria-label="${escapeHtml(t('back', 'Back'))}">${ICONS.back()}</button>
       <div class="top-bar__title-wrap">
-        <h1 class="top-bar__title">${escapeHtml(t('theme', 'Theme & Colors'))}</h1>
-        <p class="top-bar__subtitle">${isDay ? 'Day palette active' : 'Night palette active'}</p>
+        <h1 class="top-bar__title">${escapeHtml(t('theme_heading', 'Theme'))}</h1>
+        <p class="top-bar__subtitle">${escapeHtml(isDay ? t('day_palette_active', 'Day palette active') : t('night_palette_active', 'Night palette active'))}</p>
       </div>
     </header>
 
     <div class="stack" style="gap:0.95rem">
       <section class="glass-card">
-        <div class="section-label">${escapeHtml(t('appearance_mode', 'Background theme'))}</div>
+        <div class="section-label">${escapeHtml(t('bg_theme_title', 'Background theme'))}</div>
         <div class="grid-3" style="gap:0.45rem">
           ${[
-            { key: 'auto', label: 'Auto (Time)' },
-            { key: 'day', label: 'Day' },
-            { key: 'night', label: 'Night' },
+            { key: 'auto', label: t('mode_auto', 'Auto (Time)') },
+            { key: 'day', label: t('mode_day', 'Day') },
+            { key: 'night', label: t('mode_night', 'Night') },
           ].map((m) => `
-            <button type="button" class="btn ${mode === m.key ? 'btn--primary' : ''}" data-mode="${m.key}">${m.label}</button>`).join('')}
+            <button type="button" class="btn ${mode === m.key ? 'btn--primary' : ''}" data-mode="${m.key}">${escapeHtml(m.label)}</button>`).join('')}
         </div>
         <p style="margin:0.55rem 0 0;font-size:0.76rem;color:var(--text-secondary)">
-          Auto switches gently between Day (Morning) and Night (Evening &amp; Bedtime) artwork.
+          ${escapeHtml(t('auto_switch_desc', 'Auto switches gently between Day (Morning) and Night (Evening & Bedtime) artwork.'))}
         </p>
       </section>
 
       <section class="glass-card">
-        <div class="section-label">${escapeHtml(t('color_themes', 'Theme'))}</div>
+        <div class="section-label">${escapeHtml(t('theme_section_title', 'Theme & Colors'))}</div>
         <p style="margin:-0.15rem 0 0.7rem;font-size:0.82rem;color:var(--text-secondary)">
-          Choose a theme that matches your preference.
+          ${escapeHtml(t('theme_sub', 'Choose a theme that matches your preference.'))}
         </p>
         <div class="theme-presets-grid">
           ${themeKeys.map((key) => {
             const dayPreset = dayBucket[key] || {};
             const nightPreset = nightBucket[key] || {};
             const isActive = activeTheme === key;
+            const themeLabel = t(`theme_${key}`, THEME_LABELS[key]);
             return `
               <button type="button" class="theme-preset-card ${isActive ? 'is-active' : ''}" data-theme="${key}" aria-pressed="${isActive ? 'true' : 'false'}">
                 ${renderPresetThumb(key, dayPreset, nightPreset, isActive)}
-                <span class="theme-preset-label">${escapeHtml(THEME_LABELS[key])}</span>
+                <span class="theme-preset-label">${escapeHtml(themeLabel)}</span>
               </button>`;
           }).join('')}
         </div>
@@ -91,9 +92,9 @@ export function renderThemeScreen(main) {
         <span class="row" style="gap:0.65rem;min-width:0">
           <span class="compact-menu-btn__icon">${ICONS.sparkles()}</span>
           <span style="text-align:start;min-width:0">
-            <div style="font-weight:700;font-size:0.92rem;color:var(--header-color)">Custom Theme &amp; Fonts</div>
+            <div style="font-weight:700;font-size:0.92rem;color:var(--header-color)">${escapeHtml(t('custom_theme_row_title', 'Custom Colors & Backgrounds'))}</div>
             <div style="font-size:0.74rem;color:var(--text-secondary)">
-              ${activeTheme === 'custom' ? 'Active · Backgrounds, colors &amp; fonts' : 'Upload photos, colors, opacity &amp; fonts'}
+              ${escapeHtml(activeTheme === 'custom' ? t('custom_theme_active_sub', 'Active · Backgrounds, colors & fonts') : t('custom_theme_row_sub', 'Upload photos, container colors, opacity & fonts'))}
             </div>
           </span>
         </span>

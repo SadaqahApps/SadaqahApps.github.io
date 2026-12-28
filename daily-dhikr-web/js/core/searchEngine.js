@@ -49,28 +49,33 @@ function getAllSearchableTexts(item, activeLang, categoryTitleMap) {
   const arabic = item.arabic || '';
   const catLabel = categoryTitleMap[item.hisnulCategoryId || item.category] || item.category || '';
 
-  for (const [, pack] of packs.entries()) {
-    if (pack.titles) {
-      const t = pack.titles[item.id] || pack.titles[cKey];
-      if (t) titleParts.push(t);
-    }
-    if (pack.translations) {
-      const tr = pack.translations[item.id] || pack.translations[cKey];
-      if (tr) bodyParts.push(tr);
-    }
-    if (pack.benefits) {
-      const b = pack.benefits[item.id];
-      if (b) bodyParts.push(b);
+  if (!item.isCustom) {
+    for (const [, pack] of packs.entries()) {
+      if (pack.titles) {
+        const t = pack.titles[item.id] || pack.titles[cKey];
+        if (t) titleParts.push(t);
+      }
+      if (pack.translations) {
+        const tr = pack.translations[item.id] || pack.translations[cKey];
+        if (tr) bodyParts.push(tr);
+      }
+      if (pack.benefits) {
+        const b = pack.benefits[item.id] || pack.benefits[cKey];
+        if (b) bodyParts.push(b);
+      }
     }
   }
 
-  // Active language prioritized title/translation
-  const activePack = packs.get(activeLang);
-  const displayTitle = (activePack?.titles?.[item.id] || activePack?.titles?.[cKey]) || item.title;
-  const displayBody =
-    activeLang === 'ar'
+  // Active language prioritized title/translation (preserve user custom content verbatim)
+  const activePack = item.isCustom ? null : packs.get(activeLang);
+  const displayTitle = item.isCustom
+    ? (item.title || '')
+    : ((activePack?.titles?.[item.id] || activePack?.titles?.[cKey]) || item.title);
+  const displayBody = item.isCustom
+    ? (item.translation || item.arabic || '')
+    : (activeLang === 'ar'
       ? item.arabic
-      : (activePack?.translations?.[item.id] || activePack?.translations?.[cKey]) || item.translation || '';
+      : (activePack?.translations?.[item.id] || activePack?.translations?.[cKey]) || item.translation || '');
 
   return {
     titleNorm: normalize(titleParts.join(' ')),

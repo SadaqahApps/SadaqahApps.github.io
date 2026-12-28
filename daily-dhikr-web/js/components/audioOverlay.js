@@ -6,7 +6,7 @@ import {
   playerState, subscribePlayer, togglePlayPause, seekTo, setPlaybackRate,
   setOverlayMode, skipPrev, skipNext, setSleepTimer, stop,
 } from '../audio/audioPlayer.js';
-import { state, t, updatePrefs } from '../state/store.js';
+import { state, t, tf, updatePrefs } from '../state/store.js';
 import { localizedTitle } from '../core/i18n.js';
 import { escapeHtml } from './modals.js';
 import { ICONS } from './icons.js';
@@ -34,8 +34,10 @@ export function mountAudioOverlay() {
         ? t('loading_recitation', 'Loading recitation…')
         : `${t('reciter_name', 'Muhammad Jumah')} · ${playerState.currentRepeat + 1}/${playerState.targetRepeat}`;
 
+    const mjInitials = t('reciter_initials', 'MJ');
+
     if (playerState.mode === 'MINIMIZED_AVATAR') {
-      root.innerHTML = `<button type="button" class="audio-avatar" data-mode="MINI_BAR" aria-label="Expand audio player">MJ</button>`;
+      root.innerHTML = `<button type="button" class="audio-avatar" data-mode="MINI_BAR" aria-label="${escapeHtml(t('expand_audio_player', 'Expand audio player'))}">${escapeHtml(mjInitials)}</button>`;
       root.querySelector('[data-mode]')?.addEventListener('click', () => setOverlayMode('MINI_BAR'));
       return;
     }
@@ -43,15 +45,15 @@ export function mountAudioOverlay() {
     if (playerState.mode === 'MINI_BAR') {
       root.innerHTML = `
         <div class="audio-mini">
-          <button type="button" class="icon-btn" style="width:36px;height:36px" data-toggle aria-label="${playerState.playing ? 'Pause' : 'Play'}">
+          <button type="button" class="icon-btn" style="width:36px;height:36px" data-toggle aria-label="${escapeHtml(playerState.playing ? t('pause_btn', 'Pause') : t('play_btn', 'Play'))}">
             ${playerState.playing ? ICONS.pause() : ICONS.play()}
           </button>
           <div class="audio-mini__meta" data-mode="EXPANDED" style="cursor:pointer">
             <div class="audio-mini__title">${escapeHtml(title)}</div>
             <div class="audio-mini__sub">${escapeHtml(sub)}</div>
           </div>
-          <button type="button" class="icon-btn" style="width:34px;height:34px" data-mode="EXPANDED" aria-label="Expand">${ICONS.maximize()}</button>
-          <button type="button" class="icon-btn" style="width:34px;height:34px" data-stop aria-label="Close audio">${ICONS.close()}</button>
+          <button type="button" class="icon-btn" style="width:34px;height:34px" data-mode="EXPANDED" aria-label="${escapeHtml(t('expand_btn', 'Expand'))}">${ICONS.maximize()}</button>
+          <button type="button" class="icon-btn" style="width:34px;height:34px" data-stop aria-label="${escapeHtml(t('close_audio', 'Close audio'))}">${ICONS.close()}</button>
         </div>`;
     } else {
       const rates = [0.75, 1, 1.25, 1.5, 2];
@@ -63,48 +65,48 @@ export function mountAudioOverlay() {
               <div style="font-size:0.74rem;color:rgba(240,232,210,0.78)">${escapeHtml(sub)}</div>
             </div>
             <div class="row" style="gap:0.3rem">
-              <button type="button" class="icon-btn" style="width:34px;height:34px" data-mode="MINI_BAR" aria-label="Minimize">${ICONS.minimize()}</button>
-              <button type="button" class="icon-btn" style="width:34px;height:34px" data-mode="MINIMIZED_AVATAR" aria-label="Float">MJ</button>
-              <button type="button" class="icon-btn" style="width:34px;height:34px" data-stop aria-label="Stop">${ICONS.close()}</button>
+              <button type="button" class="icon-btn" style="width:34px;height:34px" data-mode="MINI_BAR" aria-label="${escapeHtml(t('minimize_btn', 'Minimize'))}">${ICONS.minimize()}</button>
+              <button type="button" class="icon-btn" style="width:34px;height:34px" data-mode="MINIMIZED_AVATAR" aria-label="${escapeHtml(t('float_btn', 'Float'))}">${escapeHtml(mjInitials)}</button>
+              <button type="button" class="icon-btn" style="width:34px;height:34px" data-stop aria-label="${escapeHtml(t('stop_btn', 'Stop'))}">${ICONS.close()}</button>
             </div>
           </div>
           <div>
-            <input type="range" min="0" max="${Math.max(1, Math.floor(playerState.duration))}" value="${Math.floor(playerState.currentTime)}" data-seek aria-label="Seek"/>
+            <input type="range" min="0" max="${Math.max(1, Math.floor(playerState.duration))}" value="${Math.floor(playerState.currentTime)}" data-seek aria-label="${escapeHtml(t('seek_audio', 'Seek'))}"/>
             <div class="row row--between" style="font-size:0.72rem;opacity:0.78">
               <span>${fmtTime(playerState.currentTime)}</span>
               <span>${fmtTime(playerState.duration)}</span>
             </div>
           </div>
           <div class="row" style="justify-content:center;gap:0.9rem">
-            <button type="button" class="icon-btn" data-prev aria-label="Previous">${ICONS.prev()}</button>
-            <button type="button" class="icon-btn" style="width:48px;height:48px;background:var(--accent);color:var(--accent-contrast)" data-toggle aria-label="${playerState.playing ? 'Pause' : 'Play'}">
+            <button type="button" class="icon-btn" data-prev aria-label="${escapeHtml(t('prev_short', 'Prev'))}">${ICONS.prev()}</button>
+            <button type="button" class="icon-btn" style="width:48px;height:48px;background:var(--accent);color:var(--accent-contrast)" data-toggle aria-label="${escapeHtml(playerState.playing ? t('pause_btn', 'Pause') : t('play_btn', 'Play'))}">
               ${playerState.playing ? ICONS.pause() : ICONS.play()}
             </button>
-            <button type="button" class="icon-btn" data-next aria-label="Next">${ICONS.next()}</button>
+            <button type="button" class="icon-btn" data-next aria-label="${escapeHtml(t('next', 'Next'))}">${ICONS.next()}</button>
           </div>
           <div class="row row--between row--wrap" style="font-size:0.78rem">
             <div class="row" style="gap:0.25rem">
               ${rates.map((r) => `<button type="button" class="btn btn--sm ${playerState.playbackRate === r ? 'btn--primary' : ''}" data-rate="${r}">${r}×</button>`).join('')}
             </div>
-            <select class="select" style="width:auto;min-height:34px;padding:0.2rem 0.5rem;font-size:0.76rem" data-sleep aria-label="Sleep timer">
-              <option value="0">${playerState.sleepRemainingSec > 0 ? fmtTime(playerState.sleepRemainingSec) : 'Timer: Off'}</option>
-              <option value="5">5 min</option>
-              <option value="15">15 min</option>
-              <option value="30">30 min</option>
+            <select class="select" style="width:auto;min-height:34px;padding:0.2rem 0.5rem;font-size:0.76rem" data-sleep aria-label="${escapeHtml(t('sleep_timer_label', 'Sleep timer'))}">
+              <option value="0">${escapeHtml(playerState.sleepRemainingSec > 0 ? fmtTime(playerState.sleepRemainingSec) : t('timer_off', 'Timer: Off'))}</option>
+              <option value="5">${escapeHtml(tf('minutes_short_fmt', '{0} min', 5))}</option>
+              <option value="15">${escapeHtml(tf('minutes_short_fmt', '{0} min', 15))}</option>
+              <option value="30">${escapeHtml(tf('minutes_short_fmt', '{0} min', 30))}</option>
             </select>
           </div>
           <div class="row row--wrap" style="font-size:0.78rem">
             <label class="row" style="gap:0.35rem;cursor:pointer">
-              <input type="checkbox" data-repeat ${state.prefs.repeatToFullCount ? 'checked' : ''} style="accent-color:var(--accent)"/>
+              <input type="checkbox" data-repeat ${state.prefs.repeatToFullCount ? 'checked' : ''} />
               <span>${escapeHtml(t('opendua_repeats', 'Repeat to full count'))}</span>
             </label>
             <label class="row" style="gap:0.35rem;cursor:pointer">
-              <input type="checkbox" data-count-streak ${state.prefs.countTowardStreakAudio ? 'checked' : ''} style="accent-color:var(--accent)"/>
-              <span>Count toward progress</span>
+              <input type="checkbox" data-count-streak ${state.prefs.countTowardStreakAudio ? 'checked' : ''} />
+              <span>${escapeHtml(t('count_toward_streak_title', 'Count toward my streak'))}</span>
             </label>
           </div>
           <div style="font-size:0.68rem;opacity:0.72;text-align:center">
-            Recitation by Muhammad Jumah for OpenDua · <a href="https://opendua.org/licence/audio" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">CC BY 4.0</a>
+            ${escapeHtml(t('reciter_name', 'Muhammad Jumah'))} · OpenDua · <a href="https://opendua.org/licence/audio" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">${escapeHtml(t('audio_attr_licence', 'CC BY 4.0'))}</a>
           </div>
         </div>`;
     }

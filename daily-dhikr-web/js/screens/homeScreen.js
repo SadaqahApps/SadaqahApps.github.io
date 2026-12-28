@@ -3,18 +3,18 @@
  * - HomeTopBar: Circular Menu button (opens Settings) + Live date & time pill
  * - HeroNowCard: Active period gradient card with celestial graphic, Hijri date + moon phase, progress ring, and Start/Continue CTA
  * - CompanionDhikrCard rows: Horizontal glass cards for the other two daily periods
- * - YourWeekStreakSection: Flame + Trophy clickable pills + 7-day dot tracker + legend
+ * - YourWeekStreakSection: Flame clickable pill + 7-day dot tracker + legend + single horizontal After Salah / Longest Day Streak / History row
  * - MoreDhikrSection: Single grouped GlassCard with 4 MoreRow entries (After Salah, More Adhkar, Bookmarked dhikrs, Custom & collections)
  */
-import { state, t, getItemsForCategory, getProgress, isStreakIncluded } from '../state/store.js';
+import { state, t, tf, getItemsForCategory, getProgress, isStreakIncluded } from '../state/store.js';
 import { getMoonInfo } from '../core/lunarCalendar.js';
-import { computeDailyStats } from '../core/achievements.js';
+import { computeDailyStats, computeSalahStats } from '../core/achievements.js';
 import { localizedTitle } from '../core/i18n.js';
 import { navigate } from '../router.js';
 import { renderProgressRing } from '../components/progressRing.js';
 import { escapeHtml } from '../components/modals.js';
 import { ICONS } from '../components/icons.js';
-import { renderRealisticSunSvg, renderEveningSunsetSvg, renderRealisticMoonSvg } from '../components/celestialOrbs.js';
+import { renderRealisticSunSvg, renderEveningSunsetSvg, renderRealisticMoonSvg, hydrateMoonCanvases } from '../components/celestialOrbs.js';
 
 let clockTimer = null;
 
@@ -53,7 +53,7 @@ function renderHeroOrb(period, phaseFraction) {
     idPrefix: `heroMoon_${period}`,
     className: 'home-hero__orb',
     period,
-    showStars: true,
+    showStars: false,
   });
 }
 
@@ -143,6 +143,7 @@ export function renderHomeScreen(main) {
   const lang = state.prefs.selectedLanguage;
   const moon = getMoonInfo(state.now, state.prefs.hijriDateCorrectionDays || 0, t);
   const stats = computeDailyStats(state.streakRecords, state.dailyProgressList);
+  const salahStats = computeSalahStats(state.dailyProgressList, state.afterSalahStructure);
   const period = state.period || 'morning';
 
   const meta = {
@@ -182,21 +183,33 @@ export function renderHomeScreen(main) {
   const activeProg = progressMap[period] || progressMap.morning;
   const activeDone = activeProg.total > 0 && activeProg.done >= activeProg.total;
   const ctaLabel = activeDone
-    ? t('completed', 'Completed')
+    ? t('completed_btn', 'Completed')
     : activeProg.done > 0
-      ? t('continue_label', 'Continue')
-      : t('start_now', 'Start');
+      ? t('continue', 'Continue')
+      : t('start', 'Start');
 
   const companionOrder = ['morning', 'evening', 'bedtime'].filter((k) => k !== period);
   const weekDays = getLast7Days();
   const pinnedItem = state.prefs.pinnedHomeDhikrId ? state.dhikrsById.get(state.prefs.pinnedHomeDhikrId) : null;
+
+  const morningShort = t('cat_morning', 'Morning');
+  const eveningShort = t('cat_evening', 'Evening');
+  const bedtimeShort = t('cat_bedtime', 'Bedtime');
+  const afterSalahLabel = t('after_salah_title', 'After salah');
+  const longestDayLabel = t('longest_day_streak', 'Longest Day Streak');
+  const historyLabel = t('history', 'History');
+  const moreDhikrLabel = t('more_dhikr', 'More dhikr');
+  const bookmarksCountSub = state.bookmarks.size === 1
+    ? t('bookmarks_subtitle_one', '1 saved remembrance')
+    : tf('bookmarks_subtitle_many', '{0} saved remembrances', state.bookmarks.size);
+  const collectionsSub = tf('collections_subtitle_fmt', '{0} folders · {1} custom', state.customFolders.length, state.customDhikrs.length);
 
   main.innerHTML = `
     <header class="home-topbar">
       <button type="button" class="icon-btn" data-nav="#/settings" aria-label="${escapeHtml(t('settings', 'Settings'))}" title="${escapeHtml(t('settings', 'Settings'))}">
         ${ICONS.menu()}
       </button>
-      <div class="home-clock-pill" id="home-live-clock" aria-label="Current date and time">
+      <div class="home-clock-pill" id="home-live-clock" aria-label="${escapeHtml(t('current_datetime_label', 'Current date and time'))}">
         ${ICONS.clock()}
         <span>${escapeHtml(formatLiveDateTime(new Date()))}</span>
       </div>
@@ -235,13 +248,13 @@ export function renderHomeScreen(main) {
 
       ${pinnedItem ? `
         <button type="button" class="glass-card glass-card--interactive" data-nav="${pinnedItem.hisnulCategoryId ? `#/reader/hisnul?hisnul=${encodeURIComponent(pinnedItem.hisnulCategoryId)}&dhikr=${encodeURIComponent(pinnedItem.id)}` : `#/reader/${pinnedItem.category}?dhikr=${encodeURIComponent(pinnedItem.id)}`}">
-          <div class="section-label">Daily Pin</div>
+          <div class="section-label">${escapeHtml(t('daily_pin_label', 'Daily Pin'))}</div>
           <div style="font-weight:700;margin-bottom:0.25rem;color:var(--header-color)">${escapeHtml(localizedTitle(pinnedItem, lang))}</div>
           <div class="arabic-text" style="font-size:20px;line-height:1.7">${escapeHtml(pinnedItem.arabic.slice(0, 120))}${pinnedItem.arabic.length > 120 ? '…' : ''}</div>
         </button>` : ''}
 
       <!-- CompanionDhikrCard rows (matching Android vertical stacked glass cards) -->
-      <section class="stack" style="gap:0.65rem" aria-label="Other daily sessions">
+      <section class="stack" style="gap:0.65rem" aria-label="${escapeHtml(t('other_daily_sessions', 'Other daily sessions'))}">
         ${companionOrder.map((key) => {
           const m = meta[key];
           const p = progressMap[key];
@@ -268,52 +281,57 @@ export function renderHomeScreen(main) {
       </section>
 
       <!-- YourWeekStreakSection -->
-      <section aria-label="Your week streak">
+      <section aria-label="${escapeHtml(t('your_week_streak', 'Your week streak'))}">
         <div class="streak-section-head">
           <h2 class="home-section-heading" style="margin:0">${escapeHtml(t('your_week', 'Your week'))}</h2>
           <div class="streak-pills">
-            <button type="button" class="streak-pill" data-nav="#/history" aria-label="${escapeHtml(t('streak_history', 'Streak history'))}">
+            <button type="button" class="streak-pill" data-nav="#/history" aria-label="${escapeHtml(t('streak_history_title', 'Streak History'))}">
               <span style="color:var(--streak-morning);display:inline-flex">${ICONS.flame()}</span>
               <span>${stats.currentStreak}d</span>
-            </button>
-            <button type="button" class="streak-pill" data-nav="#/achievements" aria-label="${escapeHtml(t('achievements', 'Achievements'))}">
-              <span style="color:var(--streak-evening);display:inline-flex">${ICONS.trophy()}</span>
+              <span style="color:var(--accent);display:inline-flex;margin-inline-start:0.25rem">${ICONS.trophy()}</span>
               <span>${stats.longestStreak}d</span>
             </button>
           </div>
         </div>
 
-        <button type="button" class="glass-card glass-card--interactive" style="padding:0.9rem 1rem" data-nav="#/history">
-          <div class="week-card" style="padding:0">
-            <div class="week-days">
-              ${weekDays.map((d) => `
-                <div class="week-day ${d.isToday ? 'is-today' : ''}">
-                  <span class="week-day__label">${escapeHtml(d.label)}</span>
-                  <div class="week-dots">
-                    <span class="streak-dot ${d.morning ? 'is-morning' : ''}" title="Morning"></span>
-                    <span class="streak-dot ${d.evening ? 'is-evening' : ''}" title="Evening"></span>
-                    <span class="streak-dot ${d.bedtime ? 'is-bedtime' : ''}" title="Before bed"></span>
-                  </div>
-                </div>`).join('')}
+        <div class="glass-card week-streak-card">
+          <button type="button" class="week-card-trigger" data-nav="#/history" aria-label="${escapeHtml(t('streak_history_title', 'Streak History'))}">
+            <div class="week-card" style="padding:0">
+              <div class="week-days">
+                ${weekDays.map((d) => `
+                  <div class="week-day ${d.isToday ? 'is-today' : ''}">
+                    <span class="week-day__label">${escapeHtml(d.label)}</span>
+                    <div class="week-dots">
+                      <span class="streak-dot ${d.morning ? 'is-morning' : ''}" title="${escapeHtml(morningShort)}"></span>
+                      <span class="streak-dot ${d.evening ? 'is-evening' : ''}" title="${escapeHtml(eveningShort)}"></span>
+                      <span class="streak-dot ${d.bedtime ? 'is-bedtime' : ''}" title="${escapeHtml(bedtimeShort)}"></span>
+                    </div>
+                  </div>`).join('')}
+              </div>
+              <span class="companion-card__chev">${ICONS.chevronRight()}</span>
             </div>
-            <span class="companion-card__chev">${ICONS.chevronRight()}</span>
+          </button>
+          <div class="week-legend" style="display:flex;align-items:center;justify-content:space-between">
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem">
+              <span class="legend-item"><span class="streak-dot is-morning"></span><span>${escapeHtml(morningShort)}</span></span>
+              <span class="legend-item"><span class="streak-dot is-evening"></span><span>${escapeHtml(eveningShort)}</span></span>
+              <span class="legend-item"><span class="streak-dot is-bedtime"></span><span>${escapeHtml(bedtimeShort)}</span></span>
+            </div>
+            <button type="button" class="btn btn--ghost" data-nav="#/history" style="font-size:0.76rem;padding:0.2rem 0.5rem;color:var(--accent)">
+              <span>${escapeHtml(historyLabel)}</span>${ICONS.chevronRight()}
+            </button>
           </div>
-          <div class="week-legend">
-            <span class="legend-item"><span class="streak-dot is-morning"></span><span>${escapeHtml(t('morning_short', 'Morning'))}</span></span>
-            <span class="legend-item"><span class="streak-dot is-evening"></span><span>${escapeHtml(t('evening_short', 'Evening'))}</span></span>
-            <span class="legend-item"><span class="streak-dot is-bedtime"></span><span>${escapeHtml(t('bedtime_short', 'Bedtime'))}</span></span>
-          </div>
-        </button>
+        </div>
       </section>
 
       <!-- MoreDhikrSection (grouped GlassCard list matching MoreRow in HomeScreen.kt) -->
-      <section aria-label="More dhikr">
-        <h2 class="home-section-heading">${escapeHtml(t('more_dhikr', 'More dhikr'))}</h2>
+      <section aria-label="${escapeHtml(moreDhikrLabel)}">
+        <h2 class="home-section-heading">${escapeHtml(moreDhikrLabel)}</h2>
         <div class="glass-card menu-group-card">
           <button type="button" class="menu-row" data-nav="#/reader/after_salah">
             <span class="menu-row__icon">${ICONS.hands()}</span>
             <span class="menu-row__body">
-              <div class="menu-row__title">${escapeHtml(t('after_salah_title', 'After salah'))}</div>
+              <div class="menu-row__title">${escapeHtml(afterSalahLabel)}</div>
               <div class="menu-row__sub">${escapeHtml(t('after_salah_subtitle', 'After every obligatory prayer'))}</div>
             </span>
             <span class="menu-row__chev">${ICONS.chevronRight()}</span>
@@ -332,7 +350,7 @@ export function renderHomeScreen(main) {
             <span class="menu-row__icon" style="color:var(--accent)">${ICONS.bookmark(true)}</span>
             <span class="menu-row__body">
               <div class="menu-row__title">${escapeHtml(t('bookmarks_title', 'Bookmarked dhikrs'))}</div>
-              <div class="menu-row__sub">${state.bookmarks.size === 1 ? '1 saved remembrance' : `${state.bookmarks.size} saved remembrances`}</div>
+              <div class="menu-row__sub">${escapeHtml(bookmarksCountSub)}</div>
             </span>
             <span class="menu-row__chev">${ICONS.chevronRight()}</span>
           </button>
@@ -340,8 +358,8 @@ export function renderHomeScreen(main) {
           <button type="button" class="menu-row" data-nav="#/collections">
             <span class="menu-row__icon" style="color:var(--streak-bedtime)">${ICONS.folderPlus()}</span>
             <span class="menu-row__body">
-              <div class="menu-row__title">${escapeHtml(t('collections_title', 'Custom & collections'))}</div>
-              <div class="menu-row__sub">${state.customFolders.length} folders · ${state.customDhikrs.length} custom</div>
+              <div class="menu-row__title">${escapeHtml(t('collections_screen_title', 'Custom & collections'))}</div>
+              <div class="menu-row__sub">${escapeHtml(collectionsSub)}</div>
             </span>
             <span class="menu-row__chev">${ICONS.chevronRight()}</span>
           </button>
@@ -349,11 +367,13 @@ export function renderHomeScreen(main) {
       </section>
 
       <div style="text-align:center;font-size:0.78rem;color:var(--text-muted);padding:0.25rem 0 0.5rem">
-        <a href="../" style="text-decoration:underline">← Back to Sadaqah Apps</a>
-        · <a href="#/about" style="text-decoration:underline">About</a>
-        · <a href="#/license" style="text-decoration:underline">ISL-C 1.2</a>
+        <a href="../" style="text-decoration:underline">← ${escapeHtml(t('back_to_sadaqah_apps', 'Back to Sadaqah Apps'))}</a>
+        · <a href="#/about" style="text-decoration:underline">${escapeHtml(t('about', 'About'))}</a>
+        · <a href="#/license" style="text-decoration:underline">${escapeHtml(t('license_short', 'ISL-C 1.2'))}</a>
       </div>
     </div>`;
+
+  hydrateMoonCanvases(main);
 
   main.querySelectorAll('[data-nav]').forEach((el) => {
     el.addEventListener('click', () => navigate(el.dataset.nav));

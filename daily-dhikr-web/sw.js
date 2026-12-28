@@ -2,7 +2,7 @@
  * Daily Dhikr Web App Service Worker.
  * Strictly scoped to /daily-dhikr-web/ — never intercepts requests for the parent Sadaqah Apps website.
  */
-const APP_CACHE = 'daily-dhikr-shell-v18';
+const APP_CACHE = 'daily-dhikr-shell-v25';
 const AUDIO_CACHE = 'daily-dhikr-audio-v1';
 const API_CACHE = 'daily-dhikr-opendua-api-v1';
 
@@ -73,6 +73,13 @@ const APP_SHELL = [
   './assets/bg/Evening-web.jpeg',
   './assets/icons/ic_launcher.png',
   './assets/icons/ic_launcher_round.png',
+  './assets/icons/ic_hisnul_plaque_day.png',
+  './assets/icons/ic_hisnul_plaque_day_tall.png',
+  './assets/icons/ic_hisnul_plaque_night.png',
+  './assets/icons/ic_hisnul_plaque_night_tall.png',
+  './assets/celestial/sun-realistic.webp',
+  './assets/celestial/sunset-realistic.webp',
+  './assets/celestial/moon-texture.webp',
 ];
 
 self.addEventListener('install', (event) => {

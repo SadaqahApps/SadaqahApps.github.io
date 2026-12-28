@@ -10,7 +10,7 @@
  * - Edit & Delete buttons for custom dhikrs + Add Custom Dhikr on Custom tab
  */
 import {
-  state, t, getItemsForCategory, getOrderKey, isDisabled, isOneTap,
+  state, t, tf, getItemsForCategory, getOrderKey, isDisabled, isOneTap,
   updatePrefs, deleteCustomDhikr, showToast,
 } from '../state/store.js';
 import { localizedTitle } from '../core/i18n.js';
@@ -28,11 +28,11 @@ export function renderManageDhikrScreen(main, route) {
   let activePrayer = route.prayer || state.activePrayer || 'dhuhr';
 
   const tabs = [
-    { id: 'morning', label: t('morning_short', 'Morning'), icon: ICONS.sun() },
-    { id: 'evening', label: t('evening_short', 'Evening'), icon: ICONS.moon() },
-    { id: 'bedtime', label: t('bedtime_short', 'Before bed'), icon: ICONS.sparkles() },
-    { id: 'after_salah', label: t('after_salah_short', 'After salah'), icon: ICONS.hands() },
-    { id: 'custom', label: t('custom_tab', 'Custom'), icon: ICONS.heart() },
+    { id: 'morning', label: t('cat_morning', 'Morning'), icon: ICONS.sun() },
+    { id: 'evening', label: t('cat_evening', 'Evening'), icon: ICONS.moon() },
+    { id: 'bedtime', label: t('cat_bedtime', 'Bedtime'), icon: ICONS.sparkles() },
+    { id: 'after_salah', label: t('cat_after_salah', 'After salah'), icon: ICONS.hands() },
+    { id: 'custom', label: t('cat_custom', 'Custom'), icon: ICONS.heart() },
   ];
 
   const draw = () => {
@@ -43,15 +43,16 @@ export function renderManageDhikrScreen(main, route) {
     });
     const tahlilTarget = Number(state.prefs.morningTahlilTargetCount) === 100 ? 100 : 10;
     const oneTapInCatCount = items.filter((it) => isOneTap(it.id)).length;
+    const resetOrderLabel = t('reset_order', 'Reset Order');
 
     main.innerHTML = `
       <header class="top-bar">
         <button type="button" class="icon-btn" data-back aria-label="${escapeHtml(t('back', 'Back'))}">${ICONS.back()}</button>
         <div class="top-bar__title-wrap">
           <h1 class="top-bar__title">${escapeHtml(t('manage_daily_title', 'Manage Daily Dhikr Lists'))}</h1>
-          <p class="top-bar__subtitle">${escapeHtml(t('manage_dhikr_subtitle', 'Reorder, toggle items & customize'))}</p>
+          <p class="top-bar__subtitle">${escapeHtml(t('manage_dhikr_subtitle', 'Reorder, hide, or customize your daily dhikr'))}</p>
         </div>
-        <button type="button" class="icon-btn" id="btn-reset-order" title="Reset Order" aria-label="Reset Order">${ICONS.reset()}</button>
+        <button type="button" class="icon-btn" id="btn-reset-order" title="${escapeHtml(resetOrderLabel)}" aria-label="${escapeHtml(resetOrderLabel)}">${ICONS.reset()}</button>
       </header>
 
       <div class="tab-strip" style="margin-bottom:0.65rem" role="tablist">
@@ -74,8 +75,8 @@ export function renderManageDhikrScreen(main, route) {
         <button type="button" class="glass-card glass-card--interactive manage-top-card" id="btn-one-tap">
           <span class="manage-top-card__icon">${ICONS.doneAll()}</span>
           <span style="flex:1;min-width:0">
-            <div class="settings-menu-card__title">${escapeHtml(t('one_tap_title', '1-tap complete'))}</div>
-            <div class="settings-menu-card__sub">${oneTapInCatCount > 0 ? `${oneTapInCatCount} on in this list` : 'Configure 1-tap complete items'}</div>
+            <div class="settings-menu-card__title">${escapeHtml(t('one_tap_dialog_title', '1-Tap Complete'))}</div>
+            <div class="settings-menu-card__sub">${escapeHtml(oneTapInCatCount > 0 ? tf('one_tap_in_list_fmt', '{0} on in this list', oneTapInCatCount) : t('one_tap_configure_sub', 'Configure 1-tap complete items'))}</div>
           </span>
           <span class="menu-row__chev">${ICONS.chevronRight()}</span>
         </button>
@@ -84,14 +85,14 @@ export function renderManageDhikrScreen(main, route) {
           ${ICONS.drag()}
           <span style="flex:1">${escapeHtml(t('manage_drag_hint', 'Drag the handle on any card to reorder your list'))}</span>
           ${activeCat === 'custom' ? `
-            <button type="button" class="btn btn--sm btn--primary" id="btn-add-custom">${ICONS.plus()}<span>Add Custom</span></button>` : ''}
+            <button type="button" class="btn btn--sm btn--primary" id="btn-add-custom">${ICONS.plus()}<span>${escapeHtml(t('add_custom_short', 'Add Custom'))}</span></button>` : ''}
         </div>
       </div>
 
       ${items.length === 0 ? `
         <div class="glass-card empty-state">
-          <p style="margin:0 0 0.75rem">${activeCat === 'custom' ? 'No custom dhikr yet.' : 'No items in this list.'}</p>
-          ${activeCat === 'custom' ? `<button type="button" class="btn btn--primary" id="btn-add-custom-empty">${ICONS.plus()}<span>Add Custom Dhikr</span></button>` : ''}
+          <p style="margin:0 0 0.75rem">${escapeHtml(activeCat === 'custom' ? t('no_custom_dhikr_yet', 'No custom dhikr yet.') : t('no_items_in_list', 'No items in this list.'))}</p>
+          ${activeCat === 'custom' ? `<button type="button" class="btn btn--primary" id="btn-add-custom-empty">${ICONS.plus()}<span>${escapeHtml(t('add_custom_dhikr', 'Add Custom Dhikr'))}</span></button>` : ''}
         </div>` : `
         <div class="stack" style="gap:0.6rem" id="manage-list">
           ${items.map((it, idx) => {
@@ -100,9 +101,11 @@ export function renderManageDhikrScreen(main, route) {
             const displayCount = isTahlil ? tahlilTarget : (it.targetCount || 1);
             const source = localizeSource(it.reference, lang);
             const arabicPreview = String(it.arabic || '').replace(/\s+/g, ' ').trim();
+            const itemTitle = localizedTitle(it, lang);
+            const customTag = t('custom_badge', 'Custom');
             const metaText = disabled
               ? t('hidden_label', 'Hidden')
-              : `${t('recite_prefix', 'Recite')} ${displayCount}×${source ? ` · ${source}` : ''}${it.isCustom ? ' · Custom' : ''}`;
+              : `${t('recite_prefix', 'Recite')} ${displayCount}×${source ? ` · ${source}` : ''}${it.isCustom ? ` · ${customTag}` : ''}`;
             return `
               <div class="glass-card manage-card ${disabled ? 'is-hidden' : ''}" data-manage-row="${idx}" data-id="${escapeHtml(it.id)}">
                 <div class="manage-card__top">
@@ -113,23 +116,23 @@ export function renderManageDhikrScreen(main, route) {
                       class="manage-drag-handle"
                       style="background:none;border:0;padding:0"
                       data-drag-handle="${idx}"
-                      title="Drag to reorder (or use Up/Down arrow keys)"
-                      aria-label="Reorder ${escapeHtml(localizedTitle(it, lang))}, position ${idx + 1} of ${items.length}"
+                      title="${escapeHtml(t('drag_reorder_tooltip', 'Drag to reorder (or use Up/Down arrow keys)'))}"
+                      aria-label="${escapeHtml(tf('reorder_item_aria', 'Reorder {0}, position {1} of {2}', itemTitle, idx + 1, items.length))}"
                     >${ICONS.drag()}</button>
                   </div>
 
                   <div class="manage-card__body">
-                    <div class="manage-card__title">${escapeHtml(localizedTitle(it, lang))}</div>
+                    <div class="manage-card__title">${escapeHtml(itemTitle)}</div>
                     ${arabicPreview ? `<div class="manage-card__arabic" dir="rtl">${escapeHtml(arabicPreview)}</div>` : ''}
                     <div class="manage-card__meta">${escapeHtml(metaText)}</div>
                   </div>
 
                   <div class="manage-card__actions">
                     ${it.isCustom ? `
-                      <button type="button" class="icon-btn" style="width:34px;height:34px" data-edit-custom="${escapeHtml(it.id)}" aria-label="Edit">${ICONS.edit()}</button>
-                      <button type="button" class="icon-btn" style="width:34px;height:34px;color:var(--danger)" data-delete-custom="${escapeHtml(it.id)}" aria-label="Delete">${ICONS.trash()}</button>` : ''}
-                    <label class="switch" title="${disabled ? 'Show dhikr' : 'Hide dhikr'}">
-                      <input type="checkbox" data-toggle-show="${escapeHtml(it.id)}" ${!disabled ? 'checked' : ''} aria-label="Include ${escapeHtml(localizedTitle(it, lang))}" />
+                      <button type="button" class="icon-btn" style="width:34px;height:34px" data-edit-custom="${escapeHtml(it.id)}" aria-label="${escapeHtml(t('edit_btn', 'Edit'))}" title="${escapeHtml(t('edit_btn', 'Edit'))}">${ICONS.edit()}</button>
+                      <button type="button" class="icon-btn" style="width:34px;height:34px;color:var(--danger)" data-delete-custom="${escapeHtml(it.id)}" aria-label="${escapeHtml(t('delete_btn', 'Delete'))}" title="${escapeHtml(t('delete_btn', 'Delete'))}">${ICONS.trash()}</button>` : ''}
+                    <label class="switch" title="${escapeHtml(disabled ? t('show_dhikr', 'Show dhikr') : t('hide_dhikr', 'Hide dhikr'))}">
+                      <input type="checkbox" data-toggle-show="${escapeHtml(it.id)}" ${!disabled ? 'checked' : ''} aria-label="${escapeHtml(tf('include_item_aria', 'Include {0}', itemTitle))}" />
                       <span class="switch__track"></span>
                     </label>
                   </div>
@@ -137,7 +140,7 @@ export function renderManageDhikrScreen(main, route) {
 
                 ${isTahlil ? `
                   <div class="manage-tahlil-row">
-                    <span>Daily target:</span>
+                    <span>${escapeHtml(t('tahlil_count_switch_label', 'Daily target:'))}</span>
                     <button type="button" class="manage-pill ${tahlilTarget === 10 ? 'is-active' : ''}" data-tahlil="10">10×</button>
                     <button type="button" class="manage-pill ${tahlilTarget === 100 ? 'is-active' : ''}" data-tahlil="100">100×</button>
                   </div>` : ''}
@@ -156,7 +159,7 @@ export function renderManageDhikrScreen(main, route) {
     main.querySelectorAll('[data-tahlil]').forEach((b) =>
       b.addEventListener('click', () => {
         updatePrefs({ morningTahlilTargetCount: Number(b.dataset.tahlil) });
-        showToast(`Morning Tahlil set to ${b.dataset.tahlil}×`);
+        showToast(tf('morning_tahlil_set_fmt', 'Morning Tahlil set to {0}×', b.dataset.tahlil));
         draw();
       })
     );
@@ -168,7 +171,7 @@ export function renderManageDhikrScreen(main, route) {
       const next = { ...(state.prefs.dhikrOrderMap || {}) };
       delete next[orderKey];
       updatePrefs({ dhikrOrderMap: next });
-      showToast('Order reset');
+      showToast(t('default_order_restored', 'Default order restored'));
       draw();
     });
 
@@ -205,19 +208,19 @@ export function renderManageDhikrScreen(main, route) {
         const it = state.dhikrsById.get(btn.dataset.deleteCustom);
         if (!it) return;
         openModal({
-          title: 'Delete Custom Dhikr?',
+          title: t('delete_custom_dhikr_title', 'Delete Custom Dhikr?'),
           bodyHtml: `
-            <p style="margin:0 0 1rem;font-size:0.88rem">Remove <strong>${escapeHtml(it.title)}</strong> permanently?</p>
+            <p style="margin:0 0 1rem;font-size:0.88rem">${escapeHtml(tf('delete_custom_dhikr_confirm', 'Remove {0} permanently?', it.title))}</p>
             <div class="row" style="gap:0.5rem">
-              <button type="button" class="btn btn--block" data-cancel>Cancel</button>
-              <button type="button" class="btn btn--danger btn--block" data-confirm>Delete</button>
+              <button type="button" class="btn btn--block" data-cancel>${escapeHtml(t('cancel_btn', 'Cancel'))}</button>
+              <button type="button" class="btn btn--danger btn--block" data-confirm>${escapeHtml(t('delete_btn', 'Delete'))}</button>
             </div>`,
           onMount: (el, close) => {
             el.querySelector('[data-cancel]')?.addEventListener('click', close);
             el.querySelector('[data-confirm]')?.addEventListener('click', async () => {
-              await deleteCustomDhikr(it.id);
+              await deleteCustomDhikr(it.rawId ?? it.id);
               close();
-              showToast('Custom dhikr deleted');
+              showToast(t('msg_custom_deleted', 'Custom dhikr deleted'));
               draw();
             });
           },

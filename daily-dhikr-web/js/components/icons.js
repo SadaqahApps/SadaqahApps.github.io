@@ -62,4 +62,57 @@ export const ICONS = {
   touch: () => s('<path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>'),
   doneAll: () => s('<path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/>'),
   scroll: () => s('<rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/>'),
+  star: () => s('<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'),
+  compass: () => s('<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>'),
 };
+
+export const FOLDER_ICON_OPTIONS = [
+  { key: 'folder', label: 'Folder', titleKey: 'icon_folder' },
+  { key: 'book', label: 'Book', titleKey: 'icon_book' },
+  { key: 'menuBook', label: 'Open Book', titleKey: 'icon_open_book' },
+  { key: 'mosque', label: 'Masjid', titleKey: 'icon_masjid' },
+  { key: 'hands', label: 'Dua', titleKey: 'icon_dua' },
+  { key: 'heart', label: 'Heart', titleKey: 'icon_heart' },
+  { key: 'sun', label: 'Morning', titleKey: 'icon_morning' },
+  { key: 'moon', label: 'Night', titleKey: 'icon_night' },
+  { key: 'sparkles', label: 'Virtues', titleKey: 'icon_virtues' },
+  { key: 'bookmark', label: 'Bookmark', titleKey: 'icon_bookmark' },
+  { key: 'star', label: 'Star', titleKey: 'icon_star' },
+  { key: 'compass', label: 'Compass', titleKey: 'icon_compass' },
+];
+
+const FOLDER_ICON_ALIASES = {
+  menu_book: 'menuBook',
+  favorite: 'heart',
+  wb_sunny: 'sun',
+  nights_stay: 'moon',
+  auto_awesome: 'sparkles',
+};
+
+export function normalizeFolderIconKey(iconKey) {
+  const mapped = FOLDER_ICON_ALIASES[iconKey] || iconKey || 'folder';
+  return FOLDER_ICON_OPTIONS.some((opt) => opt.key === mapped) ? mapped : 'folder';
+}
+
+const FOLDER_ICON_GRID = {
+  folder: { row: 0, col: 0 },
+  book: { row: 0, col: 1 },
+  menuBook: { row: 0, col: 2 },
+  mosque: { row: 1, col: 0 },
+  sun: { row: 1, col: 1 },
+  moon: { row: 1, col: 2 },
+  heart: { row: 2, col: 0 },
+  compass: { row: 2, col: 1 },
+  sparkles: { row: 2, col: 2 },
+  bookmark: { row: 3, col: 0 },
+  star: { row: 3, col: 1 },
+  hands: { row: 3, col: 2 },
+};
+
+export function renderFolderIcon(iconKey) {
+  const key = normalizeFolderIconKey(iconKey);
+  const pos = FOLDER_ICON_GRID[key] || FOLDER_ICON_GRID.folder;
+  const posX = pos.col === 0 ? '0%' : pos.col === 1 ? '50%' : '100%';
+  const posY = pos.row === 0 ? '0%' : pos.row === 1 ? '33.333%' : pos.row === 2 ? '66.666%' : '100%';
+  return `<span class="custom-folder-icon" style="background-position:${posX} ${posY}"></span>`;
+}

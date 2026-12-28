@@ -3,7 +3,7 @@
  * frame artworks (img_frame_*.jpg), loaded Amiri + UI fonts, 1:1 & 3:4 aspects,
  * RTL Arabic rendering, content toggles, and PNG download / Web Share API export.
  */
-import { state, t, showToast } from '../state/store.js';
+import { state, t, tf, showToast } from '../state/store.js';
 import { localizedTitle, localizedTranslation, localizedBenefits, isRtl } from '../core/i18n.js';
 import { localizeTransliteration, usesRtlScript } from '../core/transliterationLocalizer.js';
 import { localizeSource } from '../core/sourceLocalizer.js';
@@ -63,7 +63,7 @@ export function renderDuaPictureStudioScreen(main, route) {
   main.className = 'app-main screen--collections';
   const item = state.dhikrsById.get(route.dhikrId) || state.dhikrs[0];
   if (!item) {
-    main.innerHTML = `<div class="empty-state"><p>Dhikr not found.</p><button class="btn" id="back-btn">Back</button></div>`;
+    main.innerHTML = `<div class="empty-state"><p>${escapeHtml(t('dhikr_not_found', 'Dhikr not found.'))}</p><button class="btn" id="back-btn">${escapeHtml(t('back', 'Back'))}</button></div>`;
     main.querySelector('#back-btn')?.addEventListener('click', () => goBack('#/'));
     return;
   }
@@ -88,7 +88,7 @@ export function renderDuaPictureStudioScreen(main, route) {
     <header class="top-bar">
       <button type="button" class="icon-btn" data-back aria-label="${escapeHtml(t('back', 'Back'))}">${ICONS.back()}</button>
       <div class="top-bar__title-wrap">
-        <h1 class="top-bar__title">${escapeHtml(t('dua_picture_studio', 'Dua Picture Studio'))}</h1>
+        <h1 class="top-bar__title">${escapeHtml(t('picture_studio_title', 'Create Image'))}</h1>
         <p class="top-bar__subtitle">${escapeHtml(localizedTitle(item, lang))}</p>
       </div>
     </header>
@@ -99,46 +99,49 @@ export function renderDuaPictureStudioScreen(main, route) {
       </div>
 
       <div class="studio-actions">
-        <button type="button" class="btn btn--primary btn--compact" id="studio-share-btn">${ICONS.share()}<span>Share</span></button>
-        <button type="button" class="btn btn--compact" id="studio-download-btn">${ICONS.download()}<span>Download</span></button>
+        <button type="button" class="btn btn--primary btn--compact" id="studio-share-btn">${ICONS.share()}<span>${escapeHtml(t('share_image_btn', 'Share'))}</span></button>
+        <button type="button" class="btn btn--compact" id="studio-download-btn">${ICONS.download()}<span>${escapeHtml(t('download', 'Download'))}</span></button>
       </div>
 
       <section class="glass-card stack" style="gap:0.65rem">
         <div class="row row--between">
-          <div class="section-label" style="margin:0">Frame (${frames.length} designs)</div>
+          <div class="section-label" style="margin:0">${escapeHtml(tf('studio_frames_header', 'Frame ({0} designs)', frames.length))}</div>
           <div class="row" style="gap:0.35rem">
             <button type="button" class="btn btn--sm ${studio.aspect === '3:4' ? 'btn--primary' : ''}" data-aspect="3:4">3:4</button>
             <button type="button" class="btn btn--sm ${studio.aspect === '1:1' ? 'btn--primary' : ''}" data-aspect="1:1">1:1</button>
           </div>
         </div>
         <div class="frame-strip" id="frame-strip">
-          ${frames.map((f, idx) => `
-            <button type="button" class="frame-thumb ${idx === studio.frameIdx ? 'is-active' : ''}" data-frame="${idx}" title="${escapeHtml(f.defaultName)}">
-              <img src="${escapeHtml(f.artwork)}" alt="${escapeHtml(f.defaultName)}" loading="lazy" />
-              <span>${escapeHtml(f.defaultName)}</span>
-            </button>`).join('')}
+          ${frames.map((f, idx) => {
+            const frameTitle = f.nameKey ? t(f.nameKey, f.defaultName) : f.defaultName;
+            return `
+            <button type="button" class="frame-thumb ${idx === studio.frameIdx ? 'is-active' : ''}" data-frame="${idx}" title="${escapeHtml(frameTitle)}">
+              <img src="${escapeHtml(f.artwork)}" alt="${escapeHtml(frameTitle)}" loading="lazy" />
+              <span>${escapeHtml(frameTitle)}</span>
+            </button>`;
+          }).join('')}
         </div>
       </section>
 
       <section class="glass-card stack" style="gap:0.6rem">
-        <div class="section-label">Card Content</div>
+        <div class="section-label">${escapeHtml(t('studio_card_content', 'Card Content'))}</div>
         <div class="row row--wrap" style="gap:0.4rem">
           ${[
-            { key: 'showTitle', label: 'Title' },
-            { key: 'showArabic', label: 'Arabic' },
-            { key: 'showTranslit', label: 'Transliteration', disabled: isArabicOnly },
-            { key: 'showTranslation', label: 'Translation', disabled: isArabicOnly },
-            { key: 'showVirtue', label: 'Benefits' },
-            { key: 'showRef', label: 'Reference' },
+            { key: 'showTitle', label: t('field_title', 'Title') },
+            { key: 'showArabic', label: t('studio_toggle_arabic', 'Arabic') },
+            { key: 'showTranslit', label: t('transliteration_short', 'Transliteration'), disabled: isArabicOnly },
+            { key: 'showTranslation', label: t('translation_short', 'Translation'), disabled: isArabicOnly },
+            { key: 'showVirtue', label: t('studio_toggle_benefits', 'Benefits') },
+            { key: 'showRef', label: t('source_label', 'Source') },
           ].map((c) => `
             <label class="chip" style="cursor:pointer;${c.disabled ? 'opacity:0.45' : ''}">
-              <input type="checkbox" data-toggle="${c.key}" ${studio[c.key] ? 'checked' : ''} ${c.disabled ? 'disabled' : ''} style="accent-color:var(--accent)"/>
-              <span>${c.label}</span>
+              <input type="checkbox" data-toggle="${c.key}" ${studio[c.key] ? 'checked' : ''} ${c.disabled ? 'disabled' : ''} />
+              <span>${escapeHtml(c.label)}</span>
             </label>`).join('')}
         </div>
         <label class="field">
           <span class="row row--between">
-            <span class="field__label">Arabic Text Scale</span>
+            <span class="field__label">${escapeHtml(t('studio_arabic_scale', 'Arabic Text Scale'))}</span>
             <strong id="arabic-scale-val" style="font-size:0.8rem;color:var(--accent)">100%</strong>
           </span>
           <input type="range" min="0.65" max="1.45" step="0.05" value="1" id="arabic-scale-slider" style="accent-color:var(--accent);width:100%" />
@@ -302,7 +305,7 @@ export function renderDuaPictureStudioScreen(main, route) {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1200);
-    showToast('PNG image downloaded.');
+    showToast(t('studio_png_downloaded', 'PNG image downloaded.'));
   }
 
   main.querySelector('[data-back]')?.addEventListener('click', () => goBack('#/'));
@@ -351,7 +354,7 @@ export function renderDuaPictureStudioScreen(main, route) {
         await navigator.share({
           files: [file],
           title: localizedTitle(item, lang),
-          text: 'Shared via Daily Dhikr — Sadaqah Apps',
+          text: t('studio_share_text', 'Shared via Daily Dhikr — Sadaqah Apps'),
         });
         return;
       } catch {

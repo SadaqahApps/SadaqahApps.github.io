@@ -1,7 +1,26 @@
 /**
- * Realistic astronomical Sun, Sunset Sun, and dynamic Lunar-Phase Moon SVG renderers
- * for the Now Dhikr hero container.
+ * Hyperrealistic Sun, Sunset Sun, and dynamic live-phase 3D Moon renderers
+ * for the Now Dhikr hero container in /daily-dhikr-web/.
+ *
+ * Lunar phase fraction and waxing/waning convention are strictly preserved from
+ * ./core/lunarCalendar.js (0 = new, 0.25 = first quarter [right lit], 0.5 = full,
+ * 0.75 = last quarter [left lit]).
  */
+
+const SUN_ASSET_URL = './assets/celestial/sun-realistic.webp';
+const SUNSET_ASSET_URL = './assets/celestial/sunset-realistic.webp';
+const MOON_TEXTURE_URL = './assets/celestial/moon-texture.webp';
+
+// In the processed 480x480 moon-texture.webp, the full-moon disc radius is 0.44 * 480.
+const MOON_TEX_DISC_RATIO = 0.44;
+const MOON_CANVAS_SIZE = 384;
+// Rendered disc radius inside the 384x384 canvas (balanced harmoniously with the supplied Morning & Evening Sun discs).
+const MOON_DISC_NORM_R = 0.315;
+
+let moonTexturePromise = null;
+let moonTextureCache = null;
+const moonPhaseCache = new Map();
+const MAX_PHASE_CACHE = 16;
 
 export function computeMoonTerminatorPath(phaseFraction, cx = 50, cy = 50, r = 30) {
   const f = Number.isFinite(phaseFraction) ? ((phaseFraction % 1) + 1) % 1 : 0.25;
@@ -45,339 +64,285 @@ export function computeMoonTerminatorPath(phaseFraction, cx = 50, cy = 50, r = 3
 }
 
 /**
- * 1. Morning — Rising Sun with warm golden sunlight, soft volumetric rays, and natural glow.
+ * 1. Morning — Isolated golden morning sun as seen from Earth with natural radial rays.
  */
-export function renderRealisticSunSvg({ idPrefix = 'heroSun', className = 'home-hero__orb', includeRays = true } = {}) {
-  const cx = 50;
-  const cy = 48;
-  const sunR = 20.5;
-
-  // Broad volumetric sunlight wedges + crisp feathered rays fanning smoothly outward
-  const wedgeSpecs = [
-    { angle: -72, spread: 16, len: 52, op: 0.16 },
-    { angle: -42, spread: 15, len: 54, op: 0.24 },
-    { angle: -16, spread: 17, len: 56, op: 0.28 },
-    { angle: 12, spread: 15, len: 54, op: 0.24 },
-    { angle: 40, spread: 16, len: 50, op: 0.18 },
-    { angle: -108, spread: 16, len: 48, op: 0.14 },
-    { angle: -142, spread: 18, len: 48, op: 0.16 },
-    { angle: 148, spread: 16, len: 46, op: 0.13 },
-  ];
-
-  // Visible luminous golden solar shafts (tapered softly, fading to 0 at tips)
-  const shaftSpecs = Array.from({ length: 16 }, (_, i) => {
-    const angle = i * 22.5 - 90;
-    const isMajor = i % 2 === 0;
-    return {
-      angle,
-      len: isMajor ? 47 : 39,
-      halfWidth: isMajor ? 2.1 : 1.35,
-      op: isMajor ? 0.42 : 0.28,
-    };
-  });
-
-  const rayDefs = includeRays
-    ? [
-        ...wedgeSpecs.map((spec, idx) => {
-          const rad = (spec.angle * Math.PI) / 180;
-          const mx = cx + Math.cos(rad) * spec.len;
-          const my = cy + Math.sin(rad) * spec.len;
-          return `
-            <linearGradient id="${idPrefix}_wedge_${idx}" x1="${cx}" y1="${cy}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" gradientUnits="userSpaceOnUse">
-              <stop offset="28%" stop-color="#FFF7D0" stop-opacity="${spec.op}"/>
-              <stop offset="72%" stop-color="#FFD464" stop-opacity="${(spec.op * 0.45).toFixed(2)}"/>
-              <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
-            </linearGradient>`;
-        }),
-        ...shaftSpecs.map((spec, idx) => {
-          const rad = (spec.angle * Math.PI) / 180;
-          const x1 = cx + Math.cos(rad) * (sunR * 0.92);
-          const y1 = cy + Math.sin(rad) * (sunR * 0.92);
-          const x2 = cx + Math.cos(rad) * spec.len;
-          const y2 = cy + Math.sin(rad) * spec.len;
-          return `
-            <linearGradient id="${idPrefix}_shaft_${idx}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFF9DB" stop-opacity="${spec.op}"/>
-              <stop offset="55%" stop-color="#FFE07D" stop-opacity="${(spec.op * 0.52).toFixed(2)}"/>
-              <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
-            </linearGradient>`;
-        }),
-      ].join('')
-    : '';
-
-  const raysMarkup = includeRays
-    ? [
-        ...wedgeSpecs.map((spec, idx) => {
-          const a1 = ((spec.angle - spec.spread / 2) * Math.PI) / 180;
-          const a2 = ((spec.angle + spec.spread / 2) * Math.PI) / 180;
-          const x1 = cx + Math.cos(a1) * spec.len;
-          const y1 = cy + Math.sin(a1) * spec.len;
-          const x2 = cx + Math.cos(a2) * spec.len;
-          const y2 = cy + Math.sin(a2) * spec.len;
-          return `<polygon points="${cx},${cy} ${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}" fill="url(#${idPrefix}_wedge_${idx})"/>`;
-        }),
-        ...shaftSpecs.map((spec, idx) => {
-          const rad = (spec.angle * Math.PI) / 180;
-          const perp = rad + Math.PI / 2;
-          const bx = cx + Math.cos(rad) * (sunR * 0.85);
-          const by = cy + Math.sin(rad) * (sunR * 0.85);
-          const b1x = bx + Math.cos(perp) * spec.halfWidth;
-          const b1y = by + Math.sin(perp) * spec.halfWidth;
-          const b2x = bx - Math.cos(perp) * spec.halfWidth;
-          const b2y = by - Math.sin(perp) * spec.halfWidth;
-          const tx = cx + Math.cos(rad) * spec.len;
-          const ty = cy + Math.sin(rad) * spec.len;
-          return `<polygon points="${b1x.toFixed(1)},${b1y.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)} ${b2x.toFixed(1)},${b2y.toFixed(1)}" fill="url(#${idPrefix}_shaft_${idx})"/>`;
-        }),
-      ].join('')
-    : '';
-
+export function renderRealisticSunSvg({ className = 'home-hero__orb' } = {}) {
   return `
-    <svg class="${className}" viewBox="0 0 100 100" aria-hidden="true">
-      <defs>
-        ${rayDefs}
-        <radialGradient id="${idPrefix}_morningMist" cx="50%" cy="68%" r="50%">
-          <stop offset="0%" stop-color="#FFE694" stop-opacity="0.34"/>
-          <stop offset="65%" stop-color="#FBBF24" stop-opacity="0.10"/>
-          <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="${idPrefix}_coronaOuter" cx="50%" cy="48%" r="50%">
-          <stop offset="0%" stop-color="#FFFDF0" stop-opacity="0.98"/>
-          <stop offset="36%" stop-color="#FFE48F" stop-opacity="0.62"/>
-          <stop offset="70%" stop-color="#F59E0B" stop-opacity="0.22"/>
-          <stop offset="100%" stop-color="#D97706" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="${idPrefix}_coronaInner" cx="50%" cy="50%" r="50%">
-          <stop offset="46%" stop-color="#FFF8DC" stop-opacity="0.96"/>
-          <stop offset="78%" stop-color="#FFD05B" stop-opacity="0.54"/>
-          <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="${idPrefix}_photosphere" cx="42%" cy="38%" r="62%">
-          <stop offset="0%" stop-color="#FFFFFF"/>
-          <stop offset="28%" stop-color="#FFFBE4"/>
-          <stop offset="64%" stop-color="#FFDB6E"/>
-          <stop offset="88%" stop-color="#F59E0B"/>
-          <stop offset="100%" stop-color="#D97706"/>
-        </radialGradient>
-        <radialGradient id="${idPrefix}_limbWarmth" cx="64%" cy="68%" r="54%">
-          <stop offset="0%" stop-color="#D97706" stop-opacity="0.22"/>
-          <stop offset="100%" stop-color="#D97706" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <ellipse cx="50" cy="68" rx="44" ry="20" fill="url(#${idPrefix}_morningMist)"/>
-      <circle cx="${cx}" cy="${cy}" r="49" fill="url(#${idPrefix}_coronaOuter)"/>
-      ${raysMarkup}
-      <circle cx="${cx}" cy="${cy}" r="28.5" fill="url(#${idPrefix}_coronaInner)"/>
-      <circle cx="${cx}" cy="${cy}" r="${sunR}" fill="url(#${idPrefix}_photosphere)"/>
-      <circle cx="${cx}" cy="${cy}" r="${sunR}" fill="url(#${idPrefix}_limbWarmth)"/>
-      <circle cx="${cx}" cy="${cy}" r="${(sunR - 0.2).toFixed(1)}" fill="none" stroke="rgba(255, 251, 224, 0.72)" stroke-width="0.7"/>
-    </svg>`;
+    <span class="${className} home-hero__orb--sun" aria-hidden="true">
+      <img
+        class="home-hero__orb-img"
+        src="${SUN_ASSET_URL}"
+        alt=""
+        width="760"
+        height="760"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </span>`;
 }
 
 /**
- * 2. Evening — Realistic setting sun descending toward the horizon with warm orange, gold, and crimson tones.
+ * 2. Evening — Isolated warm amber/orange-red sunset solar disc with gentle rays.
  */
-export function renderEveningSunsetSvg({ idPrefix = 'heroSunset', className = 'home-hero__orb' } = {}) {
-  const cx = 50;
-  const cy = 58;
-  const sunR = 20.5;
-  const horizonY = 67;
-
+export function renderEveningSunsetSvg({ className = 'home-hero__orb' } = {}) {
   return `
-    <svg class="${className}" viewBox="0 0 100 100" aria-hidden="true">
-      <defs>
-        <clipPath id="${idPrefix}_frameClip">
-          <circle cx="50" cy="50" r="48"/>
-        </clipPath>
-        <clipPath id="${idPrefix}_aboveHorizon">
-          <rect x="0" y="0" width="100" height="${horizonY + 1}"/>
-        </clipPath>
-        <clipPath id="${idPrefix}_sunDiscClip">
-          <circle cx="${cx}" cy="${cy}" r="${sunR}"/>
-        </clipPath>
-        <radialGradient id="${idPrefix}_skyBloom" cx="50%" cy="62%" r="54%">
-          <stop offset="0%" stop-color="#FFB74D" stop-opacity="0.78"/>
-          <stop offset="38%" stop-color="#F97316" stop-opacity="0.52"/>
-          <stop offset="68%" stop-color="#C2410C" stop-opacity="0.28"/>
-          <stop offset="100%" stop-color="#7C2D12" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="${idPrefix}_sunsetCorona" cx="50%" cy="56%" r="50%">
-          <stop offset="0%" stop-color="#FFF0B8" stop-opacity="0.92"/>
-          <stop offset="36%" stop-color="#FF9A3C" stop-opacity="0.62"/>
-          <stop offset="72%" stop-color="#DC2626" stop-opacity="0.22"/>
-          <stop offset="100%" stop-color="#991B1B" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="${idPrefix}_settingSun" x1="50%" y1="0%" x2="50%" y2="100%">
-          <stop offset="0%" stop-color="#FFF3B8"/>
-          <stop offset="32%" stop-color="#FFB347"/>
-          <stop offset="66%" stop-color="#F97316"/>
-          <stop offset="90%" stop-color="#DC2626"/>
-          <stop offset="100%" stop-color="#991B1B"/>
-        </linearGradient>
-        <radialGradient id="${idPrefix}_sunCoreGlow" cx="46%" cy="34%" r="54%">
-          <stop offset="0%" stop-color="#FFFCE6" stop-opacity="0.78"/>
-          <stop offset="55%" stop-color="#FFCC66" stop-opacity="0.22"/>
-          <stop offset="100%" stop-color="#EA580C" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="${idPrefix}_horizonBand" x1="0%" y1="50%" x2="100%" y2="50%">
-          <stop offset="0%" stop-color="#FF8C42" stop-opacity="0"/>
-          <stop offset="28%" stop-color="#FFB257" stop-opacity="0.58"/>
-          <stop offset="50%" stop-color="#FFE08C" stop-opacity="0.88"/>
-          <stop offset="72%" stop-color="#FFB257" stop-opacity="0.58"/>
-          <stop offset="100%" stop-color="#FF8C42" stop-opacity="0"/>
-        </linearGradient>
-        <linearGradient id="${idPrefix}_horizonTerrain" x1="50%" y1="0%" x2="50%" y2="100%">
-          <stop offset="0%" stop-color="#2D1635" stop-opacity="0.94"/>
-          <stop offset="55%" stop-color="#1E1028" stop-opacity="0.78"/>
-          <stop offset="100%" stop-color="#140B1D" stop-opacity="0"/>
-        </linearGradient>
-        <linearGradient id="${idPrefix}_waterGlow" x1="50%" y1="0%" x2="50%" y2="100%">
-          <stop offset="0%" stop-color="#FFB347" stop-opacity="0.55"/>
-          <stop offset="55%" stop-color="#EA580C" stop-opacity="0.24"/>
-          <stop offset="100%" stop-color="#9A3412" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-
-      <g clip-path="url(#${idPrefix}_frameClip)">
-        <!-- Warm evening atmospheric sky dome -->
-        <circle cx="50" cy="54" r="47" fill="url(#${idPrefix}_skyBloom)"/>
-        <circle cx="${cx}" cy="${cy - 2}" r="36" fill="url(#${idPrefix}_sunsetCorona)"/>
-
-        <!-- Subtle horizon sunset glow band -->
-        <ellipse cx="50" cy="${horizonY}" rx="44" ry="8.5" fill="url(#${idPrefix}_horizonBand)"/>
-
-        <!-- Descending sun clipped gracefully at the horizon -->
-        <g clip-path="url(#${idPrefix}_aboveHorizon)">
-          <g clip-path="url(#${idPrefix}_sunDiscClip)">
-            <circle cx="${cx}" cy="${cy}" r="${sunR}" fill="url(#${idPrefix}_settingSun)"/>
-            <circle cx="${cx}" cy="${cy}" r="${sunR}" fill="url(#${idPrefix}_sunCoreGlow)"/>
-            <!-- Delicate horizontal atmospheric haze bands near the horizon -->
-            <rect x="24" y="${horizonY - 9}" width="52" height="1.6" rx="0.8" fill="rgba(124, 45, 18, 0.24)"/>
-            <rect x="24" y="${horizonY - 4.5}" width="52" height="2.0" rx="1.0" fill="rgba(127, 29, 29, 0.28)"/>
-          </g>
-        </g>
-
-        <!-- Distant sunset horizon ridge and warm twilight reflection below -->
-        <path d="M 4 ${horizonY + 1.5} Q 20 ${horizonY - 2}, 35 ${horizonY} T 66 ${horizonY - 0.5} Q 82 ${horizonY - 2.2}, 96 ${horizonY + 1.5} L 96 92 L 4 92 Z" fill="url(#${idPrefix}_horizonTerrain)"/>
-        <ellipse cx="50" cy="${horizonY + 5.5}" rx="20" ry="2.2" fill="url(#${idPrefix}_waterGlow)"/>
-        <ellipse cx="50" cy="${horizonY + 9.5}" rx="12" ry="1.4" fill="url(#${idPrefix}_waterGlow)" opacity="0.72"/>
-        <ellipse cx="50" cy="${horizonY + 13}" rx="7" ry="1.0" fill="url(#${idPrefix}_waterGlow)" opacity="0.45"/>
-      </g>
-    </svg>`;
+    <span class="${className} home-hero__orb--sunset" aria-hidden="true">
+      <img
+        class="home-hero__orb-img"
+        src="${SUNSET_ASSET_URL}"
+        alt=""
+        width="760"
+        height="760"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </span>`;
 }
 
 /**
- * 3. Bedtime — Astronomically accurate realistic moon reflecting current lunar phase & surface topography.
+ * 3. Bedtime / Night — Isolated natural Earth-view moon driven live by phaseFraction.
+ * Renders an instant accurate SVG fallback while moon-texture.webp loads, then hydrates
+ * to a clean transparent <canvas> with natural photographic phase illumination via hydrateMoonCanvases().
  */
-export function renderRealisticMoonSvg(phaseFraction, { idPrefix = 'moonHero', className = 'home-hero__orb', period = 'bedtime', showStars = true } = {}) {
-  const geom = computeMoonTerminatorPath(phaseFraction, 50, 50, 30);
-  const isBed = period === 'bedtime';
-  const haloTint = isBed ? '#9DEBE2' : '#DCE4FF';
-  const glowStrength = Math.max(0.16, 0.16 + geom.illumination * 0.28);
-  // Orient crater inner-rim sunlight direction subtly toward the lit hemisphere
-  const craterLitOffset = geom.isWaxing ? -0.35 : 0.35;
+export function renderRealisticMoonSvg(phaseFraction, { idPrefix = 'moonHero', className = 'home-hero__orb', period = 'bedtime', showStars = false } = {}) {
+  const f = Number.isFinite(phaseFraction) ? ((phaseFraction % 1) + 1) % 1 : 0.25;
+  const discR = 31.5;
+  const geom = computeMoonTerminatorPath(f, 50, 50, discR);
 
-  const mariaMarkup = `
-    <g opacity="0.46" fill="#6D7484">
-      <path d="M 29 33 C 34 27, 43 28, 46 33 C 49 38, 45 45, 39 45 C 33 45, 26 39, 29 33 Z"/>
-      <path d="M 48 31 C 53 27.5, 60.5 30.5, 61.5 36 C 62.5 41.5, 56.5 44.5, 51 42 C 47 39.5, 45.5 34, 48 31 Z"/>
-      <path d="M 55 41 C 61.5 39.5, 67.5 44, 66.5 50.5 C 65.5 56, 57 57.5, 52 53 C 49 49.5, 50.5 42.5, 55 41 Z"/>
-      <ellipse cx="70.5" cy="39.5" rx="3.4" ry="4.4" transform="rotate(-14 70.5 39.5)"/>
-      <path d="M 23.5 44 C 27.5 38.5, 35.5 41.5, 37.5 49 C 39.5 56.5, 34.5 64, 28.5 61 C 22.5 58, 20.5 50, 23.5 44 Z"/>
-      <ellipse cx="44" cy="58.5" rx="6.5" ry="4.4" transform="rotate(13 44 58.5)" opacity="0.78"/>
-      <ellipse cx="59.5" cy="56.5" rx="4.2" ry="3.1" transform="rotate(-10 59.5 56.5)" opacity="0.65"/>
-    </g>
-    <g opacity="0.30" fill="#4E5566">
-      <circle cx="38" cy="37" r="4.3"/>
-      <circle cx="57" cy="47" r="3.8"/>
-      <circle cx="31" cy="53" r="3.4"/>
-      <ellipse cx="46" cy="27" rx="2.4" ry="1.4"/>
-    </g>
-    <!-- Faint highland ejecta ray system around Tycho -->
-    <g stroke="#FFFFFF" stroke-linecap="round" opacity="0.16">
-      <line x1="42" y1="67" x2="34" y2="56" stroke-width="0.6"/>
-      <line x1="42" y1="67" x2="49" y2="54" stroke-width="0.5"/>
-      <line x1="42" y1="67" x2="55" y2="62" stroke-width="0.45"/>
-      <line x1="42" y1="67" x2="31" y2="65" stroke-width="0.4"/>
-    </g>
-    <!-- Relief impact craters with subtle sunlit inner wall vs floor shadow -->
-    <g>
-      <circle cx="42" cy="67" r="2.7" fill="rgba(72,78,92,0.44)"/>
-      <circle cx="${(42 + craterLitOffset).toFixed(2)}" cy="67" r="2.4" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="0.55"/>
-      <circle cx="36" cy="47" r="2.0" fill="rgba(68,74,88,0.42)"/>
-      <circle cx="${(36 + craterLitOffset).toFixed(2)}" cy="47" r="1.7" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="0.45"/>
-      <circle cx="59" cy="61" r="2.2" fill="rgba(68,74,88,0.42)"/>
-      <circle cx="${(59 + craterLitOffset).toFixed(2)}" cy="61" r="1.9" fill="none" stroke="rgba(255,255,255,0.36)" stroke-width="0.45"/>
-      <circle cx="51" cy="29" r="1.5" fill="rgba(68,74,88,0.38)"/>
-      <circle cx="${(51 + craterLitOffset).toFixed(2)}" cy="29" r="1.3" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="0.4"/>
-      <circle cx="28" cy="41" r="1.3" fill="rgba(255,255,255,0.32)"/>
-    </g>`;
-
-  const starsMarkup = showStars
-    ? `
-      <circle cx="16" cy="27" r="1.1" fill="#F8FAFF" opacity="0.82"/>
-      <circle cx="83" cy="24" r="1.25" fill="#FFF7DF" opacity="0.78"/>
-      <circle cx="13.5" cy="62" r="0.8" fill="#DCE8FF" opacity="0.60"/>
-      <circle cx="85" cy="69" r="0.95" fill="#FFF8E8" opacity="0.66"/>
-      <circle cx="75" cy="15" r="0.7" fill="#E0EEFF" opacity="0.52"/>
-    `
-    : '';
-
-  return `
-    <svg class="${className}" viewBox="0 0 100 100" aria-hidden="true">
+  const fallbackSvg = `
+    <svg class="home-hero__moon-fallback" viewBox="0 0 100 100" aria-hidden="true">
       <defs>
         <clipPath id="${idPrefix}_discClip">
-          <circle cx="50" cy="50" r="30"/>
+          <circle cx="50" cy="50" r="${discR}"/>
         </clipPath>
-        <radialGradient id="${idPrefix}_halo" cx="50%" cy="50%" r="50%">
-          <stop offset="34%" stop-color="${haloTint}" stop-opacity="${glowStrength.toFixed(2)}"/>
-          <stop offset="72%" stop-color="${haloTint}" stop-opacity="${(glowStrength * 0.34).toFixed(2)}"/>
-          <stop offset="100%" stop-color="${haloTint}" stop-opacity="0"/>
+        <radialGradient id="${idPrefix}_sunlit" cx="46%" cy="42%" r="60%">
+          <stop offset="0%" stop-color="#F6F8FB"/>
+          <stop offset="68%" stop-color="#D7DDE5"/>
+          <stop offset="100%" stop-color="#B0B8C4"/>
         </radialGradient>
-        <radialGradient id="${idPrefix}_sunlitRegolith" cx="44%" cy="38%" r="62%">
-          <stop offset="0%" stop-color="#FFFDF8"/>
-          <stop offset="50%" stop-color="#EAE5D7"/>
-          <stop offset="85%" stop-color="#C8C3B5"/>
-          <stop offset="100%" stop-color="#969187"/>
+        <radialGradient id="${idPrefix}_earth" cx="50%" cy="50%" r="55%">
+          <stop offset="0%" stop-color="#293242"/>
+          <stop offset="100%" stop-color="#171D29"/>
         </radialGradient>
-        <radialGradient id="${idPrefix}_earthshine" cx="50%" cy="50%" r="55%">
-          <stop offset="0%" stop-color="#3C4A6B"/>
-          <stop offset="78%" stop-color="#222C46"/>
-          <stop offset="100%" stop-color="#151C30"/>
-        </radialGradient>
-        <radialGradient id="${idPrefix}_limbShadow" cx="50%" cy="50%" r="50%">
-          <stop offset="66%" stop-color="#141829" stop-opacity="0"/>
-          <stop offset="91%" stop-color="#141829" stop-opacity="0.24"/>
-          <stop offset="100%" stop-color="#0C101E" stop-opacity="0.46"/>
-        </radialGradient>
-        <filter id="${idPrefix}_termSoft" x="-15%" y="-15%" width="130%" height="130%">
-          <feGaussianBlur stdDeviation="1.45"/>
+        <filter id="${idPrefix}_soft" x="-15%" y="-15%" width="130%" height="130%">
+          <feGaussianBlur stdDeviation="1.15"/>
         </filter>
         <mask id="${idPrefix}_litMask">
           <rect x="0" y="0" width="100" height="100" fill="black"/>
           <g clip-path="url(#${idPrefix}_discClip)">
-            ${geom.path
-              ? `<path d="${geom.path}" fill="white" filter="url(#${idPrefix}_termSoft)"/>`
-              : ''}
+            ${geom.path ? `<path d="${geom.path}" fill="white" filter="url(#${idPrefix}_soft)"/>` : ''}
           </g>
         </mask>
       </defs>
-
-      <circle cx="50" cy="50" r="47" fill="url(#${idPrefix}_halo)"/>
-      ${starsMarkup}
-
-      <!-- Unlit lunar hemisphere subtly visible via Earthshine -->
-      <g clip-path="url(#${idPrefix}_discClip)">
-        <circle cx="50" cy="50" r="30" fill="url(#${idPrefix}_earthshine)"/>
-        <g opacity="0.24">${mariaMarkup}</g>
-        <circle cx="50" cy="50" r="29.7" fill="none" stroke="rgba(210, 224, 255, 0.22)" stroke-width="0.6"/>
-      </g>
-
-      <!-- Astronomically illuminated lunar hemisphere with soft terminator shadow falloff -->
+      <circle cx="50" cy="50" r="${discR}" fill="url(#${idPrefix}_earth)" opacity="0.58"/>
       <g clip-path="url(#${idPrefix}_discClip)" mask="url(#${idPrefix}_litMask)">
-        <circle cx="50" cy="50" r="30" fill="url(#${idPrefix}_sunlitRegolith)"/>
-        ${mariaMarkup}
-        <circle cx="50" cy="50" r="30" fill="url(#${idPrefix}_limbShadow)"/>
+        <circle cx="50" cy="50" r="${discR}" fill="url(#${idPrefix}_sunlit)"/>
       </g>
     </svg>`;
+
+  return `
+    <span
+      class="${className} home-hero__orb--moon"
+      data-moon-orb
+      data-moon-phase="${f.toFixed(6)}"
+      data-moon-period="${period}"
+      data-moon-stars="${showStars ? '1' : '0'}"
+      aria-hidden="true"
+    >
+      ${fallbackSvg}
+      <canvas class="home-hero__moon-canvas" width="${MOON_CANVAS_SIZE}" height="${MOON_CANVAS_SIZE}"></canvas>
+    </span>`;
+}
+
+function loadMoonTexture() {
+  if (moonTextureCache) return Promise.resolve(moonTextureCache);
+  if (moonTexturePromise) return moonTexturePromise;
+
+  moonTexturePromise = new Promise((resolve, reject) => {
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = () => {
+      const size = MOON_CANVAS_SIZE;
+      const off = document.createElement('canvas');
+      off.width = size;
+      off.height = size;
+      const ctx = off.getContext('2d', { willReadFrequently: true });
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+
+      // Fit full-moon disc cleanly to MOON_DISC_NORM_R * size centered at (size/2, size/2).
+      const srcDiscRatio = MOON_TEX_DISC_RATIO;
+      const scale = MOON_DISC_NORM_R / srcDiscRatio;
+      const drawW = size * scale;
+      const drawH = size * scale;
+      const dx = (size - drawW) * 0.5;
+      const dy = (size - drawH) * 0.5;
+      ctx.drawImage(img, dx, dy, drawW, drawH);
+
+      const pixels = ctx.getImageData(0, 0, size, size).data;
+      const lum = new Float32Array(size * size);
+      for (let i = 0, p = 0; i < lum.length; i++, p += 4) {
+        lum[i] = (0.299 * pixels[p] + 0.587 * pixels[p + 1] + 0.114 * pixels[p + 2]) / 255;
+      }
+
+      moonTextureCache = { size, pixels, lum };
+      resolve(moonTextureCache);
+    };
+    img.onerror = (err) => {
+      moonTexturePromise = null;
+      reject(err);
+    };
+    img.src = MOON_TEXTURE_URL;
+  });
+
+  return moonTexturePromise;
+}
+
+function clamp01(v) {
+  return v < 0 ? 0 : v > 1 ? 1 : v;
+}
+
+function smoothstep(edge0, edge1, x) {
+  const t = clamp01((x - edge0) / (edge1 - edge0));
+  return t * t * (3 - 2 * t);
+}
+
+function renderPhaseToOffscreen(phaseFraction, period, showStars, tex) {
+  const f = Number.isFinite(phaseFraction) ? ((phaseFraction % 1) + 1) % 1 : 0.25;
+  const bucket = Math.round(f * 360) % 360;
+  const key = `${bucket}|${period}|${showStars ? 1 : 0}`;
+  const cached = moonPhaseCache.get(key);
+  if (cached) return cached;
+
+  const size = tex.size;
+  const pixels = tex.pixels;
+  const lum = tex.lum;
+  const discR = size * MOON_DISC_NORM_R;
+  const half = (size - 1) * 0.5;
+
+  // Illumination vector preserving lunarCalendar.js & northern-hemisphere convention:
+  // f=0 New -> S=(0,0,-1); f=0.25 First Quarter (right lit) -> S=(+1,0,0);
+  // f=0.5 Full -> S=(0,0,+1); f=0.75 Last Quarter (left lit) -> S=(-1,0,0).
+  const theta = f * Math.PI * 2;
+  const sx = Math.sin(theta);
+  const sz = -Math.cos(theta);
+  const sy = -0.04;
+  const sLen = Math.hypot(sx, sy, sz);
+  const lX = sx / sLen;
+  const lY = sy / sLen;
+  const lZ = sz / sLen;
+
+  const illumination = (1 - Math.cos(theta)) * 0.5;
+
+  const outCanvas = document.createElement('canvas');
+  outCanvas.width = size;
+  outCanvas.height = size;
+  const outCtx = outCanvas.getContext('2d');
+
+  // Pure isolated lunar disc on transparent canvas — NO decorative stars, NO outer ring, NO halo box
+  const moonLayer = outCtx.createImageData(size, size);
+  const md = moonLayer.data;
+
+  // Subtle neutral Earthshine strength so the dark portion still reads gently like the real moon from Earth
+  const earthAlphaBase = 0.28 + (1 - illumination) * 0.26; // ~0.54 at New Moon, ~0.34 at Crescent/Quarter
+
+  for (let y = 0; y < size; y++) {
+    const ny = (y - half) / discR;
+    const ny2 = ny * ny;
+    for (let x = 0; x < size; x++) {
+      const nx = (x - half) / discR;
+      const r2 = nx * nx + ny2;
+      if (r2 > 1.015) continue;
+
+      const idx = y * size + x;
+      const p = idx * 4;
+      const dist = Math.sqrt(r2);
+      // Clean antialiased circular cutout edge
+      const edgeA = clamp01((1.005 - dist) / 0.015);
+      if (edgeA <= 0.004) continue;
+
+      const nz = Math.sqrt(Math.max(0, 1 - Math.min(1, r2)));
+      const texR = pixels[p];
+      const texG = pixels[p + 1];
+      const texB = pixels[p + 2];
+
+      const dot = nx * lX + ny * lY + nz * lZ;
+      // Soft photographic terminator transition matching how the real Moon shades in Earth's sky
+      const termMask = smoothstep(-0.085, 0.14, dot);
+
+      // Gentle photographic phase falloff — preserves the real pearl-ivory texture without harsh CGI contrast
+      const softPhase = Math.pow(Math.max(0, dot), 0.34);
+      const fullFactor = 0.90 + smoothstep(0.32, 0.50, Math.min(f, 1 - f)) * 0.12;
+      const litGain = (0.76 + 0.28 * softPhase) * fullFactor;
+
+      // Very subtle cool silver-slate Earthshine matching the supplied moon.jpeg aesthetic
+      const earthNorm = 0.34 + lum[idx] * 0.66;
+      const er = texR * 0.40 * earthNorm + 20;
+      const eg = texG * 0.43 * earthNorm + 25;
+      const eb = texB * 0.49 * earthNorm + 35;
+
+      const sr = Math.min(255, texR * litGain);
+      const sg = Math.min(255, texG * litGain);
+      const sb = Math.min(255, texB * litGain);
+
+      // Blend RGB and alpha cleanly: sunlit side is 100% opaque, unlit side softly translucent
+      const finalR = Math.round(er * (1 - termMask) + sr * termMask);
+      const finalG = Math.round(eg * (1 - termMask) + sg * termMask);
+      const finalB = Math.round(eb * (1 - termMask) + sb * termMask);
+      const phaseAlpha = earthAlphaBase * (1 - termMask) + 1.0 * termMask;
+
+      md[p] = finalR;
+      md[p + 1] = finalG;
+      md[p + 2] = finalB;
+      md[p + 3] = Math.round(edgeA * phaseAlpha * 255);
+    }
+  }
+
+  outCtx.putImageData(moonLayer, 0, 0);
+
+  if (moonPhaseCache.size >= MAX_PHASE_CACHE) {
+    const oldest = moonPhaseCache.keys().next().value;
+    if (oldest !== undefined) moonPhaseCache.delete(oldest);
+  }
+  moonPhaseCache.set(key, outCanvas);
+  return outCanvas;
+}
+
+/**
+ * Renders a specific live lunar phase onto a target <canvas> element.
+ */
+export async function renderMoonPhaseToCanvas(canvas, phaseFraction, { period = 'bedtime', showStars = false } = {}) {
+  if (!canvas) return false;
+  const tex = await loadMoonTexture();
+  if (!canvas.isConnected) return false;
+  const rendered = renderPhaseToOffscreen(phaseFraction, period, showStars, tex);
+  if (canvas.width !== rendered.width) canvas.width = rendered.width;
+  if (canvas.height !== rendered.height) canvas.height = rendered.height;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(rendered, 0, 0);
+  return true;
+}
+
+/**
+ * Hydrates all live Moon orbs inside the provided root element using the real-time
+ * lunar phase supplied via data-moon-phase from lunarCalendar.js.
+ */
+export function hydrateMoonCanvases(root = document) {
+  if (!root || typeof root.querySelectorAll !== 'function') return;
+  const orbs = root.querySelectorAll('[data-moon-orb]');
+  orbs.forEach((orb) => {
+    const canvas = orb.querySelector('.home-hero__moon-canvas');
+    if (!canvas) return;
+    const phase = Number.parseFloat(orb.dataset.moonPhase);
+    const period = orb.dataset.moonPeriod || 'bedtime';
+    const showStars = orb.dataset.moonStars === '1';
+    renderMoonPhaseToCanvas(canvas, phase, { period, showStars })
+      .then((ok) => {
+        if (ok && orb.isConnected) orb.classList.add('is-ready');
+      })
+      .catch(() => {
+        // Fallback inline SVG remains cleanly visible if texture fails to load offline.
+      });
+  });
 }

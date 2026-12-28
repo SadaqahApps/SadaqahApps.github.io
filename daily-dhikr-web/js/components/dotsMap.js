@@ -2,6 +2,8 @@
  * Interactive sideways fast-scroll dots map (SidewaysScrollDotsMap):
  * Tap any dot to jump or pointer-drag across the strip to scrub live.
  */
+import { t, tf } from '../state/store.js';
+
 export function mountDotsMap(container, { count, activeIndex, doneFlags, onSelect }) {
   if (!container || count < 1) {
     if (container) container.innerHTML = '';
@@ -9,12 +11,12 @@ export function mountDotsMap(container, { count, activeIndex, doneFlags, onSelec
   }
   container.className = 'dots-map';
   container.setAttribute('role', 'tablist');
-  container.setAttribute('aria-label', 'Jump to dhikr');
+  container.setAttribute('aria-label', t('jump_to_dhikr', 'Jump to dhikr'));
   container.innerHTML = Array.from({ length: count }, (_, i) => {
     const cls = ['dots-map__dot'];
     if (doneFlags[i]) cls.push('is-done');
     if (i === activeIndex) cls.push('is-active');
-    return `<button type="button" class="${cls.join(' ')}" data-dot-idx="${i}" role="tab" aria-selected="${i === activeIndex}" aria-label="Dhikr ${i + 1} of ${count}"></button>`;
+    return `<button type="button" class="${cls.join(' ')}" data-dot-idx="${i}" role="tab" aria-selected="${i === activeIndex}" aria-label="${tf('dhikr_of_total_aria', 'Dhikr {0} of {1}', i + 1, count)}"></button>`;
   }).join('');
 
   let lastPicked = activeIndex;

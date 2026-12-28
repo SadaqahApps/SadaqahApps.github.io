@@ -8,7 +8,7 @@
  * - Dock: Sideways fast-scroll dots map + Prev / Next navigation
  */
 import {
-  state, t, getItemsForCategory, getProgress, getTargetCountFor, setItemProgress,
+  state, t, tf, getItemsForCategory, getProgress, getTargetCountFor, setItemProgress,
   resetCategoryProgress, toggleBookmark, isOneTap, isStreakIncluded, updatePrefs, showToast,
 } from '../state/store.js';
 import {
@@ -123,30 +123,34 @@ function renderCardBodyHtml(item, lang) {
   `;
 }
 
-function renderInlineAudioBar(item, curCat, prayerArg) {
+function renderInlineAudioBar(item) {
   const isCurrent = playerState.currentItem?.id === item.id;
   const isPlaying = isCurrent && playerState.playing;
   const isLoading = isCurrent && playerState.loading;
   const label = isLoading
     ? t('loading_recitation', 'Loading recitation…')
     : isPlaying
-      ? t('now_playing', 'Playing recitation')
-      : t('listen_label', 'Listen to recitation');
+      ? t('playing', 'Playing')
+      : t('listen_label', 'Listen');
   const sub = isCurrent && playerState.error
     ? playerState.error
-    : t('reciter_name', 'Muhammad Jumah · OpenDua');
+    : `${t('reciter_name', 'Muhammad Jumah')} · OpenDua`;
+
+  const playPauseLabel = isPlaying ? t('pause_btn', 'Pause') : t('play_btn', 'Play');
+  const replayLabel = t('replay_btn', 'Replay');
+  const saveOfflineLabel = t('save_offline', 'Save offline');
 
   return `
     <div class="inline-audio-bar" data-stop-tap data-audio-bar="${escapeHtml(item.id)}">
-      <button type="button" class="inline-audio-bar__play" data-audio-play="${escapeHtml(item.id)}" aria-label="${isPlaying ? 'Pause' : 'Play'}">
+      <button type="button" class="inline-audio-bar__play" data-audio-play="${escapeHtml(item.id)}" aria-label="${escapeHtml(playPauseLabel)}" title="${escapeHtml(playPauseLabel)}">
         ${isPlaying ? ICONS.pause() : ICONS.play()}
       </button>
       <div class="inline-audio-bar__meta">
         <div class="inline-audio-bar__label">${escapeHtml(label)}</div>
         <div class="inline-audio-bar__sub">${escapeHtml(sub)}</div>
       </div>
-      ${isCurrent ? `<button type="button" class="inline-audio-bar__icon" data-audio-replay="${escapeHtml(item.id)}" aria-label="Replay" title="Replay">${ICONS.reset()}</button>` : ''}
-      <button type="button" class="inline-audio-bar__icon" data-audio-cache="${escapeHtml(item.id)}" aria-label="Save offline" title="Save offline">${ICONS.cloudDownload()}</button>
+      ${isCurrent ? `<button type="button" class="inline-audio-bar__icon" data-audio-replay="${escapeHtml(item.id)}" aria-label="${escapeHtml(replayLabel)}" title="${escapeHtml(replayLabel)}">${ICONS.reset()}</button>` : ''}
+      <button type="button" class="inline-audio-bar__icon" data-audio-cache="${escapeHtml(item.id)}" aria-label="${escapeHtml(saveOfflineLabel)}" title="${escapeHtml(saveOfflineLabel)}">${ICONS.cloudDownload()}</button>
     </div>`;
 }
 
@@ -154,6 +158,7 @@ export function renderReaderScreen(main, route) {
   cleanupReaderListeners();
   main.className = 'app-main app-main--reader screen--reader';
   const lang = state.prefs.selectedLanguage;
+  const rtl = isRtl(lang);
   const category = route.category || 'morning';
   const isHisnulReadOnly = !!route.hisnulCategoryId && route.hisnulCategoryId !== 'salah_duas';
   const showCounter = !isHisnulReadOnly;
@@ -184,24 +189,25 @@ export function renderReaderScreen(main, route) {
   }
 
   const headerTitle = route.bookmarksOnly
-    ? t('bookmarks', 'Bookmarks')
+    ? t('bookmarks_title', 'Bookmarked Dhikrs')
     : route.hisnulCategoryId
-      ? (state.hisnulCategories.find((c) => c.id === route.hisnulCategoryId)?.defaultTitle || 'Hisnul Muslim')
+      ? (() => {
+          const hc = state.hisnulCategories.find((c) => c.id === route.hisnulCategoryId);
+          return hc ? t(hc.titleKey, hc.defaultTitle) : t('hisnul_muslim_label', 'Hisnul Muslim');
+        })()
       : route.folderId != null
-        ? (state.customFolders.find((f) => f.id === route.folderId)?.name || 'Folder')
+        ? (state.customFolders.find((f) => f.id === route.folderId)?.name || t('collections_title', 'Collection'))
         : isAfterSalah
-          ? t('cat_after_salah', 'After Salah')
+          ? t('cat_after_salah', 'After salah')
           : t(`${category}_title`, category[0].toUpperCase() + category.slice(1));
 
   const syncInlineAudioBars = () => {
-    const curCat = isAfterSalah ? 'after_salah' : category;
-    const prayerArg = isAfterSalah ? activePrayer : null;
     main.querySelectorAll('[data-audio-bar]').forEach((bar) => {
       const id = bar.dataset.audioBar;
       const item = items.find((i) => i.id === id);
       if (!item) return;
       const wrapper = document.createElement('div');
-      wrapper.innerHTML = renderInlineAudioBar(item, curCat, prayerArg);
+      wrapper.innerHTML = renderInlineAudioBar(item);
       const next = wrapper.firstElementChild;
       if (next) {
         wireAudioBar(next);
@@ -240,13 +246,13 @@ export function renderReaderScreen(main, route) {
           btn.disabled = true;
           const info = await fetchOpenDuaAudioInfo(ref);
           if (info?.url && (await isAudioCached(info.url))) {
-            showToast('Already saved offline');
+            showToast(t('audio_already_saved', 'Already saved offline'));
           } else {
             await cacheAudioForOffline(ref);
-            showToast('Saved for offline playback');
+            showToast(t('audio_saved_offline', 'Saved for offline playback'));
           }
         } catch (err) {
-          showToast(err?.message || 'Could not download audio');
+          showToast(err?.message || t('msg_audio_dl_err', 'Could not download audio.'));
         } finally {
           btn.disabled = false;
         }
@@ -268,92 +274,109 @@ export function renderReaderScreen(main, route) {
     const arabicOnly = lang === 'ar';
     const isScrollMode = !!state.prefs.readerScrollMode;
     main.classList.toggle('is-pager-mode', !isScrollMode && items.length > 0);
+    main.classList.toggle('has-salah-rail', isAfterSalah);
+
+    const salahPillsHtml = isAfterSalah ? `
+      <div class="salah-side-rail" role="tablist" aria-label="${escapeHtml(t('cat_after_salah', 'After salah'))}">
+        ${(state.afterSalahStructure.prayers || []).map((p) => {
+          const pItems = getItemsForCategory('after_salah', { prayer: p.id });
+          const pDone = pItems.length > 0 && pItems.every((x) => getProgress(x.id, 'after_salah', p.id).completed);
+          const pLabel = t(p.titleKey, p.defaultTitle);
+          return `
+            <button type="button" class="salah-side-pill ${p.id === activePrayer ? 'is-active' : ''}" data-prayer="${p.id}" role="tab" aria-selected="${p.id === activePrayer}" aria-label="${escapeHtml(pLabel)}${pDone ? ' · ' + escapeHtml(t('completed_btn', 'Completed')) : ''}">
+              <span class="salah-side-pill__label">${escapeHtml(pLabel)}</span>
+              ${pDone ? '<span class="salah-side-pill__check" aria-hidden="true">✓</span>' : ''}
+            </button>`;
+        }).join('')}
+      </div>` : '';
+
+    const shareLabel = t('share_image_btn', 'Share');
+    const bookmarkLabel = t('bookmark_action', 'Bookmark');
+    const folderLabel = t('assign_folders_title', 'Add to Folders');
+    const studioLabel = t('picture_studio_title', 'Create Image');
+    const editLabel = t('edit_btn', 'Edit');
+    const resetSessionLabel = t('reset_session', 'Reset session');
+    const moreOptionsLabel = t('more_options', 'More options');
+    const resetCountLabel = t('reset_count', 'Reset count');
+    const countLabel = t('counter_action', 'Count');
+    const prevArrow = rtl ? '→' : '←';
+    const nextArrow = rtl ? '←' : '→';
 
     main.innerHTML = `
       <header class="top-bar">
         <button type="button" class="icon-btn" data-back aria-label="${escapeHtml(t('back', 'Back'))}">${ICONS.back()}</button>
         <div class="top-bar__title-wrap">
           <h1 class="top-bar__title">${escapeHtml(headerTitle)}</h1>
-          <p class="top-bar__subtitle">${items.length > 0 ? `${activeIdx + 1} / ${items.length}` : '0 items'}</p>
+          <p class="top-bar__subtitle">${items.length > 0 ? `${activeIdx + 1} / ${items.length}` : escapeHtml(t('items_zero', '0 items'))}</p>
         </div>
+        ${isAfterSalah ? `
+          <div class="row" style="gap:0.3rem;flex-shrink:0">
+            <button type="button" class="streak-pill" data-nav="#/salah-achievements" aria-label="${escapeHtml(t('salah_streak_label', 'Salah streak'))}" style="min-height:32px;padding:0.2rem 0.5rem;font-size:0.76rem">
+              <span style="color:var(--streak-morning);display:inline-flex">${ICONS.flame()}</span>
+              <span>${salahStats?.currentStreak || 0}d</span>
+            </button>
+            <button type="button" class="streak-pill" data-nav="#/salah-achievements" aria-label="${escapeHtml(t('longest_salah_streak', 'Longest Salah streak'))}" style="min-height:32px;padding:0.2rem 0.5rem;font-size:0.76rem">
+              <span style="color:var(--streak-evening);display:inline-flex">${ICONS.trophy()}</span>
+              <span>${salahStats?.longestStreak || 0}d</span>
+            </button>
+            <button type="button" class="streak-pill" data-nav="#/history" style="min-height:32px;padding:0.2rem 0.5rem;font-size:0.76rem;color:var(--accent)">
+              <span>${escapeHtml(t('history', 'History'))}</span>
+              ${ICONS.chevronRight()}
+            </button>
+          </div>` : ''}
         <div class="top-bar__actions">
           ${!isHisnulReadOnly ? `
             <button type="button" class="icon-btn" data-nav="#/manage/${manageCat}" aria-label="${escapeHtml(t('manage_dhikr_title', 'Manage'))}" title="${escapeHtml(t('manage_dhikr_title', 'Manage'))}">${ICONS.sliders()}</button>` : ''}
           ${showCounter ? `
-            <button type="button" class="icon-btn" data-reset-session aria-label="Reset session" title="Reset session">${ICONS.reset()}</button>` : ''}
+            <button type="button" class="icon-btn" data-reset-session aria-label="${escapeHtml(resetSessionLabel)}" title="${escapeHtml(resetSessionLabel)}">${ICONS.reset()}</button>` : ''}
           <div class="overflow-anchor">
-            <button type="button" class="icon-btn ${overflowOpen ? 'icon-btn--active' : ''}" id="reader-overflow-btn" aria-haspopup="menu" aria-expanded="${overflowOpen}" aria-label="More options" title="More options">${ICONS.moreVert()}</button>
+            <button type="button" class="icon-btn ${overflowOpen ? 'icon-btn--active' : ''}" id="reader-overflow-btn" aria-haspopup="menu" aria-expanded="${overflowOpen}" aria-label="${escapeHtml(moreOptionsLabel)}" title="${escapeHtml(moreOptionsLabel)}">${ICONS.moreVert()}</button>
             ${overflowOpen ? `
               <div class="overflow-menu" role="menu" id="reader-overflow-menu">
                 ${hasAnyAudio ? `
                   <button type="button" class="overflow-menu__item" role="menuitem" data-menu-action="play-all">
-                    <span>Play All Audio</span>${ICONS.play()}
+                    <span>${escapeHtml(t('play_all_audio', 'Play All Audio'))}</span>${ICONS.play()}
                   </button>
                   <div class="overflow-menu__sep"></div>` : ''}
                 ${!arabicOnly ? `
                   <button type="button" class="overflow-menu__item" role="menuitem" data-menu-action="toggle-wbw">
-                    <span>Word-by-Word</span><span>${state.prefs.showWordByWord ? '✓' : ''}</span>
+                    <span>${escapeHtml(t('word_by_word_short', 'Word-by-Word'))}</span><span>${state.prefs.showWordByWord ? '✓' : ''}</span>
                   </button>
                   <button type="button" class="overflow-menu__item" role="menuitem" data-menu-action="toggle-translit">
-                    <span>Transliteration</span><span>${state.prefs.showTransliteration ? '✓' : ''}</span>
+                    <span>${escapeHtml(t('transliteration_short', 'Transliteration'))}</span><span>${state.prefs.showTransliteration ? '✓' : ''}</span>
                   </button>
                   <button type="button" class="overflow-menu__item" role="menuitem" data-menu-action="toggle-translation">
-                    <span>Translation</span><span>${state.prefs.showTranslation ? '✓' : ''}</span>
+                    <span>${escapeHtml(t('translation_short', 'Translation'))}</span><span>${state.prefs.showTranslation ? '✓' : ''}</span>
                   </button>
                   <div class="overflow-menu__sep"></div>` : ''}
                 <button type="button" class="overflow-menu__item" role="menuitem" data-menu-action="toggle-scroll">
-                  <span>${state.prefs.readerScrollMode ? 'Swipe Pager Mode' : 'Scroll View Mode'}</span>${ICONS.scroll()}
+                  <span>${escapeHtml(state.prefs.readerScrollMode ? t('swipe_pager_mode', 'Swipe Pager Mode') : t('scroll_view_mode', 'Scroll View Mode'))}</span>${ICONS.scroll()}
                 </button>
                 <button type="button" class="overflow-menu__item" role="menuitem" data-menu-action="display-settings">
-                  <span>Display &amp; Fonts</span>${ICONS.textFields()}
+                  <span>${escapeHtml(t('display_and_fonts', 'Display & Fonts'))}</span>${ICONS.textFields()}
                 </button>
                 ${!isHisnulReadOnly ? `
                   <button type="button" class="overflow-menu__item" role="menuitem" data-menu-action="manage">
-                    <span>Manage List</span>${ICONS.sliders()}
+                    <span>${escapeHtml(t('manage_list_action', 'Manage List'))}</span>${ICONS.sliders()}
                   </button>` : ''}
                 ${showCounter ? `
                   <div class="overflow-menu__sep"></div>
                   <button type="button" class="overflow-menu__item" role="menuitem" data-menu-action="reset">
-                    <span>Reset Session</span>${ICONS.reset()}
+                    <span>${escapeHtml(resetSessionLabel)}</span>${ICONS.reset()}
                   </button>` : ''}
               </div>` : ''}
           </div>
         </div>
       </header>
 
-      ${isAfterSalah ? `
-        <div class="reader-salah-bar">
-          <div class="streak-pills">
-            <button type="button" class="streak-pill" data-nav="#/salah-achievements" aria-label="Salah streak">
-              <span style="color:var(--streak-morning);display:inline-flex">${ICONS.flame()}</span>
-              <span>${salahStats?.currentStreak || 0}d</span>
-            </button>
-            <button type="button" class="streak-pill" data-nav="#/salah-achievements" aria-label="Longest Salah streak">
-              <span style="color:var(--streak-evening);display:inline-flex">${ICONS.trophy()}</span>
-              <span>${salahStats?.longestStreak || 0}d</span>
-            </button>
-          </div>
-          <button type="button" class="streak-pill" data-nav="#/history" style="color:var(--accent)">
-            <span>${escapeHtml(t('history', 'History'))}</span>
-            ${ICONS.chevronRight()}
-          </button>
-        </div>
-        <div class="tab-strip" style="margin-bottom:0.75rem" role="tablist">
-          ${(state.afterSalahStructure.prayers || []).map((p) => {
-            const pItems = getItemsForCategory('after_salah', { prayer: p.id });
-            const pDone = pItems.length > 0 && pItems.every((x) => getProgress(x.id, 'after_salah', p.id).completed);
-            return `
-              <button type="button" class="tab-btn ${p.id === activePrayer ? 'is-active' : ''}" data-prayer="${p.id}" role="tab" aria-selected="${p.id === activePrayer}">
-                ${escapeHtml(t(p.titleKey, p.defaultTitle))}${pDone ? ' ✓' : ''}
-              </button>`;
-          }).join('')}
-        </div>` : ''}
+      
 
       ${allSessionDone ? `
         <div class="glass-card complete-banner" style="margin-bottom:0.75rem">
           <strong>${escapeHtml(t('session_complete_body', 'All dhikr for this session are completed!'))}</strong>
         </div>` : ''}
 
+      ${isAfterSalah ? `<div class="salah-reader-layout">${salahPillsHtml}<div class="salah-reader-main">` : ''}
       ${items.length === 0 ? `
         <div class="glass-card empty-state">
           <p>${escapeHtml(t('folder_empty_body', 'No dhikr items to display here yet.'))}</p>
@@ -369,7 +392,7 @@ export function renderReaderScreen(main, route) {
             const isTahlil = item.id === 'm_la_ilaha_10';
             const reciteLabel = isTahlil
               ? t('tahlil_recite_range', 'Recite 10× or 100×')
-              : `${t('recite_prefix', 'Recite')} ${target}×`;
+              : tf('recite_count_label', 'Recite {0}×', target);
             const showRecitePill = showCounter || target > 1;
             return `
               <div class="reader-slide" data-slide-idx="${idx}">
@@ -380,16 +403,16 @@ export function renderReaderScreen(main, route) {
                     <!-- Action row BELOW title matching Android DhikrCardContent.kt -->
                     <div class="dhikr-action-row" data-stop-tap>
                       <div class="dhikr-action-row__icons">
-                        <button type="button" class="dhikr-action-icon" data-share="${escapeHtml(item.id)}" aria-label="Share" title="Share">${ICONS.share()}</button>
-                        <button type="button" class="dhikr-action-icon ${bookmarked ? 'is-active' : ''}" data-bookmark="${escapeHtml(item.id)}" aria-label="Bookmark" title="Bookmark">${ICONS.bookmark(bookmarked)}</button>
-                        <button type="button" class="dhikr-action-icon ${folderCount > 0 ? 'is-active' : ''}" data-folder="${escapeHtml(item.id)}" aria-label="Add to folder" title="Add to folder">${ICONS.folder(folderCount > 0)}</button>
-                        <button type="button" class="dhikr-action-icon" data-studio="${escapeHtml(item.id)}" aria-label="Dua Picture Studio" title="Dua Picture Studio">${ICONS.image()}</button>
-                        ${item.isCustom ? `<button type="button" class="dhikr-action-icon" data-edit="${escapeHtml(item.id)}" aria-label="Edit" title="Edit">${ICONS.edit()}</button>` : ''}
+                        <button type="button" class="dhikr-action-icon" data-share="${escapeHtml(item.id)}" aria-label="${escapeHtml(shareLabel)}" title="${escapeHtml(shareLabel)}">${ICONS.share()}</button>
+                        <button type="button" class="dhikr-action-icon ${bookmarked ? 'is-active' : ''}" data-bookmark="${escapeHtml(item.id)}" aria-label="${escapeHtml(bookmarkLabel)}" title="${escapeHtml(bookmarkLabel)}">${ICONS.bookmark(bookmarked)}</button>
+                        <button type="button" class="dhikr-action-icon ${folderCount > 0 ? 'is-active' : ''}" data-folder="${escapeHtml(item.id)}" aria-label="${escapeHtml(folderLabel)}" title="${escapeHtml(folderLabel)}">${ICONS.folder(folderCount > 0)}</button>
+                        <button type="button" class="dhikr-action-icon" data-studio="${escapeHtml(item.id)}" aria-label="${escapeHtml(studioLabel)}" title="${escapeHtml(studioLabel)}">${ICONS.image()}</button>
+                        ${item.isCustom ? `<button type="button" class="dhikr-action-icon" data-edit="${escapeHtml(item.id)}" aria-label="${escapeHtml(editLabel)}" title="${escapeHtml(editLabel)}">${ICONS.edit()}</button>` : ''}
                       </div>
                       ${showRecitePill ? `<span class="recite-pill">${escapeHtml(reciteLabel)}</span>` : ''}
                     </div>
 
-                    ${hasAudio ? renderInlineAudioBar(item, curCat, prayerArg) : ''}
+                    ${hasAudio ? renderInlineAudioBar(item) : ''}
                   </div>
 
                   <div class="dhikr-card__body">
@@ -406,13 +429,13 @@ export function renderReaderScreen(main, route) {
                       ${showCounter ? `
                         <div class="row" style="gap:0.45rem;align-items:center">
                           ${prog.currentCount > 0 && !prog.completed && !oneTap ? `
-                            <button type="button" class="dhikr-action-icon" data-reset-item="${idx}" aria-label="Reset count" title="Reset count">${ICONS.reset()}</button>` : ''}
+                            <button type="button" class="dhikr-action-icon" data-reset-item="${idx}" aria-label="${escapeHtml(resetCountLabel)}" title="${escapeHtml(resetCountLabel)}">${ICONS.reset()}</button>` : ''}
                           ${oneTap ? `
                             <button type="button" class="one-tap-btn ${prog.completed ? 'is-done' : ''}" data-tap-btn="${idx}">
                               ${ICONS.check()}
                               <span>${prog.completed ? escapeHtml(t('counter_mode_done', 'Completed')) : escapeHtml(t('counter_mode_tap', 'Tap to Complete'))}</span>
                             </button>` : `
-                            <button type="button" style="background:none;border:0;padding:0;cursor:pointer" data-tap-btn="${idx}" aria-label="Count">
+                            <button type="button" style="background:none;border:0;padding:0;cursor:pointer" data-tap-btn="${idx}" aria-label="${escapeHtml(countLabel)}">
                               ${renderProgressRing({
                                 current: prog.currentCount,
                                 target,
@@ -429,16 +452,18 @@ export function renderReaderScreen(main, route) {
               </div>`;
           }).join('')}
         </div>
+        ${isAfterSalah ? `</div></div>` : ''}
 
         <div class="reader-dock">
           <div id="dots-map-host"></div>
           <div class="row row--between" style="font-size:0.78rem;color:var(--text-muted)">
-            <button type="button" class="btn btn--sm" data-prev-card ${activeIdx <= 0 ? 'disabled' : ''}>← Prev</button>
+            <button type="button" class="btn btn--sm" data-prev-card ${activeIdx <= 0 ? 'disabled' : ''}>${prevArrow} ${escapeHtml(t('prev_short', 'Prev'))}</button>
             <span style="font-weight:600;font-variant-numeric:tabular-nums">${activeIdx + 1} / ${items.length}</span>
-            <button type="button" class="btn btn--sm" data-next-card ${activeIdx >= items.length - 1 ? 'disabled' : ''}>Next →</button>
+            <button type="button" class="btn btn--sm" data-next-card ${activeIdx >= items.length - 1 ? 'disabled' : ''}>${escapeHtml(t('next', 'Next'))} ${nextArrow}</button>
           </div>
         </div>
       `}
+      ${items.length === 0 && isAfterSalah ? `</div></div>` : ''}
     `;
 
     // Wire top bar & overflow menu
@@ -494,7 +519,7 @@ export function renderReaderScreen(main, route) {
         } else if (act === 'reset') {
           await resetCategoryProgress(curCat, prayerArg);
           activeIdx = 0;
-          showToast('Session reset');
+          showToast(t('session_reset_toast', 'Session reset'));
           draw();
         }
       });
@@ -561,7 +586,7 @@ export function renderReaderScreen(main, route) {
       programmaticUntil = Date.now() + 320;
       const slide = pager.querySelector(`[data-slide-idx="${activeIdx}"]`);
       if (slide) {
-        pager.scrollLeft = Math.max(0, slide.offsetLeft - pager.offsetLeft);
+        slide.scrollIntoView({ behavior: 'auto', inline: 'start', block: 'nearest' });
       }
       lastPagerWidth = pager.clientWidth;
       syncNavControls();
@@ -663,7 +688,7 @@ export function renderReaderScreen(main, route) {
     main.querySelector('[data-reset-session]')?.addEventListener('click', async () => {
       await resetCategoryProgress(curCat, prayerArg);
       activeIdx = 0;
-      showToast('Session reset');
+      showToast(t('session_reset_toast', 'Session reset'));
       draw();
     });
     main.querySelector('[data-prev-card]')?.addEventListener('click', () => scrollToCard(activeIdx - 1));
@@ -697,11 +722,17 @@ export function renderReaderScreen(main, route) {
       btn.addEventListener('click', async () => {
         const it = state.dhikrsById.get(btn.dataset.share);
         if (!it) return;
-        const text = `${localizedTitle(it, lang)}\n\n${it.arabic}\n\n${localizedTranslation(it, lang)}\n\n— ${it.reference}`;
+        const src = localizeSource(it.reference, lang);
+        const text = `${localizedTitle(it, lang)}\n\n${it.arabic}${localizedTranslation(it, lang) ? `\n\n${localizedTranslation(it, lang)}` : ''}${src ? `\n\n— ${src}` : ''}`;
         if (navigator.share) {
           try { await navigator.share({ title: localizedTitle(it, lang), text }); return; } catch { /* fallback */ }
         }
-        try { await navigator.clipboard.writeText(text); showToast('Copied to clipboard'); } catch { showToast('Copy not available'); }
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(t('copied_to_clipboard', 'Copied to clipboard'));
+        } catch {
+          showToast(t('copy_not_available', 'Copy not available'));
+        }
       })
     );
 
