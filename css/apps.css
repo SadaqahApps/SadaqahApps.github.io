@@ -15,16 +15,16 @@ body[data-page="apps"] {
 .apps-backdrop::after {
   background:
     radial-gradient(
-      ellipse 90% 76% at 50% 42%,
-      rgba(46, 16, 8, 0.48) 0%,
-      rgba(24, 10, 5, 0.68) 100%
+      ellipse 94% 80% at 52% 40%,
+      rgba(36, 14, 7, 0.24) 0%,
+      rgba(26, 10, 5, 0.44) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(40, 14, 7, 0.46) 0%,
-      rgba(56, 18, 9, 0.36) 28%,
-      rgba(46, 16, 8, 0.46) 72%,
-      rgba(16, 40, 30, 0.58) 100%
+      rgba(34, 13, 6, 0.34) 0%,
+      rgba(44, 16, 8, 0.22) 32%,
+      rgba(36, 14, 7, 0.28) 72%,
+      rgba(16, 36, 28, 0.42) 100%
     );
 }
 
@@ -222,8 +222,10 @@ body[data-page="apps"] {
   color: var(--cream-muted);
 }
 
-/* Realistic Android Smartphone Mockup with Future-Video-Ready Media Slot */
+/* Daily Dhikr Static Photograph — Clean, Crisp Editorial Presentation */
 .device-showcase {
+  position: relative;
+  z-index: 2;
   margin: 0;
   display: flex;
   flex-direction: column;
@@ -231,104 +233,27 @@ body[data-page="apps"] {
   justify-content: center;
 }
 
-.android-device {
+.demo-phone-stage {
   position: relative;
-  width: min(100%, 268px);
-  padding: 10px 8px 11px;
-  border-radius: 36px;
-  background: linear-gradient(145deg, #353937 0%, #101412 38%, #1d211f 68%, #2e271d 100%);
-  border: 1px solid rgba(232, 202, 110, 0.46);
-  box-shadow:
-    0 28px 58px rgba(10, 5, 2, 0.62),
-    0 8px 18px rgba(10, 5, 2, 0.44),
-    inset 0 1px 1px rgba(255, 240, 200, 0.28),
-    inset 0 -1px 1px rgba(255, 240, 200, 0.1);
-}
-
-/* Physical Android side keys (volume rocker & power button) */
-.android-device::before,
-.android-device::after {
-  content: "";
-  position: absolute;
-  right: -3px;
-  width: 3px;
-  border-radius: 0 2px 2px 0;
-  background: linear-gradient(180deg, #4b4f4c 0%, #1a1f1c 100%);
-}
-
-.android-device::before {
-  top: 22%;
-  height: 54px;
-}
-
-.android-device::after {
-  top: 36%;
-  height: 30px;
-}
-
-/* Subtle Android earpiece speaker & punch-hole camera */
-.android-device__speaker {
-  position: relative;
-  width: 44px;
-  height: 3px;
-  margin: 0 auto 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.android-device__screen {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 619 / 1600;
-  border-radius: 26px;
-  overflow: hidden;
-  background: #0d2a20;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-
-/* Subtle punch-hole camera dot sitting cleanly at top edge of display */
-.android-device__camera {
-  position: absolute;
-  top: 8px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 3;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #2d3e46 0%, #070909 70%);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
-  pointer-events: none;
-}
-
-/* Subtle diagonal glass sheen reflection along bezel */
-.android-device__sheen {
-  position: absolute;
-  inset: 0;
   z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(
-    118deg,
-    rgba(255, 248, 228, 0.11) 0%,
-    rgba(255, 248, 228, 0.03) 26%,
-    transparent 44%
-  );
+  width: min(100%, 460px);
+  aspect-ratio: 864 / 1152;
+  margin-inline: auto;
 }
 
-/* Reusable screen media slot — accepts <img> now or looping <video> later */
-.android-screen__media {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  line-height: 0;
-}
-
-.android-screen__asset {
+.demo-phone-photo {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: contain;
+  height: auto;
+  aspect-ratio: 864 / 1152;
+  border-radius: 6px;
+  box-shadow:
+    0 22px 48px rgba(16, 6, 2, 0.44),
+    0 6px 16px rgba(16, 6, 2, 0.28);
+  opacity: 1;
+  visibility: visible;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 /* ==========================================================================
@@ -551,9 +476,8 @@ body[data-page="apps"] {
     margin-inline: auto;
   }
 
-  .android-device {
-    width: min(calc(100% - 8px), 244px);
-    max-width: calc(100% - 8px);
+  .demo-phone-stage {
+    width: min(100%, 380px);
     margin-inline: auto;
   }
 }
@@ -649,15 +573,8 @@ body[data-page="apps"] {
     max-width: 220px;
   }
 
-  .android-device {
-    width: min(calc(100% - 8px), 220px);
-    max-width: calc(100% - 8px);
-    padding: 9px 7px 10px;
-    border-radius: 32px;
-  }
-
-  .android-device__screen {
-    border-radius: 23px;
+  .demo-phone-stage {
+    width: min(100%, 316px);
   }
 }
 
@@ -692,7 +609,7 @@ body[data-page="apps"] {
 
 @media (max-width: 480px) {
   body[data-page="apps"] .container {
-    padding-inline: 0.9rem;
+    padding-inline: 1.2rem;
   }
 
   body[data-page="apps"] .site-header__inner {
@@ -774,14 +691,8 @@ body[data-page="apps"] {
 }
 
 @media (max-width: 380px) {
-  .android-device {
-    width: min(calc(100% - 8px), 196px);
-    max-width: calc(100% - 8px);
-    border-radius: 28px;
-  }
-
-  .android-device__screen {
-    border-radius: 20px;
+  .demo-phone-stage {
+    width: min(100%, 304px);
   }
 }
 
@@ -949,54 +860,91 @@ body[data-page="apps"] .apps-panel::before {
   display: none;
 }
 
-/* Daily Dhikr split proportions & typography rhythm */
+/* Daily Dhikr split proportions, localized readability veil & editorial rhythm */
+body[data-page="apps"] .apps-shell {
+  max-width: 1160px;
+}
+
 body[data-page="apps"] .apps-dhikr-grid {
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-  gap: clamp(2.25rem, 5vw, 4.5rem);
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: clamp(2.25rem, 4.8vw, 4.5rem);
+  padding-block: clamp(0.75rem, 1.8vw, 1.5rem) clamp(1.1rem, 2.5vw, 2rem);
+}
+
+body[data-page="apps"] .apps-dhikr-info {
+  position: relative;
+  z-index: 2;
+  padding-inline: clamp(0.15rem, 0.6vw, 0.5rem);
+}
+
+/* Soft, edgeless ambient shade behind the text column so cream/gold copy stays
+   razor-crisp without darkening the carved Moroccan archway or photograph */
+body[data-page="apps"] .apps-dhikr-info::before {
+  content: "";
+  position: absolute;
+  inset: -6rem -6.5rem -6rem -6.5rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 48% 48% at 50% 50%,
+    rgba(38, 14, 7, 0.54) 0%,
+    rgba(38, 14, 7, 0.34) 48%,
+    rgba(38, 14, 7, 0.12) 74%,
+    rgba(38, 14, 7, 0) 96%
+  );
 }
 
 body[data-page="apps"] .apps-kicker {
-  margin-bottom: 0.7rem;
-  letter-spacing: 0.12em;
+  margin-bottom: 0.85rem;
+  letter-spacing: 0.14em;
+  color: #f3d796;
 }
 
 body[data-page="apps"] .apps-showcase-title {
-  margin-bottom: 0.7rem;
-  line-height: 1.12;
-  letter-spacing: -0.005em;
+  margin-bottom: 0.85rem;
+  font-size: clamp(2.15rem, 3.7vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-shadow:
+    0 2px 18px rgba(14, 4, 2, 0.82),
+    0 1px 3px rgba(10, 3, 1, 0.9);
 }
 
 body[data-page="apps"] .apps-showcase-tagline {
-  margin: 0 0 1rem;
+  margin: 0 0 1.25rem;
   font-family: var(--font-serif);
-  font-size: clamp(1.06rem, 1.38vw, 1.18rem);
+  font-size: clamp(1.08rem, 1.42vw, 1.24rem);
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.46;
   color: var(--gold-light);
 }
 
 body[data-page="apps"] .apps-showcase-lead {
-  margin: 0 0 0.9rem;
-  max-width: 36rem;
-  line-height: 1.72;
+  margin: 0 0 1.05rem;
+  max-width: 31rem;
+  line-height: 1.74;
   color: var(--cream);
 }
 
 body[data-page="apps"] .apps-showcase-body {
-  margin: 0 0 1rem;
-  max-width: 36rem;
-  font-size: clamp(0.98rem, 1.18vw, 1.05rem);
-  line-height: 1.72;
+  margin: 0 0 1.25rem;
+  max-width: 32rem;
+  font-size: clamp(0.98rem, 1.15vw, 1.04rem);
+  line-height: 1.76;
   color: var(--cream-soft);
 }
 
 body[data-page="apps"] .apps-showcase-promise {
-  margin: 0 0 1.45rem;
-  font-size: 0.96rem;
+  margin: 0 0 1.85rem;
+  font-size: 0.97rem;
   font-weight: 600;
   line-height: 1.55;
-  color: var(--gold-light);
+  color: #f1d48f;
   letter-spacing: 0.01em;
+}
+
+body[data-page="apps"] .apps-actions {
+  gap: 1rem 2rem;
 }
 
 body[data-page="apps"] .apps-dhikr-features {
@@ -1019,20 +967,16 @@ body[data-page="apps"] .feature-accordion--compact {
   margin: 0 0 1.85rem;
 }
 
-/* Android demonstration — stronger desktop presence with softer bevel & shadow */
-body[data-page="apps"] .android-device {
-  width: min(100%, 294px);
-  padding: 8px 7px 9px;
-  border-radius: 34px;
-  border-color: rgba(232, 202, 110, 0.36);
-  box-shadow:
-    0 20px 44px rgba(10, 5, 2, 0.46),
-    0 4px 12px rgba(10, 5, 2, 0.3),
-    inset 0 1px 1px rgba(255, 240, 200, 0.22);
+/* Daily Dhikr phone demonstration sizing on desktop */
+body[data-page="apps"] .demo-phone-stage {
+  width: min(100%, 460px);
+  margin-inline: auto 0;
 }
 
-body[data-page="apps"] .android-device__screen {
-  border-radius: 25px;
+@media (min-width: 1360px) {
+  body[data-page="apps"] .demo-phone-stage {
+    width: min(100%, 480px);
+  }
 }
 
 /* Hadith Library illustration — remove nested emerald card framing */
@@ -1132,10 +1076,20 @@ body[data-page="apps"] .apps-future__invite-text {
   body[data-page="apps"] .apps-dhikr-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 2.25rem;
+    padding-block: 0.5rem 1.25rem;
   }
 
-  body[data-page="apps"] .android-device {
-    width: min(calc(100% - 8px), 252px);
+  body[data-page="apps"] .apps-dhikr-info {
+    padding-inline: 0.15rem;
+  }
+
+  body[data-page="apps"] .apps-dhikr-info::before {
+    inset: -3.5rem -1rem -3.5rem -1rem;
+  }
+
+  body[data-page="apps"] .demo-phone-stage {
+    width: min(100%, 400px);
+    margin-inline: auto;
   }
 
   body[data-page="apps"] .hadith-visual__svg {
@@ -1156,14 +1110,8 @@ body[data-page="apps"] .apps-future__invite-text {
     padding-top: 2rem;
   }
 
-  body[data-page="apps"] .android-device {
-    width: min(calc(100% - 8px), 226px);
-    padding: 8px 6px 9px;
-    border-radius: 30px;
-  }
-
-  body[data-page="apps"] .android-device__screen {
-    border-radius: 22px;
+  body[data-page="apps"] .demo-phone-stage {
+    width: min(100%, 316px);
   }
 
   body[data-page="apps"] .hadith-visual {
@@ -1194,13 +1142,8 @@ body[data-page="apps"] .apps-future__invite-text {
 }
 
 @media (max-width: 380px) {
-  body[data-page="apps"] .android-device {
-    width: min(calc(100% - 8px), 198px);
-    border-radius: 26px;
-  }
-
-  body[data-page="apps"] .android-device__screen {
-    border-radius: 19px;
+  body[data-page="apps"] .demo-phone-stage {
+    width: min(100%, 304px);
   }
 }
 

@@ -106,34 +106,15 @@
                 class="device-showcase"
                 aria-label="Daily Dhikr Android application preview"
               >
-                <div class="android-device">
-                  <div class="android-device__speaker" aria-hidden="true"></div>
-                  <div class="android-device__screen">
-                    <span class="android-device__camera" aria-hidden="true"></span>
-                    <span class="android-device__sheen" aria-hidden="true"></span>
-                    <!--
-                      Future video-ready media slot:
-                      Replace the <img> below with a looping <video> using class="android-screen__asset"
-                      (autoplay loop muted playsinline) when a demonstration video is ready.
-                    -->
-                    <div
-                      class="android-screen__media"
-                      data-media-slot="daily-dhikr-demo"
-                      data-media-type="video"
-                    >
-                      <video
-                        class="android-screen__asset"
-                        src="../public/assets/aistudio/Demophone_25151622.mp4"
-                        autoplay
-                        loop
-                        muted
-                        playsinline
-                        preload="auto"
-                        onended="this.currentTime=0;this.play();"
-                        aria-label="Demonstration video of Daily Dhikr application"
-                      ></video>
-                    </div>
-                  </div>
+                <div class="demo-phone-stage">
+                  <img
+                    class="demo-phone-photo"
+                    src="../public/assets/aistudio/DemoPhone-pic1_651ac572.jpeg"
+                    width="864"
+                    height="1152"
+                    alt="Person sitting in a mosque holding an Android phone displaying Daily Dhikr morning adhkar"
+                    decoding="async"
+                  />
                 </div>
               </figure>
             </div>

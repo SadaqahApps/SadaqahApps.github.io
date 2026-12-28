@@ -137,356 +137,22 @@ body[data-page="home"] .hero__promise {
 }
 
 /* ==========================================================================
-   2. Realistic HTML/CSS Smartphone Mockups
+   2. Transparent Two-Phone Mockup (Daily Dhikr & Hadith Library)
    ========================================================================== */
 body[data-page="home"] .hero__showcase {
   display: flex;
   justify-content: center;
-  align-items: flex-end;
-  padding-block: 0.5rem;
+  align-items: center;
+  padding-block: 0.25rem;
 }
 
-body[data-page="home"] .phone-stage {
-  --phone-width: 210px;
-  position: relative;
-  width: 100%;
-  max-width: 460px;
-  height: calc(var(--phone-width) * 1600 / 619 + 44px);
-}
-
-/* Identical outer device frame, proportions, corner radii, and aspect ratio for both phones */
-body[data-page="home"] .phone {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: var(--phone-width);
-  padding: 6px;
-  border-radius: 28px;
-  background: linear-gradient(145deg, #2d322f 0%, #0e1311 45%, #2a241b 100%);
-  border: 1px solid rgba(232, 202, 110, 0.36);
-  box-shadow:
-    0 20px 44px rgba(14, 7, 4, 0.48),
-    0 4px 12px rgba(14, 7, 4, 0.32),
-    inset 0 1px 1px rgba(255, 240, 200, 0.22);
-}
-
-body[data-page="home"] .phone--primary {
-  z-index: 2;
-  transform: translateX(-82%);
-}
-
-body[data-page="home"] .phone--secondary {
-  z-index: 1;
-  bottom: 24px;
-  transform: translateX(-18%);
-  box-shadow:
-    0 16px 34px rgba(14, 7, 4, 0.42),
-    inset 0 1px 1px rgba(255, 240, 200, 0.14);
-}
-
-.phone__bezel {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  aspect-ratio: 619 / 1600;
-  border-radius: 22px;
-  overflow: hidden;
-  background: #0d2a20;
-  line-height: 0;
-}
-
-.phone__image {
+body[data-page="home"] .hero-phones-image {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.phone__island {
-  position: absolute;
-  top: 7px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 5;
-  width: 58px;
-  height: 14px;
-  border-radius: 999px;
-  background: #070a09;
-}
-
-.phone__screen {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 auto;
-  width: 100%;
-  height: 100%;
-  line-height: 1.35;
-}
-
-.phone__statusbar {
-  display: flex;
-  justify-content: space-between;
-  padding: 0.42rem 1rem 0.2rem;
-  font-size: 0.62rem;
-  font-weight: 600;
-  color: rgba(251, 244, 233, 0.85);
-  background: var(--emerald-deep);
-}
-
-/* Primary Phone: Daily Dhikr UI */
-.phone__screen--dhikr {
-  background: #f5ecdd;
-  color: var(--ink-dark);
-}
-
-.dhikr-ui__header {
-  padding: 0.4rem 0.9rem 0.65rem;
-  text-align: center;
-  background: linear-gradient(180deg, var(--emerald-deep) 0%, var(--emerald) 100%);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.55);
-}
-
-.dhikr-ui__title {
-  font-family: var(--font-serif);
-  font-size: 0.98rem;
-  font-weight: 600;
-  color: var(--cream);
-  letter-spacing: 0.02em;
-}
-
-.dhikr-ui__body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.6rem;
-  padding: 0.85rem 0.8rem 0.75rem;
-  background: radial-gradient(circle at 50% 0%, #fcf6ea 0%, #efe2cd 100%);
-}
-
-.dhikr-ui__arch-panel {
-  padding: 0.85rem 0.5rem 0.7rem;
-  text-align: center;
-  border-radius: 90px 90px 10px 10px;
-  border: 1px solid rgba(191, 160, 84, 0.55);
-  background: linear-gradient(180deg, #fffaf0 0%, #f5e8d2 100%);
-}
-
-.dhikr-ui__arabic {
-  margin: 0;
-  font-family: var(--font-arabic);
-  font-size: 1.72rem;
-  line-height: 1.4;
-  color: var(--emerald-deep);
-}
-
-.dhikr-ui__translit {
-  margin: 0.15rem 0 0;
-  font-family: var(--font-serif);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--terracotta-deep);
-  letter-spacing: 0.02em;
-}
-
-.dhikr-ui__counter-wrap {
-  text-align: center;
-}
-
-.dhikr-ui__counter {
-  margin: 0 0 0.35rem;
-  font-family: var(--font-serif);
-  font-size: 1.7rem;
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--emerald-deep);
-  font-variant-numeric: tabular-nums;
-}
-
-.dhikr-ui__track {
-  height: 5px;
-  border-radius: 999px;
-  background: rgba(18, 58, 43, 0.14);
-  overflow: hidden;
-}
-
-.dhikr-ui__fill {
-  width: 100%;
-  height: 100%;
-  transform: scaleX(0);
-  transform-origin: left center;
-  background: linear-gradient(90deg, var(--terracotta) 0%, var(--gold) 100%);
-  transition: transform 180ms var(--ease-out);
-}
-
-.dhikr-ui__note {
-  margin: 0;
-  text-align: center;
-  font-size: 0.7rem;
-  line-height: 1.4;
-  color: #544235;
-}
-
-.dhikr-ui__controls {
-  display: flex;
-  flex-direction: column;
-  gap: 0.32rem;
-}
-
-.dhikr-ui__btn {
-  width: 100%;
-  min-height: 36px;
-  border: 1px solid rgba(212, 175, 55, 0.45);
-  border-radius: 8px;
-  background: linear-gradient(180deg, var(--terracotta) 0%, var(--terracotta-deep) 100%);
-  color: var(--cream);
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 140ms var(--ease-out), background 140ms var(--ease-out);
-}
-
-.dhikr-ui__btn:hover {
-  background: linear-gradient(180deg, var(--terracotta-light) 0%, var(--terracotta) 100%);
-}
-
-.dhikr-ui__btn:active {
-  transform: scale(0.98);
-}
-
-.dhikr-ui__btn[data-complete="true"] {
-  background: linear-gradient(180deg, var(--emerald) 0%, var(--emerald-deep) 100%);
-  border-color: var(--gold);
-}
-
-.dhikr-ui__reset {
-  align-self: center;
-  border: none;
+  max-width: 492px;
+  height: auto;
   background: transparent;
-  padding: 0.15rem 0.5rem;
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: #6b5240;
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.dhikr-ui__reset:hover {
-  color: var(--terracotta-deep);
-}
-
-/* Secondary Phone: Hadith Library UI */
-.phone__screen--hadith {
-  background: linear-gradient(180deg, #164434 0%, #0e2c21 100%);
-  color: var(--cream);
-}
-
-.hadith-ui__header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0.45rem 0.75rem 0.6rem;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
-}
-
-.hadith-ui__eyebrow {
-  font-size: 0.56rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold-light);
-}
-
-.hadith-ui__title {
-  font-family: var(--font-serif);
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--cream);
-}
-
-.hadith-ui__body {
-  position: relative;
-  flex: 1;
-  padding: 0.7rem 0.65rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.hadith-ui__list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.48rem;
-  opacity: 0.78;
-}
-
-.hadith-card {
-  display: flex;
-  flex-direction: column;
-  padding: 0.52rem 0.62rem;
-  border-radius: 7px;
-  background: rgba(251, 244, 233, 0.08);
-  border: 1px solid rgba(212, 175, 55, 0.25);
-}
-
-.hadith-card__name {
-  font-family: var(--font-serif);
-  font-size: 0.73rem;
-  font-weight: 600;
-  color: var(--cream);
-}
-
-.hadith-card__sub {
-  font-size: 0.6rem;
-  color: var(--cream-muted);
-}
-
-.hadith-ui__stamp {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-left: 24%;
-  background: rgba(14, 44, 33, 0.35);
-}
-
-.hadith-ui__stamp span {
-  padding: 0.45rem 0.95rem;
-  border-radius: 6px;
-  background: linear-gradient(180deg, #e5c365 0%, #bf9631 100%);
-  color: #162920;
-  font-family: var(--font-serif);
-  font-size: 0.86rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-  border: 1px solid #f7e4a8;
-}
-
-/* Shared phone bottom nav bar */
-.phone__bottomnav {
-  display: flex;
-  justify-content: space-around;
-  padding: 0.45rem 0.4rem 0.55rem;
-  font-size: 0.58rem;
-  border-top: 1px solid rgba(212, 175, 55, 0.25);
-}
-
-.phone__bottomnav--emerald {
-  background: var(--emerald-deep);
-  color: rgba(240, 227, 206, 0.68);
-}
-
-.phone__bottomnav--dark {
-  background: #0a2018;
-  color: rgba(240, 227, 206, 0.65);
-}
-
-.phone__bottomnav .is-active {
-  color: var(--gold-light);
-  font-weight: 600;
+  filter: drop-shadow(0 20px 36px rgba(14, 6, 2, 0.42));
 }
 
 /* ==========================================================================
@@ -636,6 +302,18 @@ body[data-page="home"] .apps-section {
 .app-icon__svg {
   width: 100%;
   height: 100%;
+}
+
+.app-arch__icon-img {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .app-arch__title {
@@ -875,8 +553,8 @@ body[data-page="home"] .purpose__inner {
     font-size: 0.8rem;
   }
 
-  body[data-page="home"] .phone-stage {
-    --phone-width: 188px;
+  body[data-page="home"] .hero-phones-image {
+    max-width: 440px;
   }
 }
 
@@ -912,8 +590,8 @@ body[data-page="home"] .purpose__inner {
     justify-content: center;
   }
 
-  body[data-page="home"] .phone-stage {
-    --phone-width: 184px;
+  body[data-page="home"] .hero-phones-image {
+    max-width: 420px;
     margin-inline: auto;
   }
 
@@ -965,17 +643,8 @@ body[data-page="home"] .purpose__inner {
     align-self: center;
   }
 
-  body[data-page="home"] .phone-stage {
-    --phone-width: 158px;
-    max-width: 320px;
-  }
-
-  .dhikr-ui__arabic {
-    font-size: 1.48rem;
-  }
-
-  .dhikr-ui__counter {
-    font-size: 1.45rem;
+  body[data-page="home"] .hero-phones-image {
+    max-width: 340px;
   }
 
   .app-notice__inner {
