@@ -5,41 +5,41 @@
 import { shiftDateKey, todayDateKey } from './timeSchedule.js';
 import { ui, uiFormat } from './i18n.js';
 
-function longestConsecutiveDays(dateKeys) {
-  let longest = 0;
-  let run = 0;
-  let previous = null;
-  for (const dateKey of [...new Set(dateKeys)].sort()) {
-    run = previous && shiftDateKey(previous, 1) === dateKey ? run + 1 : 1;
-    longest = Math.max(longest, run);
-    previous = dateKey;
-  }
-  return longest;
-}
-
-export function computeDailyStats(streakRecords, dailyProgress) {
+export function computeDailyStats(streakRecords, dailyProgress, refDate = new Date()) {
   const byDate = new Map();
-  for (const r of streakRecords) {
-    const previous = byDate.get(r.dateKey);
-    byDate.set(r.dateKey, previous ? {
-      ...previous,
-      ...r,
-      morningDone: !!(previous.morningDone || r.morningDone),
-      eveningDone: !!(previous.eveningDone || r.eveningDone),
-      bedtimeDone: !!(previous.bedtimeDone || r.bedtimeDone),
-    } : r);
+  for (const r of Array.isArray(streakRecords) ? streakRecords : []) {
+    if (!r || typeof r !== 'object' || typeof r.dateKey !== 'string' || !r.dateKey) continue;
+    const prev = byDate.get(r.dateKey);
+    if (prev) {
+      byDate.set(r.dateKey, {
+        ...prev,
+        ...r,
+        dateKey: r.dateKey,
+        morningDone: !!(prev.morningDone || r.morningDone),
+        eveningDone: !!(prev.eveningDone || r.eveningDone),
+        bedtimeDone: !!(prev.bedtimeDone || r.bedtimeDone),
+      });
+    } else {
+      byDate.set(r.dateKey, {
+        ...r,
+        dateKey: r.dateKey,
+        morningDone: !!r.morningDone,
+        eveningDone: !!r.eveningDone,
+        bedtimeDone: !!r.bedtimeDone,
+      });
+    }
   }
-  const uniqueStreakRecords = [...byDate.values()];
   let morningTotal = 0;
   let eveningTotal = 0;
   let bedtimeTotal = 0;
   let perfectDays = 0;
   let activeDays = 0;
   let perfectStreak = 0;
+  let longestPerfectStreak = 0;
 
   const activeDates = [];
   const perfectDates = new Set();
-  for (const r of uniqueStreakRecords) {
+  for (const r of byDate.values()) {
     const anyDone = !!(r.morningDone || r.eveningDone || r.bedtimeDone);
     if (r.morningDone) morningTotal++;
     if (r.eveningDone) eveningTotal++;
@@ -56,7 +56,7 @@ export function computeDailyStats(streakRecords, dailyProgress) {
   activeDates.sort();
 
   const activeSet = new Set(activeDates);
-  const today = todayDateKey();
+  const today = todayDateKey(refDate);
   let currentStreak = 0;
   let cursor = activeSet.has(today) ? today : shiftDateKey(today, -1);
   while (activeSet.has(cursor)) {
@@ -64,10 +64,26 @@ export function computeDailyStats(streakRecords, dailyProgress) {
     cursor = shiftDateKey(cursor, -1);
   }
 
-  const longestStreak = longestConsecutiveDays(activeDates);
+  let longestStreak = 0;
+  let run = 0;
+  let prev = null;
+  for (const d of activeDates) {
+    if (prev && shiftDateKey(prev, 1) === d) run++;
+    else run = 1;
+    if (run > longestStreak) longestStreak = run;
+    prev = d;
+  }
 
   // Perfect streak
-  const longestPerfectStreak = longestConsecutiveDays(perfectDates);
+  const pSorted = [...perfectDates].sort();
+  prev = null;
+  run = 0;
+  for (const d of pSorted) {
+    if (prev && shiftDateKey(prev, 1) === d) run++;
+    else run = 1;
+    if (run > longestPerfectStreak) longestPerfectStreak = run;
+    prev = d;
+  }
   let pCursor = perfectDates.has(today) ? today : shiftDateKey(today, -1);
   while (perfectDates.has(pCursor)) {
     perfectStreak++;
@@ -75,7 +91,18 @@ export function computeDailyStats(streakRecords, dailyProgress) {
   }
 
   const totalSessions = morningTotal + eveningTotal + bedtimeTotal;
-  const totalDhikrs = dailyProgress.filter((p) => p.completed && !String(p.dhikrId).includes('__')).length;
+  const seenDailyProgress = new Set();
+  let totalDhikrs = 0;
+  for (const p of Array.isArray(dailyProgress) ? dailyProgress : []) {
+    if (!p || typeof p !== 'object' || !p.completed) continue;
+    if (typeof p.dateKey !== 'string' || !p.dateKey || p.dhikrId == null || p.dhikrId === '') continue;
+    const dhikrId = String(p.dhikrId);
+    if (dhikrId.includes('__')) continue;
+    const progressKey = `${p.dateKey}::${dhikrId}`;
+    if (seenDailyProgress.has(progressKey)) continue;
+    seenDailyProgress.add(progressKey);
+    totalDhikrs++;
+  }
   const completedWeeks = Math.floor(longestStreak / 7);
 
   // Comeback: had an active date with >= 3 day gap before a later active date
@@ -92,19 +119,22 @@ export function computeDailyStats(streakRecords, dailyProgress) {
   };
 }
 
-export function computeSalahStats(dailyProgress, afterSalahStructure) {
+export function computeSalahStats(dailyProgress, afterSalahStructure, refDate = new Date()) {
   const prayers = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
   const perDate = new Map();
+  const seenProgress = new Set();
   let totalSalahDhikrs = 0;
 
-  const seenProgress = new Set();
-  for (const p of dailyProgress) {
-    if (!p.completed || !String(p.dhikrId).includes('__')) continue;
-    const progressKey = `${p.dateKey}::${p.dhikrId}`;
+  for (const p of Array.isArray(dailyProgress) ? dailyProgress : []) {
+    if (!p || typeof p !== 'object' || !p.completed) continue;
+    if (typeof p.dateKey !== 'string' || !p.dateKey || p.dhikrId == null || p.dhikrId === '') continue;
+    const dhikrId = String(p.dhikrId);
+    if (!dhikrId.includes('__')) continue;
+    const [, prayerId] = dhikrId.split('__');
+    if (!prayers.includes(prayerId)) continue;
+    const progressKey = `${p.dateKey}::${dhikrId}`;
     if (seenProgress.has(progressKey)) continue;
     seenProgress.add(progressKey);
-    const [, prayerId] = String(p.dhikrId).split('__');
-    if (!prayers.includes(prayerId)) continue;
     totalSalahDhikrs++;
     if (!perDate.has(p.dateKey)) perDate.set(p.dateKey, new Set());
     perDate.get(p.dateKey).add(prayerId);
@@ -124,15 +154,26 @@ export function computeSalahStats(dailyProgress, afterSalahStructure) {
   }
   activeDates.sort();
   const activeSet = new Set(activeDates);
-  const today = todayDateKey();
+  const today = todayDateKey(refDate);
 
   let currentStreak = 0;
   let cursor = activeSet.has(today) ? today : shiftDateKey(today, -1);
   while (activeSet.has(cursor)) { currentStreak++; cursor = shiftDateKey(cursor, -1); }
 
-  const longestStreak = longestConsecutiveDays(activeDates);
+  let longestStreak = 0, run = 0, prev = null;
+  for (const d of activeDates) {
+    run = prev && shiftDateKey(prev, 1) === d ? run + 1 : 1;
+    if (run > longestStreak) longestStreak = run;
+    prev = d;
+  }
 
-  const longestAll5 = longestConsecutiveDays(all5Dates);
+  let longestAll5 = 0;
+  run = 0; prev = null;
+  for (const d of [...all5Dates].sort()) {
+    run = prev && shiftDateKey(prev, 1) === d ? run + 1 : 1;
+    if (run > longestAll5) longestAll5 = run;
+    prev = d;
+  }
 
   const maxIndividualPrayerDays = Math.max(...Object.values(perPrayerDays));
   const totalSessions = Object.values(perPrayerDays).reduce((a, b) => a + b, 0);
