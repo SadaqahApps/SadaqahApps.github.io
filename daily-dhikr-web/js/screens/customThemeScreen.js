@@ -10,6 +10,7 @@ import { normalizeFontTargets, toggleFontTarget } from '../state/prefs.js';
 import { goBack } from '../router.js';
 import { escapeHtml } from '../components/modals.js';
 import { ICONS } from '../components/icons.js';
+import { renderCheckbox } from '../components/checkbox.js';
 
 const FONT_OPTIONS = [
   { key: 'default', label: 'Lora', family: '"Lora", Georgia, serif' },
@@ -127,7 +128,7 @@ export function renderCustomThemeScreen(main) {
               const checked = activeTargets.includes(opt.key);
               return `
                 <label class="font-page-check">
-                  <input type="checkbox" data-font-page="${opt.key}" ${checked ? 'checked' : ''} />
+                  ${renderCheckbox({ attrs: `data-font-page="${opt.key}"`, checked })}
                   <span>${escapeHtml(t(opt.titleKey, opt.defaultLabel))}</span>
                 </label>`;
             }).join('')}

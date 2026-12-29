@@ -8,6 +8,7 @@ import { localizedTitle } from '../core/i18n.js';
 import { goBack, navigate } from '../router.js';
 import { escapeHtml, openFolderEditorModal, openCustomDhikrEditorModal, openModal } from '../components/modals.js';
 import { ICONS, renderFolderIcon } from '../components/icons.js';
+import { renderCheckbox } from '../components/checkbox.js';
 
 const FOLDER_COLORS = ['#28B884', '#3E95F7', '#F2A93B', '#EC6B8F', '#B06BE8', '#29BAC2', '#D4845C', '#8CA4C0'];
 
@@ -131,7 +132,7 @@ export function renderFolderDetailScreen(main, route) {
               const title = localizedTitle(d, lang);
               return `<label class="settings-row" data-filter-text="${escapeHtml((title + ' ' + d.id + ' ' + (d.hisnulCategoryId || d.category)).toLowerCase())}" style="cursor:pointer">
                 <span style="min-width:0;overflow:hidden;text-overflow:ellipsis">${escapeHtml(title)}</span>
-                <input type="checkbox" data-add-id="${escapeHtml(d.id)}" ${existingSet.has(d.id) ? 'checked' : ''} />
+                ${renderCheckbox({ attrs: `data-add-id="${escapeHtml(d.id)}"`, checked: existingSet.has(d.id) })}
               </label>`;
             }).join('')}
           </div>

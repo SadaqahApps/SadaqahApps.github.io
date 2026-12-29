@@ -10,6 +10,7 @@ import { state, t, tf, updatePrefs } from '../state/store.js';
 import { localizedTitle } from '../core/i18n.js';
 import { escapeHtml } from './modals.js';
 import { ICONS } from './icons.js';
+import { renderCheckbox } from './checkbox.js';
 
 function fmtTime(sec) {
   if (!Number.isFinite(sec) || sec <= 0) return '0:00';
@@ -97,11 +98,11 @@ export function mountAudioOverlay() {
           </div>
           <div class="row row--wrap" style="font-size:0.78rem">
             <label class="row" style="gap:0.35rem;cursor:pointer">
-              <input type="checkbox" data-repeat ${state.prefs.repeatToFullCount ? 'checked' : ''} />
+              ${renderCheckbox({ attrs: 'data-repeat', checked: Boolean(state.prefs.repeatToFullCount) })}
               <span>${escapeHtml(t('opendua_repeats', 'Repeat to full count'))}</span>
             </label>
             <label class="row" style="gap:0.35rem;cursor:pointer">
-              <input type="checkbox" data-count-streak ${state.prefs.countTowardStreakAudio ? 'checked' : ''} />
+              ${renderCheckbox({ attrs: 'data-count-streak', checked: Boolean(state.prefs.countTowardStreakAudio) })}
               <span>${escapeHtml(t('count_toward_streak_title', 'Count toward my streak'))}</span>
             </label>
           </div>

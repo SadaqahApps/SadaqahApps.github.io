@@ -19,6 +19,7 @@ import { getAudioCacheStats, clearAllAudioCache } from '../audio/openDuaClient.j
 import { navigate, goBack } from '../router.js';
 import { escapeHtml, openModal } from '../components/modals.js';
 import { ICONS } from '../components/icons.js';
+import { renderCheckbox } from '../components/checkbox.js';
 
 function formatBytes(bytes) {
   if (!bytes || bytes <= 0) return '0 KB';
@@ -53,35 +54,35 @@ function openReadingDisplayDialog() {
               <div style="font-weight:600;font-size:0.9rem">${escapeHtml(t('show_translation', 'Show translation'))}</div>
               <div style="font-size:0.75rem;color:var(--text-muted)">${escapeHtml(arabicOnly ? hiddenArabicText : t('meaning_in_selected_lang', 'Meaning in selected language'))}</div>
             </span>
-            <input type="checkbox" data-pref="showTranslation" ${prefs.showTranslation ? 'checked' : ''} ${arabicOnly ? 'disabled' : ''} />
+            ${renderCheckbox({ attrs: 'data-pref="showTranslation"', checked: Boolean(prefs.showTranslation), disabled: arabicOnly })}
           </label>
           <label class="settings-row" style="cursor:pointer">
             <span>
               <div style="font-weight:600;font-size:0.9rem">${escapeHtml(t('show_transliteration', 'Show transliteration'))}</div>
               <div style="font-size:0.75rem;color:var(--text-muted)">${escapeHtml(arabicOnly ? hiddenArabicText : t('phonetic_reading_guide', 'Phonetic reading guide'))}</div>
             </span>
-            <input type="checkbox" data-pref="showTransliteration" ${prefs.showTransliteration ? 'checked' : ''} ${arabicOnly ? 'disabled' : ''} />
+            ${renderCheckbox({ attrs: 'data-pref="showTransliteration"', checked: Boolean(prefs.showTransliteration), disabled: arabicOnly })}
           </label>
           <label class="settings-row" style="cursor:pointer">
             <span>
               <div style="font-weight:600;font-size:0.9rem">${escapeHtml(t('show_wbw', 'Show word by word'))}</div>
               <div style="font-size:0.75rem;color:var(--text-muted)">${escapeHtml(arabicOnly ? hiddenArabicText : t('inline_word_meanings', 'Inline Arabic word meanings'))}</div>
             </span>
-            <input type="checkbox" data-pref="showWordByWord" ${prefs.showWordByWord ? 'checked' : ''} ${arabicOnly ? 'disabled' : ''} />
+            ${renderCheckbox({ attrs: 'data-pref="showWordByWord"', checked: Boolean(prefs.showWordByWord), disabled: arabicOnly })}
           </label>
           <label class="settings-row" style="cursor:pointer">
             <span>
               <div style="font-weight:600;font-size:0.9rem">${escapeHtml(t('scroll_mode_title', 'Continuous scroll reader'))}</div>
               <div style="font-size:0.75rem;color:var(--text-muted)">${escapeHtml(t('scroll_mode_sub', 'Stack cards vertically instead of horizontal pager'))}</div>
             </span>
-            <input type="checkbox" data-pref="readerScrollMode" ${prefs.readerScrollMode ? 'checked' : ''} />
+            ${renderCheckbox({ attrs: 'data-pref="readerScrollMode"', checked: Boolean(prefs.readerScrollMode) })}
           </label>
           <label class="settings-row" style="cursor:pointer">
             <span>
               <div style="font-weight:600;font-size:0.9rem">${escapeHtml(t('haptic_feedback', 'Haptic feedback'))}</div>
               <div style="font-size:0.75rem;color:var(--text-muted)">${escapeHtml(t('haptic_feedback_sub', 'Subtle vibration when tapping counter'))}</div>
             </span>
-            <input type="checkbox" data-pref="hapticFeedback" ${prefs.hapticFeedback ? 'checked' : ''} />
+            ${renderCheckbox({ attrs: 'data-pref="hapticFeedback"', checked: Boolean(prefs.hapticFeedback) })}
           </label>
         </div>
 
@@ -181,7 +182,7 @@ function openOpenDuaDialog(refreshParent) {
               <div style="font-weight:600;font-size:0.9rem">${escapeHtml(t('opendua_repeats', 'Repeat recitation to full count'))}</div>
               <div style="font-size:0.75rem;color:var(--text-muted)">${escapeHtml(t('opendua_default_1x_sub', 'Plays recordings 1× by default unless enabled'))}</div>
             </span>
-            <input type="checkbox" id="od-repeat" ${state.prefs.repeatToFullCount ? 'checked' : ''} />
+            ${renderCheckbox({ attrs: 'id="od-repeat"', checked: Boolean(state.prefs.repeatToFullCount) })}
           </label>
           <div class="settings-row">
             <span>

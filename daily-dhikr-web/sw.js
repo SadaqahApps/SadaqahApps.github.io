@@ -2,7 +2,7 @@
  * Daily Dhikr Web App Service Worker.
  * Strictly scoped to /daily-dhikr-web/ — never intercepts requests for the parent Sadaqah Apps website.
  */
-const APP_CACHE = 'daily-dhikr-shell-v32';
+const APP_CACHE = 'daily-dhikr-shell-v35';
 const AUDIO_CACHE = 'daily-dhikr-audio-v1';
 const API_CACHE = 'daily-dhikr-opendua-api-v1';
 
@@ -39,6 +39,7 @@ const APP_SHELL = [
   './js/components/progressRing.js',
   './js/components/dotsMap.js',
   './js/components/modals.js',
+  './js/components/checkbox.js',
   './js/components/audioOverlay.js',
   './js/audio/openDuaClient.js',
   './js/audio/audioPlayer.js',
@@ -97,9 +98,9 @@ const APP_SHELL = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(APP_CACHE).then((cache) =>
-      Promise.allSettled(APP_SHELL.map((url) => cache.add(url)))
-    )
+    caches.open(APP_CACHE)
+      .then((cache) => Promise.allSettled(APP_SHELL.map((url) => cache.add(url))))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -171,6 +172,23 @@ self.addEventListener('fetch', (event) => {
           return res;
         })
         .catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
+
+  // Stylesheets & JS modules: network-first so UI/bug fixes take effect immediately,
+  // with APP_CACHE offline fallback preserving full offline capability
+  if (url.pathname.endsWith('.css') || url.pathname.endsWith('.js')) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(APP_CACHE).then((c) => c.put(req, clone));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
     );
     return;
   }

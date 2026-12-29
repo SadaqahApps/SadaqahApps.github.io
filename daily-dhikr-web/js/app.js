@@ -140,9 +140,10 @@ function registerServiceWorker() {
       // Non-fatal in private browsing or restricted hosts
     });
 
+  const hadController = Boolean(navigator.serviceWorker.controller);
   let refreshing = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (refreshing) return;
+    if (!hadController || refreshing) return;
     refreshing = true;
     window.location.reload();
   });

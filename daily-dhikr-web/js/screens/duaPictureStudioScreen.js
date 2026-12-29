@@ -10,6 +10,7 @@ import { localizeSource } from '../core/sourceLocalizer.js';
 import { goBack } from '../router.js';
 import { escapeHtml } from '../components/modals.js';
 import { ICONS } from '../components/icons.js';
+import { renderCheckbox } from '../components/checkbox.js';
 
 const imageCache = new Map();
 
@@ -135,7 +136,7 @@ export function renderDuaPictureStudioScreen(main, route) {
             { key: 'showRef', label: t('source_label', 'Source') },
           ].map((c) => `
             <label class="chip" style="cursor:pointer;${c.disabled ? 'opacity:0.45' : ''}">
-              <input type="checkbox" data-toggle="${c.key}" ${studio[c.key] ? 'checked' : ''} ${c.disabled ? 'disabled' : ''} />
+              ${renderCheckbox({ compact: true, attrs: `data-toggle="${c.key}"`, checked: Boolean(studio[c.key]), disabled: Boolean(c.disabled) })}
               <span>${escapeHtml(c.label)}</span>
             </label>`).join('')}
         </div>

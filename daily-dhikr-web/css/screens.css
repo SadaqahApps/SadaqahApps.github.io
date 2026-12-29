@@ -1613,10 +1613,11 @@ html[dir="rtl"] .home-hero__badge { text-transform: none; letter-spacing: 0; }
   border-bottom: 1px solid var(--divider);
 }
 .settings-row > :first-child {
+  flex: 1 1 auto;
   min-width: 0;
 }
 @media (max-width: 380px) {
-  .settings-row {
+  .settings-row:not(label) {
     flex-wrap: wrap;
     gap: 0.5rem;
   }
@@ -1912,13 +1913,6 @@ html[dir="rtl"] .home-hero__badge { text-transform: none; letter-spacing: 0; }
 }
 .font-page-check:hover {
   background: var(--surface-pill);
-}
-.font-page-check input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--accent);
-  cursor: pointer;
-  flex-shrink: 0;
 }
 
 /* ── Monthly Streak Calendars (General & After-Salah) ──────────────────── */

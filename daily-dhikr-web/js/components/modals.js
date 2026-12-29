@@ -6,6 +6,7 @@ import { state, t, updatePrefs, saveCustomDhikr, saveCustomFolder, getItemsForCa
 import { localizedTitle, localizedBenefits } from '../core/i18n.js';
 import { localizeSource } from '../core/sourceLocalizer.js';
 import { ICONS, FOLDER_ICON_OPTIONS, normalizeFolderIconKey, renderFolderIcon } from './icons.js';
+import { renderCheckbox } from './checkbox.js';
 
 export function escapeHtml(str) {
   return String(str ?? '')
@@ -87,7 +88,7 @@ export function openFolderAssignModal(dhikrId) {
               <span style="display:inline-flex;color:var(--accent);flex-shrink:0">${renderFolderIcon(f.iconKey)}</span>
               <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(f.name)}</span>
             </span>
-            <input type="checkbox" data-folder-check="${f.id}" ${checked ? 'checked' : ''} />
+            ${renderCheckbox({ attrs: `data-folder-check="${f.id}"`, checked })}
           </label>`;
         }).join('')}
         <button type="button" class="btn btn--primary btn--block" data-save>${escapeHtml(t('save_btn', 'Save'))}</button>
@@ -224,7 +225,7 @@ export function openCustomDhikrEditorModal(existing = null, defaultFolderId = nu
         <div class="field">
           <span class="field__label">${escapeHtml(t('assign_daily_list', 'Daily list (optional)'))}</span>
           <div class="row row--wrap">
-            ${['morning', 'evening', 'bedtime'].map((p) => `<label class="chip" style="cursor:pointer"><input type="checkbox" name="periods" value="${p}" ${assigned.includes(p) ? 'checked' : ''}/> ${escapeHtml(periodLabels[p])}</label>`).join('')}
+            ${['morning', 'evening', 'bedtime'].map((p) => `<label class="chip" style="cursor:pointer">${renderCheckbox({ compact: true, attrs: `name="periods" value="${p}"`, checked: assigned.includes(p) })} <span>${escapeHtml(periodLabels[p])}</span></label>`).join('')}
           </div>
         </div>
         <button type="submit" class="btn btn--primary btn--block">${escapeHtml(t('save_btn', 'Save'))}</button>
@@ -287,13 +288,19 @@ export function openOneTapDialog(initialCategory = 'morning', onSaved = null) {
           : items.map((it) => `
             <label class="settings-row" style="cursor:pointer">
               <span style="min-width:0;overflow:hidden;text-overflow:ellipsis">${escapeHtml(localizedTitle(it, lang))}</span>
-              <input type="checkbox" data-id="${escapeHtml(it.id)}" ${selected.has(it.id) ? 'checked' : ''} />
+              ${renderCheckbox({ attrs: `data-id="${escapeHtml(it.id)}"`, checked: selected.has(it.id) })}
             </label>`).join('')}
       </div>
       <div style="margin-top:0.9rem">
         <button type="button" class="btn btn--primary btn--block" data-save>${escapeHtml(t('save_btn', 'Save'))}</button>
       </div>`;
 
+    el.querySelectorAll('[data-id]').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        if (cb.checked) selected.add(cb.dataset.id);
+        else selected.delete(cb.dataset.id);
+      });
+    });
     el.querySelectorAll('[data-onetap-cat]').forEach((btn) => {
       btn.addEventListener('click', () => {
         el.querySelectorAll('[data-id]').forEach((cb) => {
