@@ -1,7 +1,7 @@
 /**
  * Interactive Dhikr Reader screen faithfully aligned with Android's DhikrReaderScreen.kt & DhikrCardContent.kt:
  * - Top bar: Back, Title + index, Manage (Tune), Reset, and working 3-dot overflow menu
- * - After-Salah: Flame & Trophy streak pills + History link + 5-prayer scrollable tabs with completion checkmarks
+ * - After-Salah: Flame & Trophy streak pills + History link + plain-text Fajr–Isha labels directly above the cards
  * - Card layout: Title -> Action row (Share, Bookmark, Folders, Picture Studio, Edit custom | Recite ×N pill)
  *   -> InlineDhikrAudioBar (play/pause, replay, offline download) -> Arabic/WBW/Translit/Translation/Source
  *   -> Bottom bar (Benefits & Virtues pill | Reset + CircularProgressRing or 1-Tap Complete button)
@@ -310,7 +310,7 @@ export function renderReaderScreen(main, route) {
           <p class="top-bar__subtitle">${items.length > 0 ? `${activeIdx + 1} / ${items.length}` : escapeHtml(t('items_zero', '0 items'))}</p>
         </div>
         ${isAfterSalah ? `
-          <div class="row" style="gap:0.3rem;flex-shrink:0">
+          <div class="row salah-header-pills">
             <button type="button" class="streak-pill" data-nav="#/salah-achievements" aria-label="${escapeHtml(t('salah_streak_label', 'Salah streak'))}" style="min-height:32px;padding:0.2rem 0.5rem;font-size:0.76rem">
               <span style="color:var(--streak-morning);display:inline-flex">${ICONS.flame()}</span>
               <span>${salahStats?.currentStreak || 0}d</span>
@@ -369,14 +369,14 @@ export function renderReaderScreen(main, route) {
         </div>
       </header>
 
-      
+      ${isAfterSalah ? salahPillsHtml : ''}
 
       ${allSessionDone ? `
         <div class="glass-card complete-banner" style="margin-bottom:0.75rem">
           <strong>${escapeHtml(t('session_complete_body', 'All dhikr for this session are completed!'))}</strong>
         </div>` : ''}
 
-      ${isAfterSalah ? `<div class="salah-reader-layout">${salahPillsHtml}<div class="salah-reader-main">` : ''}
+      ${isAfterSalah ? `<div class="salah-reader-layout"><div class="salah-reader-main">` : ''}
       ${items.length === 0 ? `
         <div class="glass-card empty-state">
           <p>${escapeHtml(t('folder_empty_body', 'No dhikr items to display here yet.'))}</p>

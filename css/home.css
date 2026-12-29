@@ -101,12 +101,13 @@ body[data-page="home"] .hero__capsule {
 body[data-page="home"] .hero__title {
   margin: 0 0 1.3rem;
   font-family: var(--font-serif);
-  font-size: clamp(2.35rem, 4.2vw, 3.65rem);
+  font-size: clamp(1.85rem, 5vw, 3.65rem);
   font-weight: 600;
   line-height: 1.07;
   letter-spacing: -0.01em;
   color: var(--cream);
   text-wrap: balance;
+  overflow-wrap: break-word;
   text-shadow: 0 2px 18px rgba(32, 10, 4, 0.42);
 }
 
@@ -206,11 +207,12 @@ body[data-page="home"] .apps-section {
 }
 
 .apps-section .ornament-heading {
-  gap: 0.6rem;
+  gap: clamp(0.35rem, 1.5vw, 0.6rem);
+  max-width: 100%;
 }
 
 .apps-section .section-heading__title {
-  font-size: clamp(1.85rem, 2.9vw, 2.35rem);
+  font-size: clamp(1.5rem, 3.8vw, 2.35rem);
   color: var(--cream);
   letter-spacing: 0.01em;
   text-shadow:
@@ -225,7 +227,10 @@ body[data-page="home"] .apps-section {
 }
 
 .ornament-line--apps {
-  width: clamp(2.8rem, 8vw, 6.2rem);
+  flex: 1 1 2rem;
+  min-width: 0;
+  max-width: 6.2rem;
+  width: auto;
   background: linear-gradient(90deg, transparent, rgba(235, 201, 142, 0.85));
 }
 
@@ -518,22 +523,42 @@ body[data-page="home"] .purpose__inner {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  gap: clamp(0.4rem, 2vw, 0.75rem);
+  max-width: 100%;
   margin-top: 1.6rem;
+}
+
+.purpose__divider .ornament-line--short {
+  flex: 0 1 4.5rem;
+  min-width: 1rem;
+  width: auto;
 }
 
 .purpose__motif {
   flex-shrink: 0;
+  max-width: min(120px, 52vw);
+  height: auto;
   filter: drop-shadow(0 3px 10px rgba(20, 8, 4, 0.45));
 }
 
 /* ==========================================================================
    5. Responsive Adjustments
    ========================================================================== */
+@media (min-width: 901px) and (max-width: 1080px) {
+  body[data-page="home"] .site-header__inner {
+    grid-template-columns: auto 1fr auto;
+    gap: 1rem;
+  }
+
+  body[data-page="home"] .site-nav__sep {
+    margin-inline: 0.65rem;
+  }
+}
+
 @media (max-width: 1080px) {
   .apps-section__arch {
     opacity: 0.55;
-    width: 100px;
+    width: 80px;
   }
 
   .apps-grid {
@@ -545,8 +570,8 @@ body[data-page="home"] .purpose__inner {
   }
 
   .app-arch__icon {
-    width: 88px;
-    height: 70px;
+    width: 84px;
+    height: 68px;
   }
 
   body[data-page="home"] .app-arch__desc {
@@ -632,7 +657,21 @@ body[data-page="home"] .purpose__inner {
   }
 }
 
+@media (max-width: 560px) {
+  body[data-page="home"] .site-footer__list--two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .apps-section .ornament-line--apps {
+    display: none;
+  }
+}
+
 @media (max-width: 480px) {
+  body[data-page="home"] .site-header__inner {
+    gap: 0.75rem;
+  }
+
   body[data-page="home"] .hero__actions {
     flex-direction: column;
     align-items: stretch;
@@ -644,11 +683,82 @@ body[data-page="home"] .purpose__inner {
   }
 
   body[data-page="home"] .hero-phones-image {
-    max-width: 340px;
+    max-width: min(340px, 100%);
+  }
+
+  body[data-page="home"] .apps-grid {
+    max-width: 320px;
+    gap: 1.75rem;
+  }
+
+  body[data-page="home"] .app-arch {
+    min-height: 0;
+  }
+
+  body[data-page="home"] .app-arch__content {
+    padding: 23% 12% 6%;
+  }
+
+  body[data-page="home"] .app-arch__icon {
+    width: 76px;
+    height: 62px;
+    margin-bottom: 0.35rem;
+  }
+
+  body[data-page="home"] .app-arch__title {
+    font-size: 1.12rem;
+  }
+
+  body[data-page="home"] .app-arch__desc {
+    font-size: 0.8rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .apps-section .ornament-medallion,
+  .apps-section .ornament-diamond {
+    width: 18px;
+    height: 18px;
+  }
+
+  .apps-section .ornament-diamond {
+    width: 5px;
+    height: 5px;
   }
 
   .app-notice__inner {
     flex-direction: column;
+  }
+}
+
+@media (max-width: 380px) {
+  body[data-page="home"] .site-brand {
+    gap: 0.5rem;
+  }
+
+  body[data-page="home"] .site-brand__mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  body[data-page="home"] .site-brand__wordmark {
+    font-size: 1.28rem;
+  }
+
+  body[data-page="home"] .site-header__actions {
+    gap: 0.25rem;
+  }
+
+  body[data-page="home"] .container {
+    padding-inline: 1rem;
+  }
+
+  .apps-section .ornament-medallion,
+  .apps-section .ornament-diamond {
+    display: none;
+  }
+
+  body[data-page="home"] .app-arch__content {
+    padding: 22% 11% 5%;
   }
 }
 

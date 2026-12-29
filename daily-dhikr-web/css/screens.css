@@ -12,15 +12,23 @@
   display: inline-flex;
   align-items: center;
   gap: 0.42rem;
+  min-width: 0;
+  max-width: calc(100% - 52px);
   padding: 0.45rem 0.85rem;
   border-radius: var(--radius-pill);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  font-size: 0.8rem;
+  font-size: clamp(0.72rem, 2.2vw, 0.8rem);
   font-weight: 600;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  overflow: hidden;
+}
+.home-clock-pill span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .home-clock-pill svg {
   width: 15px;
@@ -96,6 +104,7 @@ html[dir="rtl"] .home-hero__badge { text-transform: none; letter-spacing: 0; }
   font-weight: 700;
   line-height: 1.16;
   color: #FFFFFF;
+  overflow-wrap: break-word;
 }
 .home-hero__sub {
   margin: 0.3rem 0 0;
@@ -178,9 +187,22 @@ html[dir="rtl"] .home-hero__badge { text-transform: none; letter-spacing: 0; }
 }
 @media (max-width: 390px) {
   .home-hero__orb {
-    width: clamp(118px, 32vw, 134px);
-    height: clamp(118px, 32vw, 134px);
-    margin-inline-end: -0.45rem;
+    width: clamp(92px, 28vw, 126px);
+    height: clamp(92px, 28vw, 126px);
+    margin-inline-end: -0.35rem;
+  }
+  .home-hero__body {
+    gap: 0.5rem;
+  }
+}
+@media (max-width: 360px) {
+  .companion-card {
+    padding: 0.78rem 0.75rem;
+    gap: 0.6rem;
+  }
+  .companion-card__icon {
+    width: 40px;
+    height: 40px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -541,9 +563,10 @@ html[dir="rtl"] .home-hero__badge { text-transform: none; letter-spacing: 0; }
   color: var(--text-muted);
   margin-top: 0.14rem;
   line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 /* Overflow menu popover */
@@ -554,7 +577,8 @@ html[dir="rtl"] .home-hero__badge { text-transform: none; letter-spacing: 0; }
   position: absolute;
   top: calc(100% + 6px);
   inset-inline-end: 0;
-  min-width: 220px;
+  min-width: 210px;
+  max-width: calc(100vw - 1.5rem);
   z-index: 900;
   background: var(--card-elevated);
   border: 1px solid var(--card-border);
@@ -832,14 +856,16 @@ html[dir="rtl"] .home-hero__badge { text-transform: none; letter-spacing: 0; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.65rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.65rem;
 }
 .benefits-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   min-height: 40px;
-  padding: 0.4rem 0.9rem;
+  max-width: 100%;
+  padding: 0.4rem 0.85rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--card-border);
   background: var(--surface-pill);
@@ -887,10 +913,29 @@ html[dir="rtl"] .home-hero__badge { text-transform: none; letter-spacing: 0; }
   margin-bottom: 0.5rem;
   flex-shrink: 0;
 }
+.salah-header-pills {
+  gap: 0.3rem;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+}
+@media (max-width: 560px) {
+  .has-salah-rail .top-bar {
+    flex-wrap: wrap;
+    row-gap: 0.4rem;
+  }
+  .has-salah-rail .salah-header-pills {
+    order: 3;
+    flex: 1 0 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    padding-top: 0.1rem;
+  }
+}
 .salah-reader-layout {
   display: flex;
+  flex-direction: column;
   align-items: stretch;
-  gap: clamp(0.45rem, 1.5vw, 0.78rem);
+  gap: 0;
   flex: 1 1 0;
   min-width: 0;
   min-height: 0;
@@ -910,78 +955,94 @@ html[dir="rtl"] .home-hero__badge { text-transform: none; letter-spacing: 0; }
 }
 .salah-side-rail {
   display: flex;
-  flex-direction: column;
-  gap: 0.32rem;
-  padding: 0.28rem;
-  border-radius: var(--radius-md);
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  box-shadow: var(--card-shadow);
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.1rem 0.25rem 0.55rem;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   flex: 0 0 auto;
-  align-self: flex-start;
-  width: clamp(68px, 19.5vw, 94px);
-  max-height: 100%;
-  overflow-y: auto;
+  width: 100%;
+  overflow-x: auto;
   scrollbar-width: none;
 }
 .salah-side-rail::-webkit-scrollbar { display: none; }
-.reader-scroll-active .salah-side-rail,
-.app-main--reader:not(.is-pager-mode) .salah-side-rail {
-  position: sticky;
-  top: calc(54px + 0.75rem);
-}
 .salah-side-pill {
-  display: flex;
-  flex-direction: column;
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 0.14rem;
-  width: 100%;
-  min-height: 44px;
-  padding: 0.44rem 0.28rem;
-  border-radius: 13px;
+  gap: 0.22rem;
+  width: auto;
+  min-height: 0;
+  padding: 0.12rem 0;
+  margin: 0;
   border: 0;
+  border-radius: 0;
   background: transparent;
-  color: var(--text-secondary);
-  font-size: clamp(0.71rem, 2.05vw, 0.84rem);
-  font-weight: 600;
-  line-height: 1.18;
-  text-align: center;
+  box-shadow: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: clamp(0.8rem, 2.3vw, 0.9rem);
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: start;
+  white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out);
-  overflow-wrap: break-word;
+  flex-shrink: 0;
+  transition: color 0.16s var(--ease-out);
 }
 .salah-side-pill:hover {
-  background: var(--surface-pill);
+  background: transparent;
   color: var(--text-primary);
 }
+.salah-side-pill:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
 .salah-side-pill.is-active {
-  background: var(--accent);
-  color: var(--accent-contrast);
+  background: transparent;
+  color: var(--header-color, var(--text-primary));
+  font-weight: 700;
 }
 .salah-side-pill__label {
-  display: block;
-  max-width: 100%;
+  display: inline;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.16s var(--ease-out);
+}
+.salah-side-pill.is-active .salah-side-pill__label {
+  border-bottom-color: var(--accent);
 }
 .salah-side-pill__check {
-  font-size: 0.68rem;
+  color: var(--emerald);
+  font-size: 0.78em;
   font-weight: 700;
   line-height: 1;
-  opacity: 0.92;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  padding-bottom: 2px;
+}
+:root[data-appearance="day"] .salah-side-pill__check {
+  color: var(--accent);
 }
 @media (max-width: 360px) {
   .salah-side-rail {
-    width: 62px;
-    padding: 0.22rem;
-    gap: 0.25rem;
+    gap: 0.55rem;
+    padding: 0.08rem 0.15rem 0.45rem;
   }
   .salah-side-pill {
-    min-height: 40px;
-    padding: 0.36rem 0.2rem;
-    font-size: 0.68rem;
-  }
-  .has-salah-rail .dhikr-card {
-    padding: 0.82rem 0.78rem;
+    font-size: 0.76rem;
   }
 }
 @media (max-height: 500px) {
@@ -1109,6 +1170,7 @@ html[dir="rtl"] .home-hero__badge { text-transform: none; letter-spacing: 0; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  max-width: 100%;
   padding: 0.18rem 0.6rem;
   border-radius: var(--radius-pill);
   background: var(--surface-pill);
@@ -1117,6 +1179,8 @@ html[dir="rtl"] .home-hero__badge { text-transform: none; letter-spacing: 0; }
   font-weight: 600;
   color: var(--text-secondary);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ── Search Results ─────────────────────────────────────────────────────── */
@@ -1124,6 +1188,10 @@ html[dir="rtl"] .home-hero__badge { text-transform: none; letter-spacing: 0; }
   display: flex;
   gap: 0.45rem;
   align-items: center;
+}
+.search-bar .input {
+  flex: 1 1 0;
+  min-width: 0;
 }
 .search-submit-btn {
   min-width: 46px;
@@ -1208,6 +1276,15 @@ html[dir="rtl"] .home-hero__badge { text-transform: none; letter-spacing: 0; }
   height: 74px;
   object-fit: contain;
   transition: filter 0.2s, opacity 0.2s;
+}
+@media (max-width: 360px) {
+  .badge-card__img {
+    width: 60px;
+    height: 60px;
+  }
+  .badge-card {
+    padding: 0.72rem 0.45rem;
+  }
 }
 .badge-card.is-locked .badge-card__img {
   filter: grayscale(1);
@@ -1301,6 +1378,14 @@ html[dir="rtl"] .home-hero__badge { text-transform: none; letter-spacing: 0; }
   display: flex;
   align-items: center;
   gap: 0.65rem;
+}
+@media (max-width: 360px) {
+  .manage-card {
+    padding: 0.68rem 0.62rem;
+  }
+  .manage-card__top {
+    gap: 0.45rem;
+  }
 }
 .manage-card__rail {
   display: flex;
@@ -1464,10 +1549,20 @@ html[dir="rtl"] .home-hero__badge { text-transform: none; letter-spacing: 0; }
   padding: 0.72rem 0;
   border-bottom: 1px solid var(--divider);
 }
+.settings-row > :first-child {
+  min-width: 0;
+}
+@media (max-width: 380px) {
+  .settings-row {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}
 .settings-row:last-child { border-bottom: 0; }
 .license-pre {
   white-space: pre-wrap;
   word-break: break-word;
+  overflow-wrap: anywhere;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.76rem;
   line-height: 1.55;
@@ -1481,6 +1576,11 @@ html[dir="rtl"] .home-hero__badge { text-transform: none; letter-spacing: 0; }
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.55rem;
+}
+@media (max-width: 420px) {
+  .theme-presets-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .theme-preset-card {
   display: flex;
@@ -1775,6 +1875,8 @@ html[dir="rtl"] .home-hero__badge { text-transform: none; letter-spacing: 0; }
   font-weight: 700;
   color: var(--header-color);
   text-align: center;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 .cal-nav-btn {
   display: inline-flex;
@@ -1782,6 +1884,7 @@ html[dir="rtl"] .home-hero__badge { text-transform: none; letter-spacing: 0; }
   justify-content: center;
   width: 32px;
   height: 32px;
+  flex-shrink: 0;
   border-radius: 10px;
   border: 1px solid var(--card-border);
   background: var(--surface-pill);
@@ -1815,6 +1918,8 @@ html[dir="rtl"] .home-hero__badge { text-transform: none; letter-spacing: 0; }
   font-weight: 700;
   color: var(--text-muted);
   padding: 0.15rem 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .cal-cell {
   min-height: 44px;
@@ -1827,6 +1932,21 @@ html[dir="rtl"] .home-hero__badge { text-transform: none; letter-spacing: 0; }
   gap: 0.2rem;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid transparent;
+}
+@media (max-width: 380px) {
+  .cal-card {
+    padding: 0.72rem 0.52rem;
+  }
+  .cal-weekdays,
+  .cal-grid {
+    gap: 0.14rem;
+  }
+  .cal-weekday {
+    font-size: 0.62rem;
+  }
+  .cal-cell {
+    padding: 0.22rem 0.05rem;
+  }
 }
 :root[data-appearance="day"] .cal-cell {
   background: rgba(20, 32, 24, 0.04);

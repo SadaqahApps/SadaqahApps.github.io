@@ -117,12 +117,56 @@ export function approxCoordinatesForTimeZone(tzId, tzTable = {}) {
   return [21.4, 39.8];
 }
 
-export function activePrayerFor({ now = new Date(), latitude = null, longitude = null, tzTable = {}, advanceMinutes = 60 } = {}) {
+export function resolveLocationCoords({ latitude = null, longitude = null, tzTable = {} } = {}) {
   const tzId = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-  const [lat, lon] =
-    latitude != null && longitude != null && Number.isFinite(latitude) && Number.isFinite(longitude)
-      ? [latitude, longitude]
-      : approxCoordinatesForTimeZone(tzId, tzTable);
+  return latitude != null && longitude != null && Number.isFinite(latitude) && Number.isFinite(longitude)
+    ? [latitude, longitude]
+    : approxCoordinatesForTimeZone(tzId, tzTable);
+}
+
+/**
+ * Computes prayer times for a specific local calendar date using the existing
+ * NOAA/MWL solar calculator and returns both local minute-of-day values and
+ * exact UTC epoch timestamps (DST-safe via noon offset lookup).
+ */
+export function calculatePrayerTimesForDay({
+  year,
+  month,
+  day,
+  latitude = null,
+  longitude = null,
+  tzTable = {},
+  tzOffsetHours = null,
+} = {}) {
+  const [lat, lon] = resolveLocationCoords({ latitude, longitude, tzTable });
+  // Use local noon so DST spring-forward/fall-back at 01:00–02:00 does not skew the day's offset.
+  const offsetHours = tzOffsetHours != null && Number.isFinite(tzOffsetHours)
+    ? tzOffsetHours
+    : -new Date(year, month - 1, day, 12, 0, 0, 0).getTimezoneOffset() / 60.0;
+  const minutes = calculatePrayerMinutes({
+    year,
+    month,
+    day,
+    latitude: lat,
+    longitude: lon,
+    tzOffsetHours: offsetHours,
+  });
+  const utcDayStartMs = Date.UTC(year, month - 1, day, 0, 0, 0, 0);
+  const toUtcMs = (minOfDay) => utcDayStartMs + (minOfDay - offsetHours * 60) * 60000;
+  return {
+    minutes,
+    tzOffsetHours: offsetHours,
+    fajrMs: toUtcMs(minutes.fajr),
+    sunriseMs: toUtcMs(minutes.sunrise),
+    dhuhrMs: toUtcMs(minutes.dhuhr),
+    asrMs: toUtcMs(minutes.asr),
+    maghribMs: toUtcMs(minutes.maghrib),
+    ishaMs: toUtcMs(minutes.isha),
+  };
+}
+
+export function activePrayerFor({ now = new Date(), latitude = null, longitude = null, tzTable = {}, advanceMinutes = 60 } = {}) {
+  const [lat, lon] = resolveLocationCoords({ latitude, longitude, tzTable });
   const tzOffsetHours = -now.getTimezoneOffset() / 60.0;
   const times = calculatePrayerMinutes({
     year: now.getFullYear(),

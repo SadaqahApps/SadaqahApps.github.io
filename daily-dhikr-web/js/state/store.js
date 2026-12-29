@@ -4,7 +4,7 @@
  */
 import { loadPrefs, savePrefs, replaceAllPrefs, normalizeFontTargets } from './prefs.js';
 import { getAll, put, remove, getOne, exportAllData, importAllData, requestPersistentStorage } from './db.js';
-import { currentPeriodFor, effectiveIsDay, todayDateKey } from '../core/timeSchedule.js';
+import { currentPeriodFor, effectiveIsDay, todayDateKey, getDhikrAvailabilityWindow, dateKeyForCategory } from '../core/timeSchedule.js';
 import { activePrayerFor } from '../core/salahTimeCalculator.js';
 import { initI18n, loadLanguagePack, loadWbwPack, applyDocumentDirection, ui, uiFormat } from '../core/i18n.js';
 import { computeThemeCssVars } from '../core/themeEngine.js';
@@ -17,6 +17,8 @@ export const state = {
   now: new Date(),
   period: currentPeriodFor(),
   dateKey: todayDateKey(),
+  bedtimeDateKey: dateKeyForCategory('bedtime'),
+  availabilityWindow: null,
   activePrayer: 'dhuhr',
 
   // Static extracted datasets
@@ -116,6 +118,25 @@ export async function refreshUserData() {
   }
 }
 
+function getScheduleOptions() {
+  return {
+    latitude: state.prefs.approxLat,
+    longitude: state.prefs.approxLon,
+    tzTable: state.tzCoords,
+  };
+}
+
+function syncSchedule(now = new Date()) {
+  const opts = getScheduleOptions();
+  const win = getDhikrAvailabilityWindow(now, opts);
+  state.now = now;
+  state.availabilityWindow = win;
+  state.period = win.period;
+  state.dateKey = win.calendarDateKey;
+  state.bedtimeDateKey = dateKeyForCategory('bedtime', now, opts);
+  state.activePrayer = activePrayerFor({ now, ...opts });
+}
+
 export async function initStore() {
   requestPersistentStorage();
   const [dhikrs, cats, salahStruct, odMap, frames, themes, canonicalKeys, tzCoords] = await Promise.all([
@@ -143,12 +164,7 @@ export async function initStore() {
   await Promise.all([loadLanguagePack(lang), loadWbwPack(lang)]);
   await refreshUserData();
 
-  state.activePrayer = activePrayerFor({
-    now: state.now,
-    latitude: state.prefs.approxLat,
-    longitude: state.prefs.approxLon,
-    tzTable: state.tzCoords,
-  });
+  syncSchedule(state.now);
   applyThemeTokens();
   state.ready = true;
   notify();
@@ -156,6 +172,9 @@ export async function initStore() {
 
 export function updatePrefs(partial) {
   state.prefs = savePrefs(partial);
+  if (partial && ('approxLat' in partial || 'approxLon' in partial)) {
+    syncSchedule(state.now);
+  }
   applyThemeTokens();
   notify();
 }
@@ -239,7 +258,11 @@ export function getItemsForCategory(category, { prayer = null, includeDisabled =
   return list;
 }
 
-export function getProgress(dhikrId, category, prayer = null, dateKey = state.dateKey) {
+export function getDateKeyForCategory(category) {
+  return category === 'bedtime' ? (state.bedtimeDateKey || state.dateKey) : state.dateKey;
+}
+
+export function getProgress(dhikrId, category, prayer = null, dateKey = getDateKeyForCategory(category)) {
   const key = `${dateKey}::${getProgressKey(dhikrId, category, prayer)}`;
   return state.dailyProgress.get(key) || { dateKey, dhikrId: getProgressKey(dhikrId, category, prayer), currentCount: 0, targetCount: 1, completed: false };
 }
@@ -248,9 +271,10 @@ export async function setItemProgress(item, category, count, { prayer = null, fo
   const target = getTargetCountFor(item);
   const clamped = Math.max(0, Math.min(target, count));
   const completed = forceComplete != null ? forceComplete : clamped >= target;
+  const dateKey = getDateKeyForCategory(category);
   const pKey = getProgressKey(item.id, category, prayer);
   const record = {
-    dateKey: state.dateKey,
+    dateKey,
     dhikrId: pKey,
     categoryId: category,
     currentCount: completed ? target : clamped,
@@ -259,39 +283,40 @@ export async function setItemProgress(item, category, count, { prayer = null, fo
     updatedAt: Date.now(),
   };
   await put('daily_progress', record);
-  state.dailyProgress.set(`${state.dateKey}::${pKey}`, record);
+  state.dailyProgress.set(`${dateKey}::${pKey}`, record);
   state.dailyProgressList = [...state.dailyProgress.values()];
 
   if (state.prefs.hapticFeedback && navigator.vibrate) {
     try { navigator.vibrate(10); } catch { /* ignore */ }
   }
 
-  await recomputeTodayStreak(category);
+  await recomputeTodayStreak(category, dateKey);
   notify();
   return record;
 }
 
 export async function resetCategoryProgress(category, prayer = null) {
+  const dateKey = getDateKeyForCategory(category);
   const items = getItemsForCategory(category, { prayer, includeDisabled: true });
   for (const item of items) {
     const pKey = getProgressKey(item.id, category, prayer);
-    const full = `${state.dateKey}::${pKey}`;
+    const full = `${dateKey}::${pKey}`;
     if (state.dailyProgress.has(full)) {
-      await remove('daily_progress', [state.dateKey, pKey]);
+      await remove('daily_progress', [dateKey, pKey]);
       state.dailyProgress.delete(full);
     }
   }
   state.dailyProgressList = [...state.dailyProgress.values()];
-  await recomputeTodayStreak(category);
+  await recomputeTodayStreak(category, dateKey);
   notify();
 }
 
-export async function recomputeTodayStreak(category) {
+export async function recomputeTodayStreak(category, dateKey = getDateKeyForCategory(category)) {
   if (!['morning', 'evening', 'bedtime'].includes(category)) return;
   const items = getItemsForCategory(category).filter((it) => isStreakIncluded(it));
-  const allDone = items.length > 0 && items.every((it) => getProgress(it.id, category).completed);
-  const existing = state.streakRecords.find((r) => r.dateKey === state.dateKey) || {
-    dateKey: state.dateKey,
+  const allDone = items.length > 0 && items.every((it) => getProgress(it.id, category, null, dateKey).completed);
+  const existing = state.streakRecords.find((r) => r.dateKey === dateKey) || {
+    dateKey,
     morningDone: false,
     eveningDone: false,
     bedtimeDone: false,
@@ -301,7 +326,7 @@ export async function recomputeTodayStreak(category) {
   if (category === 'evening') updated.eveningDone = allDone;
   if (category === 'bedtime') updated.bedtimeDone = allDone;
   await put('streak_records', updated);
-  state.streakRecords = state.streakRecords.filter((r) => r.dateKey !== state.dateKey).concat(updated);
+  state.streakRecords = state.streakRecords.filter((r) => r.dateKey !== dateKey).concat(updated);
 }
 
 export async function toggleBookmark(dhikrId) {
@@ -395,6 +420,7 @@ export async function importBackupJson(payload) {
     ]);
   }
   await refreshUserData();
+  syncSchedule(state.now);
   applyThemeTokens();
   notify();
 }
@@ -419,16 +445,15 @@ export function tickClock() {
   const now = new Date();
   const prevPeriod = state.period;
   const prevDate = state.dateKey;
-  state.now = now;
-  state.period = currentPeriodFor(now);
-  state.dateKey = todayDateKey(now);
-  state.activePrayer = activePrayerFor({
-    now,
-    latitude: state.prefs.approxLat,
-    longitude: state.prefs.approxLon,
-    tzTable: state.tzCoords,
-  });
-  if (prevPeriod !== state.period || prevDate !== state.dateKey) {
+  const prevBedtimeDate = state.bedtimeDateKey;
+  const prevPrayer = state.activePrayer;
+  syncSchedule(now);
+  if (
+    prevPeriod !== state.period ||
+    prevDate !== state.dateKey ||
+    prevBedtimeDate !== state.bedtimeDateKey ||
+    prevPrayer !== state.activePrayer
+  ) {
     applyThemeTokens();
     notify();
   }

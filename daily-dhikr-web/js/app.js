@@ -176,6 +176,8 @@ async function boot() {
   mountAudioOverlay();
 
   let lastPeriod = state.period;
+  let lastDateKey = state.dateKey;
+  let lastBedtimeDateKey = state.bedtimeDateKey;
   let lastLang = state.prefs.selectedLanguage;
   let lastAppearance = state.prefs.appearanceMode;
   let lastColorTheme = state.prefs.colorTheme;
@@ -184,8 +186,12 @@ async function boot() {
   let lastHijriOffset = state.prefs.hijriDateCorrectionDays;
 
   subscribe(() => {
-    const bgChanged =
+    const scheduleChanged =
       lastPeriod !== state.period ||
+      lastDateKey !== state.dateKey ||
+      lastBedtimeDateKey !== state.bedtimeDateKey;
+    const bgChanged =
+      scheduleChanged ||
       lastAppearance !== state.prefs.appearanceMode ||
       lastColorTheme !== state.prefs.colorTheme ||
       lastCustomBgM !== state.customBgMorningUrl ||
@@ -193,6 +199,8 @@ async function boot() {
       lastHijriOffset !== state.prefs.hijriDateCorrectionDays;
     if (bgChanged) {
       lastPeriod = state.period;
+      lastDateKey = state.dateKey;
+      lastBedtimeDateKey = state.bedtimeDateKey;
       lastAppearance = state.prefs.appearanceMode;
       lastColorTheme = state.prefs.colorTheme;
       lastCustomBgM = state.customBgMorningUrl;
@@ -200,9 +208,11 @@ async function boot() {
       lastHijriOffset = state.prefs.hijriDateCorrectionDays;
       updateAtmosphericBg();
     }
-    // Re-render current screen on language change (reader/home/settings reflect immediately)
+    // Re-render current screen on language change, or Home on period/date rollover
     if (lastLang !== state.prefs.selectedLanguage) {
       lastLang = state.prefs.selectedLanguage;
+      renderCurrentRoute(currentRoute);
+    } else if (scheduleChanged && currentRoute.name === 'home') {
       renderCurrentRoute(currentRoute);
     }
   });
