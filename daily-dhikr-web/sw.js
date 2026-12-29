@@ -2,7 +2,7 @@
  * Daily Dhikr Web App Service Worker.
  * Strictly scoped to /daily-dhikr-web/ — never intercepts requests for the parent Sadaqah Apps website.
  */
-const APP_CACHE = 'daily-dhikr-shell-v30';
+const APP_CACHE = 'daily-dhikr-shell-v32';
 const AUDIO_CACHE = 'daily-dhikr-audio-v1';
 const API_CACHE = 'daily-dhikr-opendua-api-v1';
 

@@ -899,11 +899,74 @@ html[dir="rtl"] .home-hero__badge { text-transform: none; letter-spacing: 0; }
 .reader-dock {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
+  align-items: center;
   gap: 0.45rem;
   margin-top: 0.55rem;
   flex-shrink: 0;
   background: transparent;
+}
+.dots-nav {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.dots-nav > .dots-map {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: 0;
+}
+.dots-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.15s, background-color 0.15s, opacity 0.15s;
+}
+.dots-arrow--prev {
+  inset-inline-end: calc(100% + 0.35rem);
+}
+.dots-arrow--next {
+  inset-inline-start: calc(100% + 0.35rem);
+}
+.dots-arrow:hover:not(:disabled) {
+  color: var(--accent);
+  background: rgba(255, 255, 255, 0.08);
+}
+:root[data-appearance="day"] .dots-arrow:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.06);
+}
+.dots-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+@media (max-width: 420px) {
+  .dots-arrow {
+    width: 22px;
+    height: 26px;
+    font-size: 0.98rem;
+  }
+  .dots-arrow--prev {
+    inset-inline-end: calc(100% + 0.1rem);
+  }
+  .dots-arrow--next {
+    inset-inline-start: calc(100% + 0.1rem);
+  }
 }
 .reader-salah-bar {
   display: flex;

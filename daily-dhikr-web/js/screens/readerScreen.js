@@ -19,7 +19,6 @@ import { localizeTransliteration, usesRtlScript } from '../core/transliterationL
 import { localizeSource } from '../core/sourceLocalizer.js';
 import { completeWordByWord } from '../core/wbwCompleter.js';
 import { requestCoarseLocationOnce } from '../core/approxLocation.js';
-import { computeSalahStats } from '../core/achievements.js';
 import {
   playItem, togglePlayPause, replayCurrent, playerState, subscribePlayer,
 } from '../audio/audioPlayer.js';
@@ -270,7 +269,6 @@ export function renderReaderScreen(main, route) {
     const hasAnyAudio = items.some((i) => state.openDuaMapping[i.id]);
     const streakItems = items.filter((i) => isStreakIncluded(i) || isAfterSalah);
     const allSessionDone = showCounter && streakItems.length > 0 && streakItems.every((i) => getProgress(i.id, curCat, prayerArg).completed);
-    const salahStats = isAfterSalah ? computeSalahStats(state.dailyProgressList) : null;
     const arabicOnly = lang === 'ar';
     const isScrollMode = !!state.prefs.readerScrollMode;
     main.classList.toggle('is-pager-mode', !isScrollMode && items.length > 0);
@@ -299,8 +297,8 @@ export function renderReaderScreen(main, route) {
     const moreOptionsLabel = t('more_options', 'More options');
     const resetCountLabel = t('reset_count', 'Reset count');
     const countLabel = t('counter_action', 'Count');
-    const prevArrow = rtl ? '→' : '←';
-    const nextArrow = rtl ? '←' : '→';
+    const navPrevArrow = rtl ? '&gt;' : '&lt;';
+    const navNextArrow = rtl ? '&lt;' : '&gt;';
 
     main.innerHTML = `
       <header class="top-bar">
@@ -309,21 +307,6 @@ export function renderReaderScreen(main, route) {
           <h1 class="top-bar__title">${escapeHtml(headerTitle)}</h1>
           <p class="top-bar__subtitle">${items.length > 0 ? `${activeIdx + 1} / ${items.length}` : escapeHtml(t('items_zero', '0 items'))}</p>
         </div>
-        ${isAfterSalah ? `
-          <div class="row salah-header-pills">
-            <button type="button" class="streak-pill" data-nav="#/salah-achievements" aria-label="${escapeHtml(t('salah_streak_label', 'Salah streak'))}" style="min-height:32px;padding:0.2rem 0.5rem;font-size:0.76rem">
-              <span style="color:var(--streak-morning);display:inline-flex">${ICONS.flame()}</span>
-              <span>${salahStats?.currentStreak || 0}d</span>
-            </button>
-            <button type="button" class="streak-pill" data-nav="#/salah-achievements" aria-label="${escapeHtml(t('longest_salah_streak', 'Longest Salah streak'))}" style="min-height:32px;padding:0.2rem 0.5rem;font-size:0.76rem">
-              <span style="color:var(--streak-evening);display:inline-flex">${ICONS.trophy()}</span>
-              <span>${salahStats?.longestStreak || 0}d</span>
-            </button>
-            <button type="button" class="streak-pill" data-nav="#/history" style="min-height:32px;padding:0.2rem 0.5rem;font-size:0.76rem;color:var(--accent)">
-              <span>${escapeHtml(t('history', 'History'))}</span>
-              ${ICONS.chevronRight()}
-            </button>
-          </div>` : ''}
         <div class="top-bar__actions">
           ${!isHisnulReadOnly ? `
             <button type="button" class="icon-btn" data-nav="#/manage/${manageCat}" aria-label="${escapeHtml(t('manage_dhikr_title', 'Manage'))}" title="${escapeHtml(t('manage_dhikr_title', 'Manage'))}">${ICONS.sliders()}</button>` : ''}
@@ -455,11 +438,10 @@ export function renderReaderScreen(main, route) {
         ${isAfterSalah ? `</div></div>` : ''}
 
         <div class="reader-dock">
-          <div id="dots-map-host"></div>
-          <div class="row row--between" style="font-size:0.78rem;color:var(--text-muted)">
-            <button type="button" class="btn btn--sm" data-prev-card ${activeIdx <= 0 ? 'disabled' : ''}>${prevArrow} ${escapeHtml(t('prev_short', 'Prev'))}</button>
-            <span style="font-weight:600;font-variant-numeric:tabular-nums">${activeIdx + 1} / ${items.length}</span>
-            <button type="button" class="btn btn--sm" data-next-card ${activeIdx >= items.length - 1 ? 'disabled' : ''}>${escapeHtml(t('next', 'Next'))} ${nextArrow}</button>
+          <div class="dots-nav">
+            <button type="button" class="dots-arrow dots-arrow--prev" data-prev-card aria-label="${escapeHtml(t('prev_short', 'Prev'))}" title="${escapeHtml(t('prev_short', 'Prev'))}" ${activeIdx <= 0 ? 'disabled' : ''}>${navPrevArrow}</button>
+            <div id="dots-map-host"></div>
+            <button type="button" class="dots-arrow dots-arrow--next" data-next-card aria-label="${escapeHtml(t('next', 'Next'))}" title="${escapeHtml(t('next', 'Next'))}" ${activeIdx >= items.length - 1 ? 'disabled' : ''}>${navNextArrow}</button>
           </div>
         </div>
       `}
@@ -538,8 +520,6 @@ export function renderReaderScreen(main, route) {
     const syncNavControls = () => {
       const sub = main.querySelector('.top-bar__subtitle');
       if (sub) sub.textContent = `${activeIdx + 1} / ${items.length}`;
-      const dockCount = main.querySelector('.reader-dock span');
-      if (dockCount) dockCount.textContent = `${activeIdx + 1} / ${items.length}`;
       const dm = main.querySelector('#dots-map-host');
       if (dm) {
         let activeDot = null;
